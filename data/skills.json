@@ -1,0 +1,369 @@
+{
+ "MAIN_SKILL": {
+  "GK": [
+   "Shot Stopper",
+   [
+    "ref",
+    "str",
+    "han",
+    "gkp",
+    "rea",
+    "gkd",
+    "jmp"
+   ]
+  ],
+  "CB": [
+   "Defender",
+   [
+    "acc",
+    "hea",
+    "mrk",
+    "spd",
+    "str",
+    "jmp",
+    "stt",
+    "slt"
+   ]
+  ],
+  "LB": [
+   "Complete Fullback",
+   [
+    "acc",
+    "awr",
+    "cro",
+    "spd",
+    "str",
+    "bal",
+    "stt",
+    "slt"
+   ]
+  ],
+  "RB": [
+   "Complete Fullback",
+   [
+    "acc",
+    "awr",
+    "cro",
+    "spd",
+    "str",
+    "bal",
+    "stt",
+    "slt"
+   ]
+  ],
+  "CDM": [
+   "Holding",
+   [
+    "acc",
+    "agg",
+    "awr",
+    "mrk",
+    "spd",
+    "spa",
+    "str",
+    "stt"
+   ]
+  ],
+  "CM": [
+   "Playmaker",
+   [
+    "acc",
+    "bac",
+    "dri",
+    "lpa",
+    "spd",
+    "spa",
+    "cur",
+    "vis"
+   ]
+  ],
+  "CAM": [
+   "Shadow Striker",
+   [
+    "acc",
+    "bac",
+    "spd",
+    "fin",
+    "sho",
+    "pos",
+    "rea",
+    "cur"
+   ]
+  ],
+  "LM": [
+   "Inverted Winger",
+   [
+    "acc",
+    "bac",
+    "dri",
+    "spd",
+    "fin",
+    "sho",
+    "agi",
+    "cur"
+   ]
+  ],
+  "RM": [
+   "Inverted Winger",
+   [
+    "acc",
+    "bac",
+    "dri",
+    "spd",
+    "fin",
+    "sho",
+    "agi",
+    "cur"
+   ]
+  ],
+  "LW": [
+   "Inverted Winger",
+   [
+    "acc",
+    "bac",
+    "dri",
+    "spd",
+    "fin",
+    "sho",
+    "agi",
+    "cur"
+   ]
+  ],
+  "RW": [
+   "Inverted Winger",
+   [
+    "acc",
+    "bac",
+    "dri",
+    "spd",
+    "fin",
+    "sho",
+    "agi",
+    "cur"
+   ]
+  ],
+  "ST": [
+   "Poacher",
+   [
+    "acc",
+    "hea",
+    "spd",
+    "fin",
+    "pos",
+    "rea",
+    "agi",
+    "vol"
+   ]
+  ],
+  "CF": [
+   "Shadow Striker",
+   [
+    "acc",
+    "bac",
+    "spd",
+    "fin",
+    "sho",
+    "pos",
+    "rea",
+    "cur"
+   ]
+  ]
+ },
+ "ADV_SKILLS": [
+  [
+   "SCORING",
+   [
+    "hea",
+    "fin",
+    "sho",
+    "lsa"
+   ]
+  ],
+  [
+   "PASSING",
+   [
+    "cro",
+    "lpa",
+    "spa",
+    "vis"
+   ]
+  ],
+  [
+   "DRIBBLING",
+   [
+    "bac",
+    "dri",
+    "rea",
+    "agi"
+   ]
+  ],
+  [
+   "DEFENDING",
+   [
+    "awr",
+    "mrk",
+    "stt",
+    "slt"
+   ]
+  ],
+  [
+   "PHYSICAL",
+   [
+    "agg",
+    "str",
+    "bal",
+    "jmp"
+   ]
+  ]
+ ],
+ "GK_ADV": [
+  [
+   "GK KICKING",
+   [
+    "lpa",
+    "cur",
+    "gkk",
+    "vis"
+   ]
+  ],
+  [
+   "GK BALL-PLAYING",
+   [
+    "bac",
+    "dri",
+    "spa",
+    "agi"
+   ]
+  ],
+  [
+   "GK RUSH",
+   [
+    "acc",
+    "spd",
+    "gkd",
+    "slt"
+   ]
+  ],
+  [
+   "HIGHBALLS",
+   [
+    "han",
+    "gkp",
+    "rea",
+    "jmp"
+   ]
+  ]
+ ],
+ "ATTR": {
+  "acc": 0,
+  "spd": 1,
+  "fin": 2,
+  "lsa": 3,
+  "sho": 4,
+  "pos": 5,
+  "vol": 6,
+  "spa": 8,
+  "lpa": 9,
+  "vis": 10,
+  "cro": 11,
+  "cur": 12,
+  "dri": 14,
+  "bal": 15,
+  "agi": 16,
+  "rea": 17,
+  "bac": 18,
+  "mrk": 19,
+  "stt": 20,
+  "slt": 21,
+  "awr": 22,
+  "hea": 23,
+  "str": 24,
+  "agg": 25,
+  "jmp": 26,
+  "gkd": 28,
+  "han": 29,
+  "gkk": 30,
+  "ref": 31,
+  "gkp": 32
+ },
+ "REC_ADV": {
+  "GK": [
+   3,
+   0,
+   2,
+   1
+  ],
+  "CB": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "LB": [
+   1,
+   3,
+   2,
+   4
+  ],
+  "RB": [
+   1,
+   3,
+   2,
+   4
+  ],
+  "CDM": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "CM": [
+   1,
+   2,
+   0,
+   3
+  ],
+  "CAM": [
+   0,
+   2,
+   1,
+   4
+  ],
+  "LM": [
+   2,
+   0,
+   1,
+   4
+  ],
+  "RM": [
+   2,
+   0,
+   1,
+   4
+  ],
+  "LW": [
+   0,
+   2,
+   1,
+   4
+  ],
+  "RW": [
+   0,
+   2,
+   1,
+   4
+  ],
+  "ST": [
+   0,
+   2,
+   4,
+   1
+  ],
+  "CF": [
+   0,
+   1,
+   2,
+   4
+  ]
+ }
+}

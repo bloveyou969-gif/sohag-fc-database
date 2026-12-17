@@ -1,0 +1,68 @@
+# Sohag FC Database — Feature Parity Checklist
+
+Baseline: live commit `a9a4af7`, 17 Dec 2026. Every redesign phase must pass
+all items before pushing. Verify on mobile viewport (~390px) and desktop.
+Data baseline: 2,371 players (CAM/CB/CDM/CM/GK/LB/LW/RB/RW 240 each, ST 172,
+RM 21, LM 18), META 437, INFO 90, shard costs 158, F2P tags 189, exact
+sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
+
+## 1. Player Database
+- [ ] Players section loads, count text shows 2,371 found, cards render with OVR/pos/name/6 stats/tags
+- [ ] "Show more" pagination reveals further cards; tier colours (legend/elite/gold/silver) intact
+- [ ] Verify: open site, compare count + first cards (Bale RW 124 first) with baseline
+
+## 2. Player Search and Advanced Filters
+- [ ] Hero + players search with live suggestions, accent-insensitive (e.g. "mbappe"), tap opens detail, keyboard nav works
+- [ ] Filters: position, F2P toggle, min OVR, min PAC, shard budget, nation, program, min skill moves, min weak foot; clear-advanced resets
+- [ ] Sorts incl. F2P Value; count updates with filters
+- [ ] Verify: search "Bale", filter LW + F2P on, set min OVR 123 — results non-empty and sensible
+
+## 3. Top 10 Players
+- [ ] Top 10 tabs per position + F2P; rows show avatar/name/pos/OVR/PAC/SHO/DRI; tap opens detail
+- [ ] Verify: LW tab top entries match baseline (Ribéry/Ronaldinho/Rivaldo/Nedvěd 124 tier)
+
+## 4. Player Comparison
+- [ ] Pick two players, compare main + detailed stats, winner highlighting; skill boosts reflected
+- [ ] Verify: compare Bale vs Bergkamp; numbers match their detail pages
+
+## 5. Squad Builder
+- [ ] 7 formations (4-3-3, 4-2-1-3, 4-2-3-1, 4-1-2-1-2, 3-5-2, 5-3-2, 4-4-2), switching remaps players
+- [ ] Picker: alt positions included, search, F2P toggle, sorts; drag-swap and tap-tap swap; remove player
+- [ ] Presets Best Possible / Best F2P / Sohag Signature; Team OVR breakdown + badges 0–3; position-fit chips
+- [ ] Best F2P XI duplicate-free, Team OVR 124, 580,450 shards (baseline)
+- [ ] Poster download 1080×1350
+- [ ] Verify: load Best F2P preset, check XI/OVR/shards; swap two slots; download poster
+
+## 6. Rank 6 + Level 30 Simulator
+- [ ] Detail: rank 0–6 (+1 OVR/rank), training 0–30 slider (stats estimate labelled), one-click ⚡ MAX = Rank 6 + Lv30, skill points unspent
+- [ ] Skill tree: main skill Lv1 +10 / Lv2 +20, advanced +20 each, Rank 6 = main Lv2 + 4 advanced; recommended build + reset; green boosts live
+- [ ] Global MAX toggle; reset to base; estimates stay labelled EST
+- [ ] Verify: open Bale, MAX, spend points via recommended build, reset; GK card uses GK tree
+
+## 7. Shard Exchanges
+- [ ] Exchanges list by value/budget/position from 158 verified costs, dated note present
+- [ ] Verify: section renders, top value entries plausible, tap-through to player works
+
+## 8. Draft Database
+- [ ] Drafts section: Winter Wonders Draft A + Shape Shifters pools, guarantees, odds-not-published note, WINTERWONDERFUL voucher note
+- [ ] Verify: pools match current event data; card tap opens detail
+
+## 9. Redeem Codes
+- [ ] ELMINUTO116, WINTERWONDERFUL, SNOWBALLFIGHT (may-be-expired) with copy buttons; redeem.fcm.ea.com link
+- [ ] Verify: copy button copies exact code
+
+## 10. Live Events
+- [ ] Events section current (Winter Wonders, Shape Shifters Week 2, TOTY voting), EA promo photos + credit
+- [ ] Trending / Latest / F2P Value strips render
+- [ ] Verify: dates/details match latest verified event state before each push
+
+## 11. Squad Sharing
+- [ ] Share link encodes formation + XI; opening it restores the same squad (legacy index links from baseline must still resolve)
+- [ ] Named squads save/load in localStorage
+- [ ] Verify: build XI, copy link, open in fresh tab/private window, XI identical; save + reload named squad
+
+## Cross-cutting
+- [ ] No console errors; splash, sticky nav, footer/socials/giveaway intact
+- [ ] Player count and per-position counts unchanged unless data update is the approved change
+- [ ] Estimates labelled; no invented mechanics/prices; EA photo credit retained
+- [ ] Mobile: no overlap/clipping in grid, modal, picker, pitch at ~390px

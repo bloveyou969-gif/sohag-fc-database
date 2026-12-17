@@ -1,0 +1,52 @@
+{
+ "extracted_at_utc": "2026-12-17T04:09:46.179233+00:00",
+ "source_file": "index.html",
+ "source_sha256": "b9bea9407921a4605cf244b4c45e49561904b687c78dcc707c6ec40444e70582",
+ "source_bytes": 944792,
+ "live_commit_at_extraction": "a9a4af7",
+ "counts": {
+  "players": 2371,
+  "by_position": {
+   "CAM": 240,
+   "CB": 240,
+   "CDM": 240,
+   "CM": 240,
+   "GK": 240,
+   "LB": 240,
+   "LM": 18,
+   "LW": 240,
+   "RB": 240,
+   "RM": 21,
+   "RW": 240,
+   "ST": 172
+  },
+  "meta_keys": 437,
+  "info_keys": 90,
+  "labels": 33,
+  "shard_cost_known": 158,
+  "f2p_tagged": 189,
+  "with_substats": 1169,
+  "duplicate_name_pos_ovr_keys": 216
+ },
+ "extracted": [
+  "ADV_SKILLS",
+  "ATTR",
+  "FORM",
+  "GK_ADV",
+  "INFO",
+  "LABELS",
+  "MAIN_SKILL",
+  "META",
+  "P",
+  "REC_ADV"
+ ],
+ "not_extracted": {},
+ "files": {
+  "players.json": 904134,
+  "meta.json": 58913,
+  "info.json": 16724,
+  "labels.json": 481,
+  "skills.json": 3371,
+  "formations.json": 2507
+ }
+}

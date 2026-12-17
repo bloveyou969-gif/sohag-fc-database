@@ -1,0 +1,1318 @@
+{
+ "Kahn|GK|124": {
+  "sm": 1,
+  "wf": 2,
+  "sf": "Right",
+  "wr": "Medium/Medium",
+  "h": 188,
+  "w": 90,
+  "alt": [],
+  "ps": [
+   "Deflector Lv3"
+  ]
+ },
+ "Koller|GK|123": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 202,
+  "w": 100,
+  "alt": [],
+  "ps": [
+   "Rush Out Lv2"
+  ]
+ },
+ "Buffon|GK|123": {
+  "sm": 1,
+  "wf": 2,
+  "sf": "Right",
+  "wr": "Medium/Medium",
+  "h": 192,
+  "w": 82,
+  "alt": [],
+  "ps": [
+   "Rush Out Lv2"
+  ]
+ },
+ "Oblak|GK|123": {
+  "sm": 1,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Medium/Medium",
+  "h": 188,
+  "w": 87,
+  "alt": [],
+  "ps": [
+   "Deflector Lv2"
+  ]
+ },
+ "José Sá|GK|123": {
+  "sm": 1,
+  "wf": 2,
+  "sf": "Right",
+  "wr": "Medium/Medium",
+  "h": 192,
+  "w": 84,
+  "alt": [],
+  "ps": [
+   "Bullet pass Lv1",
+   "Rush Out Lv1"
+  ]
+ },
+ "Howard|GK|122": {
+  "sm": 1,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Medium/Medium",
+  "h": 191,
+  "w": 85,
+  "alt": [],
+  "ps": [
+   "Driven Lob Through Lv1",
+   "Deflector Lv1"
+  ]
+ },
+ "Campos|GK|122": {
+  "sm": 1,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "Medium/Medium",
+  "h": 170,
+  "w": 65,
+  "alt": [],
+  "ps": [
+   "Rush Out Lv2"
+  ]
+ },
+ "Donnarumma|GK|122": {
+  "sm": 1,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Medium/Medium",
+  "h": 196,
+  "w": 90,
+  "alt": [],
+  "ps": [
+   "Deflector Lv1"
+  ]
+ },
+ "Čech|GK|121": {
+  "sm": 1,
+  "wf": 3,
+  "sf": "Left",
+  "wr": "Medium/Medium",
+  "h": 196,
+  "w": 90,
+  "alt": [],
+  "ps": [
+   "Deflector Lv2"
+  ]
+ },
+ "Martínez|GK|121": {
+  "sm": 1,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "Medium/Medium",
+  "h": 195,
+  "w": 88,
+  "alt": [],
+  "ps": [
+   "Rush Out Lv1"
+  ]
+ },
+ "Barnes|LB|123": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "High/Medium",
+  "h": 182,
+  "w": 76,
+  "alt": [
+   "LM"
+  ],
+  "ps": [
+   "Rapid Lv1",
+   "Whipped Cross Lv1"
+  ]
+ },
+ "Marcelo|LB|122": {
+  "sm": 5,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "High/Medium",
+  "h": 174,
+  "w": 75,
+  "alt": [
+   "LM"
+  ],
+  "ps": [
+   "Accelerator Lv1",
+   "Whipped Cross Lv1"
+  ]
+ },
+ "Cole|LB|122": {
+  "sm": 3,
+  "wf": 5,
+  "sf": "Left",
+  "wr": "Medium/High",
+  "h": 176,
+  "w": 66,
+  "alt": [],
+  "ps": [
+   "Accelerator Lv2",
+   "Whipped Cross Lv1"
+  ]
+ },
+ "Nuno Mendes|LB|122": {
+  "sm": 3,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "Medium/High",
+  "h": 180,
+  "w": 70,
+  "alt": [],
+  "ps": [
+   "Relentless Lv2"
+  ]
+ },
+ "Cucurella|LB|122": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Left",
+  "wr": "High/High",
+  "h": 174,
+  "w": 71,
+  "alt": [],
+  "ps": [
+   "Accelerator Lv1",
+   "Anticipate Lv2"
+  ]
+ },
+ "Mickelson|LB|121": {
+  "sm": 2,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 185,
+  "w": 80,
+  "alt": [
+   "RB"
+  ],
+  "ps": [
+   "Relentless Lv1"
+  ]
+ },
+ "Cucurella|LB|121": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Left",
+  "wr": "High/High",
+  "h": 174,
+  "w": 71,
+  "alt": [],
+  "ps": [
+   "Relentless Lv1"
+  ]
+ },
+ "Davies|LB|121": {
+  "sm": 4,
+  "wf": 3,
+  "sf": "Left",
+  "wr": "High/Medium",
+  "h": 185,
+  "w": 77,
+  "alt": [
+   "LM",
+   "LW"
+  ],
+  "ps": [
+   "Accelerator Lv1",
+   "Bullet pass Lv1"
+  ]
+ },
+ "Nuno Mendes|LB|121": {
+  "sm": 3,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "High/Medium",
+  "h": 180,
+  "w": 70,
+  "alt": [],
+  "ps": [
+   "Accelerator Lv1",
+   "Relentless Lv1"
+  ]
+ },
+ "Varane|CB|124": {
+  "sm": 2,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "Medium/High",
+  "h": 191,
+  "w": 81,
+  "alt": [],
+  "ps": [
+   "Accelerator Lv2",
+   "Anticipate Lv2"
+  ]
+ },
+ "Vidić|CB|124": {
+  "sm": 2,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Medium/High",
+  "h": 190,
+  "w": 84,
+  "alt": [],
+  "ps": [
+   "Precision Header Lv1",
+   "Anticipate Lv2"
+  ]
+ },
+ "Maldini|CB|124": {
+  "sm": 2,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "Medium/High",
+  "h": 186,
+  "w": 83,
+  "alt": [
+   "LB"
+  ],
+  "ps": [
+   "Accelerator Lv3",
+   "Anticipate Lv1"
+  ]
+ },
+ "Ferdinand|CB|124": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Low/High",
+  "h": 189,
+  "w": 87,
+  "alt": [],
+  "ps": [
+   "Precision Header Lv1",
+   "Anticipate Lv3"
+  ]
+ },
+ "Campbell|CB|124": {
+  "sm": 2,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Low/High",
+  "h": 188,
+  "w": 90,
+  "alt": [],
+  "ps": [
+   "Bruiser Lv2",
+   "Precision Header Lv1"
+  ]
+ },
+ "Ricardo Carvalho|CB|124": {
+  "sm": 2,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "Low/High",
+  "h": 183,
+  "w": 79,
+  "alt": [
+   "LB"
+  ],
+  "ps": [
+   "Anticipate Lv2",
+   "Guardian Lv2"
+  ]
+ },
+ "Beckenbauer|CB|124": {
+  "sm": 3,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "Medium/High",
+  "h": 181,
+  "w": 75,
+  "alt": [
+   "CDM",
+   "CM"
+  ],
+  "ps": [
+   "Guardian Lv3"
+  ]
+ },
+ "Cannavaro|CB|124": {
+  "sm": 2,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Low/High",
+  "h": 176,
+  "w": 74,
+  "alt": [
+   "CDM"
+  ],
+  "ps": [
+   "Accelerator Lv1",
+   "Anticipate Lv2"
+  ]
+ },
+ "Petit|CB|123": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Left",
+  "wr": "Medium/High",
+  "h": 185,
+  "w": 79,
+  "alt": [
+   "RB"
+  ],
+  "ps": [
+   "Anticipate Lv2"
+  ]
+ },
+ "Thuram|RB|124": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Low/High",
+  "h": 182,
+  "w": 75,
+  "alt": [
+   "CB"
+  ],
+  "ps": [
+   "Bruiser Lv2",
+   "Anticipate Lv1"
+  ]
+ },
+ "Lahm|RB|124": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 170,
+  "w": 65,
+  "alt": [
+   "LB",
+   "CDM"
+  ],
+  "ps": [
+   "Accelerator Lv2",
+   "Anticipate Lv2"
+  ]
+ },
+ "Frimpong|RB|123": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 172,
+  "w": 65,
+  "alt": [
+   "RM"
+  ],
+  "ps": [
+   "Accelerator Lv1",
+   "Whipped Cross Lv1"
+  ]
+ },
+ "Hakimi|RB|123": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 181,
+  "w": 73,
+  "alt": [],
+  "ps": [
+   "Accelerator Lv2"
+  ]
+ },
+ "Crouch|RB|122": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Medium/High",
+  "h": 201,
+  "w": 75,
+  "alt": [
+   "CDM",
+   "RM"
+  ],
+  "ps": [
+   "Bruiser Lv1",
+   "Driven Lob Through Lv1"
+  ]
+ },
+ "Míchel Salgado|RB|122": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Medium/High",
+  "h": 174,
+  "w": 75,
+  "alt": [],
+  "ps": [
+   "Relentless Lv1",
+   "Whipped Cross Lv1"
+  ]
+ },
+ "Zanetti|RB|122": {
+  "sm": 2,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 178,
+  "w": 74,
+  "alt": [
+   "LB",
+   "CM"
+  ],
+  "ps": [
+   "Relentless Lv1",
+   "Anticipate Lv2"
+  ]
+ },
+ "Zambrotta|RB|122": {
+  "sm": 4,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "Medium/High",
+  "h": 181,
+  "w": 76,
+  "alt": [
+   "LB"
+  ],
+  "ps": [
+   "Accelerator Lv2",
+   "Anticipate Lv1"
+  ]
+ },
+ "Lahm|RB|122": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 170,
+  "w": 65,
+  "alt": [
+   "LB",
+   "CDM"
+  ],
+  "ps": [
+   "Anticipate Lv2",
+   "Bullet pass Lv1"
+  ]
+ },
+ "Valverde|RB|122": {
+  "sm": 3,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 182,
+  "w": 78,
+  "alt": [
+   "CM",
+   "CDM"
+  ],
+  "ps": [
+   "Accelerator Lv1",
+   "Relentless Lv1"
+  ]
+ },
+ "Cafu|CDM|124": {
+  "sm": 4,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 176,
+  "w": 75,
+  "alt": [
+   "CM"
+  ],
+  "ps": [
+   "Relentless Lv1",
+   "Anticipate Lv2"
+  ]
+ },
+ "Essien|CDM|124": {
+  "sm": 3,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "Medium/High",
+  "h": 177,
+  "w": 80,
+  "alt": [
+   "CM"
+  ],
+  "ps": [
+   "Relentless Lv1",
+   "Anticipate Lv2"
+  ]
+ },
+ "Touré|CDM|124": {
+  "sm": 4,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "Medium/High",
+  "h": 188,
+  "w": 90,
+  "alt": [
+   "CM",
+   "CAM"
+  ],
+  "ps": [
+   "Bruiser Lv2",
+   "Bullet pass Lv2"
+  ]
+ },
+ "Matthäus|CDM|124": {
+  "sm": 3,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 174,
+  "w": 71,
+  "alt": [
+   "CM",
+   "CB"
+  ],
+  "ps": [
+   "Tiki Taka Lv3",
+   "Bruiser Lv1"
+  ]
+ },
+ "Gilberto Silva|CDM|123": {
+  "sm": 3,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "Medium/High",
+  "h": 185,
+  "w": 78,
+  "alt": [
+   "CB",
+   "CM"
+  ],
+  "ps": [
+   "Relentless Lv1",
+   "Anticipate Lv1"
+  ]
+ },
+ "Gattuso|CDM|123": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Low/High",
+  "h": 177,
+  "w": 77,
+  "alt": [
+   "CM"
+  ],
+  "ps": [
+   "Relentless Lv2"
+  ]
+ },
+ "Makélélé|CDM|123": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Low/High",
+  "h": 174,
+  "w": 70,
+  "alt": [
+   "CM",
+   "RM"
+  ],
+  "ps": [
+   "Bruiser Lv1",
+   "Bullet pass Lv1"
+  ]
+ },
+ "Rodri|CDM|123": {
+  "sm": 3,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 190,
+  "w": 82,
+  "alt": [
+   "CM"
+  ],
+  "ps": [
+   "Bullet pass Lv2"
+  ]
+ },
+ "Pirès|CDM|122": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "Medium/High",
+  "h": 187,
+  "w": 74,
+  "alt": [
+   "CB"
+  ],
+  "ps": [
+   "Bullet pass Lv1",
+   "Driven Lob Through Lv1"
+  ]
+ },
+ "Iniesta|CM|124": {
+  "sm": 5,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 171,
+  "w": 68,
+  "alt": [
+   "CAM",
+   "LW"
+  ],
+  "ps": [
+   "Tiki Taka Lv3"
+  ]
+ },
+ "Kuyt|CM|124": {
+  "sm": 4,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 183,
+  "w": 84,
+  "alt": [
+   "RW",
+   "CAM"
+  ],
+  "ps": [
+   "Rapid Lv2",
+   "Tiki Taka Lv2"
+  ]
+ },
+ "Schweinsteiger|CM|124": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 183,
+  "w": 79,
+  "alt": [
+   "CDM"
+  ],
+  "ps": [
+   "Relentless Lv1",
+   "Bullet pass Lv2"
+  ]
+ },
+ "Gullit|CM|124": {
+  "sm": 4,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 191,
+  "w": 88,
+  "alt": [
+   "CAM",
+   "CDM",
+   "ST"
+  ],
+  "ps": [
+   "Bruiser Lv2",
+   "Bullet pass Lv1"
+  ]
+ },
+ "Zidane|CM|124": {
+  "sm": 5,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 185,
+  "w": 77,
+  "alt": [
+   "CAM"
+  ],
+  "ps": [
+   "Trickster Lv1",
+   "Power Shot Lv3"
+  ]
+ },
+ "Milinković-Savić|CM|124": {
+  "sm": 4,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 192,
+  "w": 95,
+  "alt": [
+   "CDM",
+   "CAM"
+  ],
+  "ps": [
+   "Tiki Taka Lv1",
+   "Bruiser Lv2"
+  ]
+ },
+ "Pepe|CM|123": {
+  "sm": 3,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "Low/High",
+  "h": 188,
+  "w": 79,
+  "alt": [
+   "CDM"
+  ],
+  "ps": [
+   "Bruiser Lv1",
+   "Incisive Through Pass Lv1"
+  ]
+ },
+ "Kuyt|CM|123": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 183,
+  "w": 84,
+  "alt": [
+   "CAM",
+   "RW"
+  ],
+  "ps": [
+   "Accelerator Lv1",
+   "Relentless Lv1"
+  ]
+ },
+ "Cambiasso|CM|123": {
+  "sm": 3,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "Medium/High",
+  "h": 177,
+  "w": 78,
+  "alt": [
+   "CDM"
+  ],
+  "ps": [
+   "Relentless Lv1",
+   "Anticipate Lv1"
+  ]
+ },
+ "Lampard|CM|123": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 184,
+  "w": 89,
+  "alt": [
+   "CAM",
+   "CDM"
+  ],
+  "ps": [
+   "Power Shot Lv1",
+   "Bullet pass Lv1"
+  ]
+ },
+ "Bergkamp|CAM|124": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 183,
+  "w": 78,
+  "alt": [
+   "ST"
+  ],
+  "ps": [
+   "Finesse Expert Lv2",
+   "Incisive Through Pass Lv1"
+  ]
+ },
+ "Marcelo|CAM|124": {
+  "sm": 5,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "High/Low",
+  "h": 174,
+  "w": 75,
+  "alt": [
+   "CM"
+  ],
+  "ps": [
+   "Trickster Lv2",
+   "Driven Lob Through Lv1"
+  ]
+ },
+ "Sneijder|CAM|124": {
+  "sm": 4,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Low",
+  "h": 171,
+  "w": 67,
+  "alt": [
+   "LM",
+   "CM"
+  ],
+  "ps": [
+   "Power Shot Lv3",
+   "Incisive Through Pass Lv1"
+  ]
+ },
+ "Zico|CAM|124": {
+  "sm": 5,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 172,
+  "w": 71,
+  "alt": [
+   "CM"
+  ],
+  "ps": [
+   "Finesse Expert Lv2",
+   "Driven Lob Through Lv2"
+  ]
+ },
+ "Pelé|CAM|124": {
+  "sm": 5,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 173,
+  "w": 70,
+  "alt": [
+   "ST"
+  ],
+  "ps": [
+   "Rapid Lv2",
+   "Finesse Expert Lv1"
+  ]
+ },
+ "Maradona|CAM|124": {
+  "sm": 5,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "High/Medium",
+  "h": 165,
+  "w": 70,
+  "alt": [
+   "ST"
+  ],
+  "ps": [
+   "Trickster Lv2",
+   "Bruiser Lv2"
+  ]
+ },
+ "Kaká|CAM|124": {
+  "sm": 5,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 186,
+  "w": 78,
+  "alt": [],
+  "ps": [
+   "Rapid Lv2",
+   "Finesse Expert Lv2"
+  ]
+ },
+ "Cruyff|CAM|124": {
+  "sm": 5,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Low",
+  "h": 180,
+  "w": 71,
+  "alt": [
+   "ST"
+  ],
+  "ps": [
+   "Trickster Lv1",
+   "Incisive Through Pass Lv2"
+  ]
+ },
+ "Okocha|CAM|123": {
+  "sm": 5,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Low",
+  "h": 173,
+  "w": 70,
+  "alt": [
+   "RM",
+   "ST"
+  ],
+  "ps": [
+   "Tiki Taka Lv1",
+   "Finesse Expert Lv1"
+  ]
+ },
+ "Ribéry|LW|124": {
+  "sm": 5,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Low",
+  "h": 170,
+  "w": 72,
+  "alt": [
+   "LM"
+  ],
+  "ps": [
+   "Trickster Lv2",
+   "Finesse Expert Lv2"
+  ]
+ },
+ "Ronaldinho|LW|124": {
+  "sm": 5,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Low",
+  "h": 180,
+  "w": 78,
+  "alt": [
+   "CAM",
+   "LM"
+  ],
+  "ps": [
+   "Trickster Lv1",
+   "Rapid Lv3"
+  ]
+ },
+ "Rivaldo|LW|124": {
+  "sm": 5,
+  "wf": 5,
+  "sf": "Left",
+  "wr": "High/Low",
+  "h": 186,
+  "w": 75,
+  "alt": [
+   "CAM",
+   "LM"
+  ],
+  "ps": [
+   "Trickster Lv2",
+   "Finesse Expert Lv2"
+  ]
+ },
+ "Nedvěd|LW|124": {
+  "sm": 4,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 177,
+  "w": 72,
+  "alt": [
+   "LM",
+   "CAM"
+  ],
+  "ps": [
+   "Rapid Lv2",
+   "Relentless Lv2"
+  ]
+ },
+ "Fellaini|LW|123": {
+  "sm": 3,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 194,
+  "w": 85,
+  "alt": [
+   "LM"
+  ],
+  "ps": [
+   "Bruiser Lv1",
+   "Whipped Cross Lv1"
+  ]
+ },
+ "Rivellino|LW|123": {
+  "sm": 5,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "High/Medium",
+  "h": 173,
+  "w": 73,
+  "alt": [
+   "CAM",
+   "LM"
+  ],
+  "ps": [
+   "Trickster Lv1",
+   "Dead Ball Lv1"
+  ]
+ },
+ "Elia|LW|123": {
+  "sm": 5,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "High/Low",
+  "h": 176,
+  "w": 73,
+  "alt": [
+   "LM"
+  ],
+  "ps": [
+   "Rapid Lv1",
+   "Whipped Cross Lv1"
+  ]
+ },
+ "Huerta|LW|123": {
+  "sm": 4,
+  "wf": 3,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 171,
+  "w": 67,
+  "alt": [
+   "RW"
+  ],
+  "ps": [
+   "Rapid Lv1",
+   "Relentless Lv1"
+  ]
+ },
+ "Doku|LW|123": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 173,
+  "w": 66,
+  "alt": [
+   "RW",
+   "LM"
+  ],
+  "ps": [
+   "Trickster Lv2"
+  ]
+ },
+ "Bale|RW|124": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "High/Medium",
+  "h": 186,
+  "w": 81,
+  "alt": [
+   "LW",
+   "ST"
+  ],
+  "ps": [
+   "Rapid Lv3",
+   "Finesse Expert Lv1"
+  ]
+ },
+ "Gerrard|RW|124": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 183,
+  "w": 83,
+  "alt": [
+   "RM"
+  ],
+  "ps": [
+   "Power Shot Lv1",
+   "Rapid Lv2"
+  ]
+ },
+ "Garrincha|RW|124": {
+  "sm": 5,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Low",
+  "h": 169,
+  "w": 72,
+  "alt": [
+   "RM"
+  ],
+  "ps": [
+   "Trickster Lv1",
+   "Accelerator Lv2"
+  ]
+ },
+ "Luís Figo|RW|124": {
+  "sm": 4,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Low",
+  "h": 180,
+  "w": 75,
+  "alt": [
+   "RM",
+   "CAM"
+  ],
+  "ps": [
+   "Rapid Lv2",
+   "Incisive Through Pass Lv2"
+  ]
+ },
+ "Raphinha|RW|124": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "High/Medium",
+  "h": 176,
+  "w": 68,
+  "alt": [
+   "LW",
+   "ST"
+  ],
+  "ps": [
+   "Rapid Lv2",
+   "Finesse Expert Lv1"
+  ]
+ },
+ "Lamine Yamal|RW|124": {
+  "sm": 5,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "High/Medium",
+  "h": 181,
+  "w": 72,
+  "alt": [
+   "RM"
+  ],
+  "ps": [
+   "Trickster Lv2",
+   "Rapid Lv1"
+  ]
+ },
+ "Pulisic|RW|123": {
+  "sm": 4,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 178,
+  "w": 73,
+  "alt": [
+   "CAM",
+   "RM"
+  ],
+  "ps": [
+   "Rapid Lv1",
+   "Tiki Taka Lv1"
+  ]
+ },
+ "Pedri|RW|123": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/High",
+  "h": 174,
+  "w": 60,
+  "alt": [
+   "LW"
+  ],
+  "ps": [
+   "Trickster Lv1",
+   "Bullet pass Lv1"
+  ]
+ },
+ "Błaszczykowski|RW|122": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 175,
+  "w": 71,
+  "alt": [
+   "RM"
+  ],
+  "ps": [
+   "Relentless Lv1",
+   "Whipped Cross Lv1"
+  ]
+ },
+ "Jairzinho|RW|122": {
+  "sm": 5,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 173,
+  "w": 74,
+  "alt": [
+   "ST"
+  ],
+  "ps": [
+   "Power Shot Lv1",
+   "Rapid Lv2"
+  ]
+ },
+ "Fernando Torres|ST|124": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 186,
+  "w": 78,
+  "alt": [],
+  "ps": [
+   "Rapid Lv2",
+   "Clinical Finisher Lv2"
+  ]
+ },
+ "Totti|ST|124": {
+  "sm": 4,
+  "wf": 5,
+  "sf": "Right",
+  "wr": "High/Low",
+  "h": 180,
+  "w": 82,
+  "alt": [
+   "CAM"
+  ],
+  "ps": [
+   "Power Shot Lv2",
+   "Finesse Expert Lv1"
+  ]
+ },
+ "Henry|ST|124": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 188,
+  "w": 83,
+  "alt": [
+   "LW"
+  ],
+  "ps": [
+   "Rapid Lv3",
+   "Clinical Finisher Lv1"
+  ]
+ },
+ "Kempes|ST|124": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Left",
+  "wr": "High/Medium",
+  "h": 182,
+  "w": 76,
+  "alt": [
+   "LW",
+   "CAM"
+  ],
+  "ps": [
+   "Bruiser Lv1",
+   "Clinical Finisher Lv2"
+  ]
+ },
+ "Rooney|ST|124": {
+  "sm": 4,
+  "wf": 4,
+  "sf": "Right",
+  "wr": "High/Medium",
+  "h": 176,
+  "w": 82,
+  "alt": [
+   "CAM"
+  ],
+  "ps": [
+   "Bruiser Lv2",
+   "Finesse Expert Lv1"
+  ]
+ }
+}

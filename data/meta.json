@@ -1,0 +1,4066 @@
+{
+ "Bale|RW|124": {
+  "nat": "Wales",
+  "club": "Icons",
+  "prog": "Winter Wonders",
+  "alt": [
+   "LW",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Beckenbauer|CB|124": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CDM",
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Bergkamp|CAM|124": {
+  "nat": "Netherlands",
+  "club": "Icons",
+  "prog": "Winter Wonders",
+  "alt": [
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Cafu|CDM|124": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Shape Shifters",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Campbell|CB|124": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Street Stars",
+  "sm": 2,
+  "wf": 3
+ },
+ "Cannavaro|CB|124": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 2,
+  "wf": 3
+ },
+ "Courtois|ST|124": {
+  "nat": "Belgium",
+  "club": "Real Madrid",
+  "prog": "Shape Shifters",
+  "alt": [
+   "LW"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Cruyff|CAM|124": {
+  "nat": "Netherlands",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Essien|CDM|124": {
+  "nat": "Ghana",
+  "club": "Icons",
+  "prog": "Stellar: Sagittarius",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Eto'o|ST|124": {
+  "nat": "Cameroon",
+  "club": "Icons",
+  "prog": "Scream Team",
+  "sm": 4,
+  "wf": 4
+ },
+ "Ferdinand|CB|124": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 3,
+  "wf": 3
+ },
+ "Fernando Torres|ST|124": {
+  "nat": "Spain",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 4,
+  "wf": 4
+ },
+ "Garrincha|RW|124": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Stellar: Scorpio",
+  "alt": [
+   "RM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Gerrard|RW|124": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Shape Shifters",
+  "alt": [
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Gullit|CM|124": {
+  "nat": "Netherlands",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CAM",
+   "CDM",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Henry|ST|124": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "LW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Iniesta|CM|124": {
+  "nat": "Spain",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "CAM",
+   "LW"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Kahn|GK|124": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 1,
+  "wf": 2
+ },
+ "Kaká|CAM|124": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Champions Signature",
+  "sm": 5,
+  "wf": 5
+ },
+ "Kane|ST|124": {
+  "nat": "England",
+  "club": "FC Bayern München",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Kempes|ST|124": {
+  "nat": "Argentina",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "LW",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Kuyt|CM|124": {
+  "nat": "Netherlands",
+  "club": "Heroes",
+  "prog": "Champions Signature",
+  "alt": [
+   "RW",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Lahm|RB|124": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "LB",
+   "CDM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Lamine Yamal|RW|124": {
+  "nat": "Spain",
+  "club": "FC Barcelona",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "RM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Luís Figo|RW|124": {
+  "nat": "Portugal",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "RM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Maldini|CB|124": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "LB"
+  ],
+  "sm": 2,
+  "wf": 4
+ },
+ "Maradona|CAM|124": {
+  "nat": "Argentina",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Marcelo|CAM|124": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Shape Shifters",
+  "alt": [
+   "CM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Matthäus|CDM|124": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CM",
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 5
+ },
+ "Milinković-Savić|CM|124": {
+  "nat": "Serbia",
+  "club": "Al Hilal",
+  "prog": "Winter Wonders",
+  "alt": [
+   "CDM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Nedvěd|LW|124": {
+  "nat": "Czech Republic",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "LM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Pelé|CAM|124": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Raphinha|RW|124": {
+  "nat": "Brazil",
+  "club": "FC Barcelona",
+  "prog": "Street Stars",
+  "alt": [
+   "LW",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Ribéry|LW|124": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Champions Signature",
+  "alt": [
+   "LM"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Ricardo Carvalho|CB|124": {
+  "nat": "Portugal",
+  "club": "Heroes",
+  "prog": "Champions Signature",
+  "alt": [
+   "LB"
+  ],
+  "sm": 2,
+  "wf": 5
+ },
+ "Rivaldo|LW|124": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CAM",
+   "LM"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Ronaldinho|LW|124": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CAM",
+   "LM"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Ronaldo|ST|124": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "sm": 5,
+  "wf": 5
+ },
+ "Rooney|ST|124": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Rummenigge|ST|124": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "LW",
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Schweinsteiger|CM|124": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Scream Team",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Sneijder|CAM|124": {
+  "nat": "Netherlands",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "alt": [
+   "LM",
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Thuram|RB|124": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Totti|ST|124": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Touré|CDM|124": {
+  "nat": "Ivory Coast",
+  "club": "Heroes",
+  "prog": "Champions Signature",
+  "alt": [
+   "CM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Varane|CB|124": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Winter Wonders",
+  "sm": 2,
+  "wf": 4
+ },
+ "Vidić|CB|124": {
+  "nat": "Serbia",
+  "club": "Icons",
+  "prog": "Stellar: Capricorn",
+  "sm": 2,
+  "wf": 3
+ },
+ "Zico|CAM|124": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "CM"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Zidane|CM|124": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "van Basten|ST|124": {
+  "nat": "Netherlands",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "sm": 4,
+  "wf": 5
+ },
+ "van Persie|ST|124": {
+  "nat": "Netherlands",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 4,
+  "wf": 4
+ },
+ "Akinfenwa|CB|123": {
+  "nat": "England",
+  "club": "Classics",
+  "prog": "Shape Shifters",
+  "sm": 3,
+  "wf": 3
+ },
+ "Baggio|ST|123": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Barnes|LB|123": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Shape Shifters",
+  "alt": [
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Buffon|GK|123": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 1,
+  "wf": 2
+ },
+ "Camara|CM|123": {
+  "nat": "Senegal",
+  "club": "AS Monaco",
+  "prog": "Stellar: Capricorn",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Cambiasso|CM|123": {
+  "nat": "Argentina",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Carles Puyol|CB|123": {
+  "nat": "Spain",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "RB"
+  ],
+  "sm": 2,
+  "wf": 3
+ },
+ "David Luiz|CB|123": {
+  "nat": "Brazil",
+  "club": "Classics",
+  "prog": "Scream Team",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Davies|ST|123": {
+  "nat": "Canada",
+  "club": "FC Bayern München",
+  "prog": "Shape Shifters",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Doku|LW|123": {
+  "nat": "Belgium",
+  "club": "Manchester City",
+  "prog": "Street Stars",
+  "alt": [
+   "RW",
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Elia|LW|123": {
+  "nat": "Netherlands",
+  "club": "Classics",
+  "prog": "Street Stars",
+  "alt": [
+   "LM"
+  ],
+  "sm": 5,
+  "wf": 3
+ },
+ "Fellaini|LW|123": {
+  "nat": "Belgium",
+  "club": "Heroes",
+  "prog": "Shape Shifters",
+  "alt": [
+   "LM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Fernando Hierro|CB|123": {
+  "nat": "Spain",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 2,
+  "wf": 3
+ },
+ "Frimpong|RB|123": {
+  "nat": "Netherlands",
+  "club": "Liverpool",
+  "prog": "Stellar: Sagittarius",
+  "alt": [
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Gattuso|CDM|123": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Gilberto Silva|CDM|123": {
+  "nat": "Brazil",
+  "club": "Heroes",
+  "prog": "PL Barclays",
+  "alt": [
+   "CB",
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Guarín|CM|123": {
+  "nat": "Colombia",
+  "club": "Classics",
+  "prog": "Street Stars",
+  "alt": [
+   "CDM",
+   "CAM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Haaland|ST|123": {
+  "nat": "Norway",
+  "club": "Manchester City",
+  "prog": "Ballon d'Or",
+  "sm": 4,
+  "wf": 4
+ },
+ "Hakimi|RB|123": {
+  "nat": "Morocco",
+  "club": "Paris Saint-Germain",
+  "prog": "Ballon d'Or",
+  "sm": 4,
+  "wf": 4
+ },
+ "Huerta|LW|123": {
+  "nat": "Mexico",
+  "club": "Pumas UNAM",
+  "prog": "Stellar: Sagittarius",
+  "alt": [
+   "RW"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Hurst|ST|123": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 4,
+  "wf": 4
+ },
+ "José Sá|GK|123": {
+  "nat": "Portugal",
+  "club": "Wolverhampton Wanderers",
+  "prog": "Stellar: Capricorn",
+  "sm": 1,
+  "wf": 2
+ },
+ "Koller|GK|123": {
+  "nat": "Czech Republic",
+  "club": "Heroes",
+  "prog": "Shape Shifters",
+  "sm": 3,
+  "wf": 3
+ },
+ "Kroos|CM|123": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "CDM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Kuyt|CM|123": {
+  "nat": "Netherlands",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "alt": [
+   "CAM",
+   "RW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Lampard|CM|123": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "CAM",
+   "CDM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Makélélé|CDM|123": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "CM",
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Mbappé|ST|123": {
+  "nat": "France",
+  "club": "Real Madrid",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "LW"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Müller|ST|123": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 4,
+  "wf": 4
+ },
+ "Oblak|GK|123": {
+  "nat": "Slovenia",
+  "club": "Atlético de Madrid",
+  "prog": "Winter Wonders",
+  "sm": 1,
+  "wf": 3
+ },
+ "Okocha|CAM|123": {
+  "nat": "Nigeria",
+  "club": "Heroes",
+  "prog": "PL Barclays",
+  "alt": [
+   "RM",
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Owen|ST|123": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "sm": 4,
+  "wf": 4
+ },
+ "Pavlidis|ST|123": {
+  "nat": "Greece",
+  "club": "SL Benfica",
+  "prog": "Stellar: Scorpio",
+  "sm": 4,
+  "wf": 4
+ },
+ "Pedri|RW|123": {
+  "nat": "Spain",
+  "club": "FC Barcelona",
+  "prog": "Shape Shifters",
+  "alt": [
+   "LW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Pepe|CM|123": {
+  "nat": "Portugal",
+  "club": "Icons",
+  "prog": "Shape Shifters",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Petit|CB|123": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Shape Shifters",
+  "alt": [
+   "RB"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Pulisic|RW|123": {
+  "nat": "United States",
+  "club": "Milano FC",
+  "prog": "Winter Wonders",
+  "alt": [
+   "CAM",
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Rivellino|LW|123": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "CAM",
+   "LM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Rodri|CDM|123": {
+  "nat": "Spain",
+  "club": "FC Barcelona",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Scholes|CM|123": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Stellar: Scorpio",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Shevchenko|ST|123": {
+  "nat": "Ukraine",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "RW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Stam|CB|123": {
+  "nat": "Netherlands",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "sm": 3,
+  "wf": 3
+ },
+ "Tadić|CAM|123": {
+  "nat": "Serbia",
+  "club": "N.E.C. Nijmegen",
+  "prog": "Stellar: Scorpio",
+  "alt": [
+   "RW"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Upamecano|CB|123": {
+  "nat": "France",
+  "club": "FC Bayern München",
+  "prog": "Street Stars",
+  "sm": 3,
+  "wf": 3
+ },
+ "Vardy|ST|123": {
+  "nat": "England",
+  "club": "Burnley",
+  "prog": "Stellar: Capricorn",
+  "sm": 3,
+  "wf": 4
+ },
+ "dos Santos|LW|123": {
+  "nat": "Mexico",
+  "club": "Classics",
+  "prog": "Scream Team",
+  "alt": [
+   "CAM",
+   "RW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "van der Vaart|CAM|123": {
+  "nat": "Netherlands",
+  "club": "Heroes",
+  "prog": "PL Barclays",
+  "sm": 4,
+  "wf": 4
+ },
+ "Ødegaard|CM|123": {
+  "nat": "Norway",
+  "club": "Arsenal",
+  "prog": "Stellar: Sagittarius",
+  "sm": 5,
+  "wf": 4
+ },
+ "Agüero|ST|122": {
+  "nat": "Argentina",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "sm": 4,
+  "wf": 4
+ },
+ "Antony|RW|122": {
+  "nat": "Brazil",
+  "club": "Real Betis Balompié",
+  "prog": "Street Stars",
+  "alt": [
+   "RM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Bale|RW|122": {
+  "nat": "Wales",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "alt": [
+   "LW",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Baresi|CB|122": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "sm": 2,
+  "wf": 3
+ },
+ "Beckham|CM|122": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Bellingham|CM|122": {
+  "nat": "England",
+  "club": "Real Madrid",
+  "prog": "Outstanding",
+  "alt": [
+   "CAM",
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Best|RW|122": {
+  "nat": "Northern Ireland",
+  "club": "Icons",
+  "prog": "Numero 7",
+  "alt": [
+   "LW",
+   "CAM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Blanc|CB|122": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 2,
+  "wf": 3
+ },
+ "Boscagli|CB|122": {
+  "nat": "France",
+  "club": "Brighton & Hove Albion",
+  "prog": "UECL",
+  "sm": 3,
+  "wf": 4
+ },
+ "Bruno Fernandes|CAM|122": {
+  "nat": "Portugal",
+  "club": "Manchester United",
+  "prog": "Numero 8",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Błaszczykowski|RW|122": {
+  "nat": "Poland",
+  "club": "Classics",
+  "prog": "Scream Team",
+  "alt": [
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Campos|GK|122": {
+  "nat": "Mexico",
+  "club": "Heroes",
+  "prog": "Street Stars",
+  "sm": 1,
+  "wf": 4
+ },
+ "Campos|ST|122": {
+  "nat": "Mexico",
+  "club": "Heroes",
+  "prog": "Shape Shifters",
+  "alt": [
+   "LW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Carlos Alberto|CB|122": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Numero 4",
+  "alt": [
+   "RB"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Carragher|CB|122": {
+  "nat": "England",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "alt": [
+   "RB",
+   "LB"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Charlton|CAM|122": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Stellar: Libra",
+  "sm": 4,
+  "wf": 5
+ },
+ "Chiellini|CB|122": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "sm": 2,
+  "wf": 3
+ },
+ "Cole|LB|122": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "sm": 3,
+  "wf": 5
+ },
+ "Coppola|CB|122": {
+  "nat": "Italy",
+  "club": "Paris FC",
+  "prog": "Stellar: Capricorn",
+  "sm": 2,
+  "wf": 3
+ },
+ "Crouch|RB|122": {
+  "nat": "England",
+  "club": "Heroes",
+  "prog": "Shape Shifters",
+  "alt": [
+   "CDM",
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Cucurella|LB|122": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "The World's Game",
+  "sm": 3,
+  "wf": 3
+ },
+ "De Bruyne|CAM|122": {
+  "nat": "Belgium",
+  "club": "SSC Napoli",
+  "prog": "Winter Wonders",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "De Rossi|CDM|122": {
+  "nat": "Italy",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Debast|CB|122": {
+  "nat": "Belgium",
+  "club": "Sporting CP",
+  "prog": "Stellar: Scorpio",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Dest|RB|122": {
+  "nat": "United States",
+  "club": "PSV",
+  "prog": "Stellar: Scorpio",
+  "alt": [
+   "LB"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Donnarumma|GK|122": {
+  "nat": "Italy",
+  "club": "Manchester City",
+  "prog": "Outstanding",
+  "sm": 1,
+  "wf": 3
+ },
+ "Donovan|CAM|122": {
+  "nat": "United States",
+  "club": "Heroes",
+  "prog": "The World's Game",
+  "alt": [
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Dro Fernández|CM|122": {
+  "nat": "Spain",
+  "club": "Paris Saint-Germain",
+  "prog": "Stellar: Capricorn",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Emenike|ST|122": {
+  "nat": "Nigeria",
+  "club": "Classics",
+  "prog": "Winter Wonders",
+  "alt": [
+   "RW",
+   "LW"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Fernando Hierro|CB|122": {
+  "nat": "Spain",
+  "club": "Icons",
+  "prog": "Numero 4",
+  "sm": 2,
+  "wf": 3
+ },
+ "Gabriel|CB|122": {
+  "nat": "Brazil",
+  "club": "Arsenal",
+  "prog": "Ballon d'Or",
+  "sm": 3,
+  "wf": 3
+ },
+ "Ginola|LW|122": {
+  "nat": "France",
+  "club": "Heroes",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "ST",
+   "LM",
+   "CAM"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Gordon|LW|122": {
+  "nat": "England",
+  "club": "England",
+  "prog": "Rivals",
+  "alt": [
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Gyökeres|CB|122": {
+  "nat": "Sweden",
+  "club": "Arsenal",
+  "prog": "Shape Shifters",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Howard|GK|122": {
+  "nat": "United States",
+  "club": "Heroes",
+  "prog": "PL Barclays",
+  "sm": 1,
+  "wf": 3
+ },
+ "Iniesta|CAM|122": {
+  "nat": "Spain",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "alt": [
+   "CM",
+   "LW"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Jairzinho|RW|122": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Kaká|CAM|122": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Champions Signature",
+  "sm": 5,
+  "wf": 5
+ },
+ "Kewell|LW|122": {
+  "nat": "Australia",
+  "club": "Heroes",
+  "prog": "Scream Team",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Klose|ST|122": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 4,
+  "wf": 4
+ },
+ "Kompany|CB|122": {
+  "nat": "Belgium",
+  "club": "Heroes",
+  "prog": "Champions Club",
+  "sm": 2,
+  "wf": 3
+ },
+ "Kuyt|CM|122": {
+  "nat": "Netherlands",
+  "club": "Heroes",
+  "prog": "Champions Signature",
+  "alt": [
+   "RW",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Kvaratskhelia|LW|122": {
+  "nat": "Georgia",
+  "club": "Paris Saint-Germain",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "RW"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Lahm|RB|122": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "alt": [
+   "LB",
+   "CDM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Lampard|CM|122": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Luís Figo|RW|122": {
+  "nat": "Portugal",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "alt": [
+   "RM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Lúcio|CB|122": {
+  "nat": "Brazil",
+  "club": "Heroes",
+  "prog": "Game Changer",
+  "sm": 3,
+  "wf": 3
+ },
+ "Maddison|CM|122": {
+  "nat": "England",
+  "club": "Tottenham Hotspur",
+  "prog": "Stellar: Sagittarius",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Maicon|RB|122": {
+  "nat": "Brazil",
+  "club": "Heroes",
+  "prog": "CONMEBOL Libertadores",
+  "alt": [
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Makélélé|CDM|122": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "alt": [
+   "CM",
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Marcelo|LB|122": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Rivals",
+  "alt": [
+   "LM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Mascherano|CB|122": {
+  "nat": "Argentina",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Matuidi|CDM|122": {
+  "nat": "France",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "alt": [
+   "CM"
+  ],
+  "sm": 2,
+  "wf": 3
+ },
+ "Mbappé|LW|122": {
+  "nat": "France",
+  "club": "France",
+  "prog": "The World's Game",
+  "alt": [
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Messi|RW|122": {
+  "nat": "Argentina",
+  "club": "Inter Miami CF",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "CAM",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Murillo|CB|122": {
+  "nat": "Brazil",
+  "club": "Nottingham Forest",
+  "prog": "Street Stars",
+  "sm": 2,
+  "wf": 3
+ },
+ "Míchel Salgado|RB|122": {
+  "nat": "Spain",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "sm": 3,
+  "wf": 3
+ },
+ "Nakata|CAM|122": {
+  "nat": "Japan",
+  "club": "Heroes",
+  "prog": "The World's Game",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Neuer|CM|122": {
+  "nat": "Germany",
+  "club": "FC Bayern München",
+  "prog": "Shape Shifters",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Nuno Mendes|LB|122": {
+  "nat": "Portugal",
+  "club": "Paris Saint-Germain",
+  "prog": "Ballon d'Or",
+  "sm": 3,
+  "wf": 4
+ },
+ "Papin|ST|122": {
+  "nat": "France",
+  "club": "Heroes",
+  "prog": "Ballon d'Or",
+  "sm": 4,
+  "wf": 4
+ },
+ "Pedersen|CM|122": {
+  "nat": "Norway",
+  "club": "Heroes",
+  "prog": "PL Barclays",
+  "alt": [
+   "LM",
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 5
+ },
+ "Pelé|CAM|122": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Numero 10",
+  "alt": [
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Pirès|CDM|122": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Shape Shifters",
+  "alt": [
+   "CB"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Ribéry|LW|122": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Champions Signature",
+  "alt": [
+   "LM"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Ricardo Carvalho|CB|122": {
+  "nat": "Portugal",
+  "club": "Heroes",
+  "prog": "Champions Signature",
+  "alt": [
+   "LB"
+  ],
+  "sm": 2,
+  "wf": 5
+ },
+ "Rice|CDM|122": {
+  "nat": "England",
+  "club": "Arsenal",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Rijkaard|CDM|122": {
+  "nat": "Netherlands",
+  "club": "Icons",
+  "prog": "Numero 8",
+  "alt": [
+   "CM",
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Rodri|CDM|122": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "The World's Game",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Rossi|ST|122": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "sm": 4,
+  "wf": 4
+ },
+ "Stam|CB|122": {
+  "nat": "Netherlands",
+  "club": "Heroes",
+  "prog": "The World's Game",
+  "sm": 3,
+  "wf": 5
+ },
+ "Sturridge|ST|122": {
+  "nat": "England",
+  "club": "Heroes",
+  "prog": "PL Barclays",
+  "sm": 4,
+  "wf": 3
+ },
+ "Sócrates|CM|122": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Numero 8",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Touré|CDM|122": {
+  "nat": "Ivory Coast",
+  "club": "Heroes",
+  "prog": "Champions Signature",
+  "alt": [
+   "CM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Valverde|RB|122": {
+  "nat": "Uruguay",
+  "club": "Real Madrid",
+  "prog": "Shape Shifters",
+  "alt": [
+   "CM",
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Varane|CB|122": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Numero 4",
+  "sm": 2,
+  "wf": 4
+ },
+ "Vega|LW|122": {
+  "nat": "Mexico",
+  "club": "Deportivo Toluca FC",
+  "prog": "Stellar: Sagittarius",
+  "alt": [
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Vieira|CM|122": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Vini Jr.|LW|122": {
+  "nat": "Brazil",
+  "club": "Real Madrid",
+  "prog": "Numero 7",
+  "alt": [
+   "ST",
+   "LM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Vitinha|CM|122": {
+  "nat": "Portugal",
+  "club": "Paris Saint-Germain",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Völler|ST|122": {
+  "nat": "Germany",
+  "club": "Heroes",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Wirtz|CAM|122": {
+  "nat": "Germany",
+  "club": "Liverpool",
+  "prog": "POTM EPL",
+  "alt": [
+   "CM",
+   "LW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Witsel|CDM|122": {
+  "nat": "Belgium",
+  "club": "OGC Nice",
+  "prog": "Stellar: Capricorn",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Zambrotta|RB|122": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "LB"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Zanetti|RB|122": {
+  "nat": "Argentina",
+  "club": "Icons",
+  "prog": "Unbreakable",
+  "alt": [
+   "LB",
+   "CM"
+  ],
+  "sm": 2,
+  "wf": 4
+ },
+ "Zidane|CM|122": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Numero 10",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "van Dijk|CB|122": {
+  "nat": "Netherlands",
+  "club": "Liverpool",
+  "prog": "Outstanding",
+  "sm": 2,
+  "wf": 3
+ },
+ "van Nistelrooy|ST|122": {
+  "nat": "Netherlands",
+  "club": "Icons",
+  "prog": "Unbreakable",
+  "sm": 4,
+  "wf": 4
+ },
+ "van der Vaart|CAM|122": {
+  "nat": "Netherlands",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "sm": 4,
+  "wf": 4
+ },
+ "Adeyemi|CM|121": {
+  "nat": "Germany",
+  "club": "FC Barcelona",
+  "prog": "Shape Shifters",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Afif|LW|121": {
+  "nat": "Qatar",
+  "club": "Qatar",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "CAM",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Al Amin|LB|121": {
+  "nat": "Qatar",
+  "club": "Qatar",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "LM"
+  ],
+  "sm": 2,
+  "wf": 4
+ },
+ "Alaba|CB|121": {
+  "nat": "Austria",
+  "club": "Udinese Calcio",
+  "prog": "Winter Wonders",
+  "sm": 3,
+  "wf": 4
+ },
+ "Aursnes|CDM|121": {
+  "nat": "Norway",
+  "club": "SL Benfica",
+  "prog": "Winter Wonders",
+  "alt": [
+   "CM",
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Barcola|LW|121": {
+  "nat": "France",
+  "club": "Liverpool",
+  "prog": "UCL",
+  "alt": [
+   "RW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Barella|CM|121": {
+  "nat": "Italy",
+  "club": "Italy",
+  "prog": "Rivals",
+  "sm": 3,
+  "wf": 4
+ },
+ "Barzagli|CB|121": {
+  "nat": "Italy",
+  "club": "Heroes",
+  "prog": "Champions Club",
+  "alt": [
+   "RB"
+  ],
+  "sm": 2,
+  "wf": 3
+ },
+ "Bellingham|CAM|121": {
+  "nat": "England",
+  "club": "Real Madrid",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CM",
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Bunmathan|CM|121": {
+  "nat": "Thailand",
+  "club": "Thailand",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "LB"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Carrick|CM|121": {
+  "nat": "England",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Casemiro|CDM|121": {
+  "nat": "Brazil",
+  "club": "Brazil",
+  "prog": "Rivals",
+  "alt": [
+   "CM"
+  ],
+  "sm": 2,
+  "wf": 3
+ },
+ "Cesc Fàbregas|CM|121": {
+  "nat": "Spain",
+  "club": "Heroes",
+  "prog": "Numero 4",
+  "alt": [
+   "CAM",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Cherki|RW|121": {
+  "nat": "France",
+  "club": "France",
+  "prog": "Rivals",
+  "alt": [
+   "RM",
+   "CAM"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Circati|CB|121": {
+  "nat": "Australia",
+  "club": "Australia",
+  "prog": "Road to Asian Cup",
+  "sm": 2,
+  "wf": 3
+ },
+ "Cole|RW|121": {
+  "nat": "England",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "alt": [
+   "LW",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Cucurella|LB|121": {
+  "nat": "Spain",
+  "club": "Real Madrid",
+  "prog": "Ballon d'Or",
+  "sm": 3,
+  "wf": 3
+ },
+ "Dani Olmo|CAM|121": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "The World's Game",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "David Luiz|CDM|121": {
+  "nat": "Brazil",
+  "club": "Classics",
+  "prog": "Prime Icon",
+  "alt": [
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Davies|LB|121": {
+  "nat": "Canada",
+  "club": "FC Bayern München",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "LM",
+   "LW"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Desailly|CB|121": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 2,
+  "wf": 3
+ },
+ "Diogo Nascimento|CM|121": {
+  "nat": "Portugal",
+  "club": "Rio Ave FC",
+  "prog": "Stellar: Scorpio",
+  "sm": 2,
+  "wf": 3
+ },
+ "Donnarumma|GK|121": {
+  "nat": "Italy",
+  "club": "Manchester City",
+  "prog": "Champions Club",
+  "sm": 1,
+  "wf": 3
+ },
+ "Dumfries|RB|121": {
+  "nat": "Netherlands",
+  "club": "Netherlands",
+  "prog": "Rivals",
+  "sm": 2,
+  "wf": 3
+ },
+ "Dunga|CDM|121": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Numero 8",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Díaz|LW|121": {
+  "nat": "Colombia",
+  "club": "FC Bayern München",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "LM",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Eggestein|CDM|121": {
+  "nat": "Germany",
+  "club": "Sport-Club Freiburg",
+  "prog": "UECL",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Fernández|CM|121": {
+  "nat": "Argentina",
+  "club": "Manchester City",
+  "prog": "Scream Team",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Gerrard|CM|121": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Gilberto Silva|CDM|121": {
+  "nat": "Brazil",
+  "club": "Heroes",
+  "prog": "Ginga",
+  "alt": [
+   "CB",
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Guti|CAM|121": {
+  "nat": "Spain",
+  "club": "Heroes",
+  "prog": "Street Stars",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Güler|CAM|121": {
+  "nat": "Türkiye",
+  "club": "Real Madrid",
+  "prog": "Scream Team",
+  "alt": [
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Hagi|LW|121": {
+  "nat": "Romania",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "alt": [
+   "CM",
+   "LM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Hazard|LW|121": {
+  "nat": "Belgium",
+  "club": "Heroes",
+  "prog": "Numero 10",
+  "alt": [
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Herrington|CB|121": {
+  "nat": "Australia",
+  "club": "Australia",
+  "prog": "Road to Asian Cup",
+  "sm": 2,
+  "wf": 3
+ },
+ "Hofmann|CAM|121": {
+  "nat": "Germany",
+  "club": "Bayer 04 Leverkusen",
+  "prog": "UEL",
+  "sm": 3,
+  "wf": 4
+ },
+ "Hwang In Beom|CM|121": {
+  "nat": "Korea Republic",
+  "club": "Korea Republic",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "CDM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Højbjerg|CDM|121": {
+  "nat": "Denmark",
+  "club": "Olympique de Marseille",
+  "prog": "Winter Wonders",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "James|RB|121": {
+  "nat": "England",
+  "club": "Chelsea",
+  "prog": "Winter Wonders",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "João Neves|CM|121": {
+  "nat": "Portugal",
+  "club": "Paris Saint-Germain",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "João Neves|CAM|121": {
+  "nat": "Portugal",
+  "club": "Paris Saint-Germain",
+  "prog": "Shape Shifters",
+  "alt": [
+   "LW",
+   "RW"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Kamada|CM|121": {
+  "nat": "Japan",
+  "club": "Japan",
+  "prog": "Road to Asian Cup",
+  "sm": 3,
+  "wf": 4
+ },
+ "Kimmich|CDM|121": {
+  "nat": "Germany",
+  "club": "Germany",
+  "prog": "Rivals",
+  "alt": [
+   "CM",
+   "RB"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Koeman|CB|121": {
+  "nat": "Netherlands",
+  "club": "Icons",
+  "prog": "Numero 4",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Kohler|CB|121": {
+  "nat": "Germany",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "sm": 2,
+  "wf": 3
+ },
+ "Kroos|CM|121": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "alt": [
+   "CDM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Kulusevski|CM|121": {
+  "nat": "Sweden",
+  "club": "Tottenham Hotspur",
+  "prog": "Winter Wonders",
+  "alt": [
+   "RW",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Kvaratskhelia|LW|121": {
+  "nat": "Georgia",
+  "club": "Paris Saint-Germain",
+  "prog": "Champions Club",
+  "alt": [
+   "RW"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Lamine Yamal|RW|121": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "The World's Game",
+  "alt": [
+   "RM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Lee Kang In|RW|121": {
+  "nat": "Korea Republic",
+  "club": "Korea Republic",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Martínez|GK|121": {
+  "nat": "Argentina",
+  "club": "Argentina",
+  "prog": "Rivals",
+  "sm": 1,
+  "wf": 4
+ },
+ "Messi|CAM|121": {
+  "nat": "Argentina",
+  "club": "Inter Miami CF",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "ST",
+   "RW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Messi|RW|121": {
+  "nat": "Argentina",
+  "club": "Argentina",
+  "prog": "The World's Game",
+  "alt": [
+   "CAM",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Mickelson|LB|121": {
+  "nat": "Thailand",
+  "club": "Thailand",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "RB"
+  ],
+  "sm": 2,
+  "wf": 4
+ },
+ "Musiala|CAM|121": {
+  "nat": "Germany",
+  "club": "Germany",
+  "prog": "Rivals",
+  "alt": [
+   "LM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Nasri|CAM|121": {
+  "nat": "France",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Nesta|CB|121": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 2,
+  "wf": 3
+ },
+ "Neuer|GK|121": {
+  "nat": "Germany",
+  "club": "FC Bayern München",
+  "prog": "The World's Game",
+  "sm": 1,
+  "wf": 4
+ },
+ "Nico Williams|LW|121": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "Rivals",
+  "alt": [
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Nuno Mendes|LB|121": {
+  "nat": "Portugal",
+  "club": "Portugal",
+  "prog": "The World's Game",
+  "sm": 3,
+  "wf": 4
+ },
+ "Palmer|CAM|121": {
+  "nat": "England",
+  "club": "Chelsea",
+  "prog": "Winter Wonders",
+  "alt": [
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Pedri|CM|121": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "Rivals",
+  "alt": [
+   "CDM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Pepe|CB|121": {
+  "nat": "Portugal",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "sm": 2,
+  "wf": 3
+ },
+ "Petit|CDM|121": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "CM",
+   "LB"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Pirlo|CM|121": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Quaresma|RW|121": {
+  "nat": "Portugal",
+  "club": "Heroes",
+  "prog": "Game Changer",
+  "alt": [
+   "LW",
+   "RM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Rafael Leão|LW|121": {
+  "nat": "Portugal",
+  "club": "Galatasaray SK",
+  "prog": "Street Stars",
+  "alt": [
+   "LM",
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Ramires|CDM|121": {
+  "nat": "Brazil",
+  "club": "Heroes",
+  "prog": "Game Changer",
+  "alt": [
+   "CM",
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Riquelme|CAM|121": {
+  "nat": "Argentina",
+  "club": "Icons",
+  "prog": "CONMEBOL Libertadores",
+  "alt": [
+   "CM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Saka|RW|121": {
+  "nat": "England",
+  "club": "Arsenal",
+  "prog": "Numero 7",
+  "alt": [
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Sano|CDM|121": {
+  "nat": "Japan",
+  "club": "Japan",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "CM"
+  ],
+  "sm": 2,
+  "wf": 3
+ },
+ "Schweinsteiger|CM|121": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "alt": [
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Shaqiri|RW|121": {
+  "nat": "Switzerland",
+  "club": "FC Basel 1893",
+  "prog": "Stellar: Libra",
+  "alt": [
+   "CAM",
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Shukurov|CM|121": {
+  "nat": "Uzbekistan",
+  "club": "Uzbekistan",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "CDM",
+   "CAM"
+  ],
+  "sm": 2,
+  "wf": 4
+ },
+ "Sneijder|CAM|121": {
+  "nat": "Netherlands",
+  "club": "Heroes",
+  "prog": "Champions Club",
+  "alt": [
+   "LM",
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Son Heung Min|LW|121": {
+  "nat": "Korea Republic",
+  "club": "LAFC",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Songkrasin|CAM|121": {
+  "nat": "Thailand",
+  "club": "Thailand",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Souttar|CB|121": {
+  "nat": "Australia",
+  "club": "Australia",
+  "prog": "Road to Asian Cup",
+  "sm": 2,
+  "wf": 3
+ },
+ "Steijn|CAM|121": {
+  "nat": "Netherlands",
+  "club": "Feyenoord",
+  "prog": "Stellar: Scorpio",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Szoboszlai|RB|121": {
+  "nat": "Hungary",
+  "club": "Liverpool",
+  "prog": "Shape Shifters",
+  "alt": [
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Sánchez|RB|121": {
+  "nat": "Mexico",
+  "club": "Atlas FC",
+  "prog": "Stellar: Sagittarius",
+  "sm": 3,
+  "wf": 4
+ },
+ "Tanaka|CM|121": {
+  "nat": "Japan",
+  "club": "Japan",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Tsygankov|RW|121": {
+  "nat": "Ukraine",
+  "club": "Ajax",
+  "prog": "Stellar: Scorpio",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Unai Simón|GK|121": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "The World's Game",
+  "sm": 1,
+  "wf": 3
+ },
+ "Verón|CM|121": {
+  "nat": "Argentina",
+  "club": "Icons",
+  "prog": "Prime Icon",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Vini Jr.|LW|121": {
+  "nat": "Brazil",
+  "club": "Real Madrid",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "ST",
+   "LM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Walcott|RW|121": {
+  "nat": "England",
+  "club": "Classics",
+  "prog": "Unbreakable",
+  "alt": [
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Zorgane|CDM|121": {
+  "nat": "Algeria",
+  "club": "Royale Union Saint-Gilloise",
+  "prog": "Stellar: Capricorn",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 5
+ },
+ "Čech|GK|121": {
+  "nat": "Czech Republic",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "sm": 1,
+  "wf": 3
+ },
+ "Škriniar|CB|121": {
+  "nat": "Slovakia",
+  "club": "Fenerbahçe SK",
+  "prog": "Winter Wonders",
+  "sm": 2,
+  "wf": 3
+ },
+ "Adeyemi|RW|120": {
+  "nat": "Germany",
+  "club": "FC Barcelona",
+  "prog": "Scream Team",
+  "alt": [
+   "LW",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Afif|LW|120": {
+  "nat": "Qatar",
+  "club": "Qatar",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "CAM",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Aimar|CAM|120": {
+  "nat": "Argentina",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "sm": 4,
+  "wf": 4
+ },
+ "Anderson|CDM|120": {
+  "nat": "England",
+  "club": "England",
+  "prog": "Rivals",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "André Gomes|GK|120": {
+  "nat": "Portugal",
+  "club": "Casa Pia AC",
+  "prog": "Stellar: Scorpio",
+  "sm": 1,
+  "wf": 5
+ },
+ "Barnes|LW|120": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Best|RW|120": {
+  "nat": "Northern Ireland",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "LW",
+   "CAM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Bos|LB|120": {
+  "nat": "Australia",
+  "club": "Feyenoord",
+  "prog": "Stellar: Scorpio",
+  "alt": [
+   "LW"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Buffon|GK|120": {
+  "nat": "Italy",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "sm": 1,
+  "wf": 2
+ },
+ "C. Ronaldo|LW|120": {
+  "nat": "Portugal",
+  "club": "Portugal",
+  "prog": "The World's Game",
+  "alt": [
+   "RW",
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Cafu|RB|120": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "sm": 4,
+  "wf": 3
+ },
+ "Calafiori|LB|120": {
+  "nat": "Italy",
+  "club": "Italy",
+  "prog": "Rivals",
+  "alt": [
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Capdevila|LB|120": {
+  "nat": "Spain",
+  "club": "Heroes",
+  "prog": "The World's Game",
+  "sm": 3,
+  "wf": 3
+ },
+ "Casemiro|CDM|120": {
+  "nat": "Brazil",
+  "club": "Brazil",
+  "prog": "The World's Game",
+  "alt": [
+   "CM"
+  ],
+  "sm": 2,
+  "wf": 3
+ },
+ "Casillas|GK|120": {
+  "nat": "Spain",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "sm": 1,
+  "wf": 5
+ },
+ "Castagne|RB|120": {
+  "nat": "Belgium",
+  "club": "Belgium",
+  "prog": "The World's Game",
+  "alt": [
+   "RM"
+  ],
+  "sm": 2,
+  "wf": 3
+ },
+ "Cha Bum Kun|RW|120": {
+  "nat": "Korea Republic",
+  "club": "Icons",
+  "prog": "TOTS",
+  "alt": [
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Charlton|CAM|120": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "sm": 4,
+  "wf": 5
+ },
+ "Cole|LB|120": {
+  "nat": "England",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 3,
+  "wf": 3
+ },
+ "Courtois|GK|120": {
+  "nat": "Belgium",
+  "club": "Real Madrid",
+  "prog": "Champions Club",
+  "sm": 1,
+  "wf": 3
+ },
+ "Cucurella|LB|120": {
+  "nat": "Spain",
+  "club": "Real Madrid",
+  "prog": "3rd Anniversary",
+  "sm": 3,
+  "wf": 3
+ },
+ "Da Cunha|CDM|120": {
+  "nat": "France",
+  "club": "France",
+  "prog": "Rivals",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Dembélé|RW|120": {
+  "nat": "France",
+  "club": "Paris Saint-Germain",
+  "prog": "UCL Best XI",
+  "alt": [
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Dimarco|LB|120": {
+  "nat": "Italy",
+  "club": "Lombardia FC",
+  "prog": "Ballon d'Or",
+  "sm": 4,
+  "wf": 4
+ },
+ "Diogo Dalot|RB|120": {
+  "nat": "Portugal",
+  "club": "Manchester United",
+  "prog": "Winter Wonders",
+  "alt": [
+   "LB"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Diomande|RW|120": {
+  "nat": "Ivory Coast",
+  "club": "Real Madrid",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "LW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Donnarumma|GK|120": {
+  "nat": "Italy",
+  "club": "Manchester City",
+  "prog": "Outstanding",
+  "sm": 1,
+  "wf": 3
+ },
+ "Donovan|CAM|120": {
+  "nat": "United States",
+  "club": "Heroes",
+  "prog": "The World's Game",
+  "alt": [
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Doué|RW|120": {
+  "nat": "France",
+  "club": "France",
+  "prog": "Rivals",
+  "alt": [
+   "LW",
+   "CM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Dybala|CDM|120": {
+  "nat": "Argentina",
+  "club": "AS Roma",
+  "prog": "Shape Shifters",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Díaz|LW|120": {
+  "nat": "Colombia",
+  "club": "FC Bayern München",
+  "prog": "Champions Club",
+  "alt": [
+   "LM",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Ederson|GK|120": {
+  "nat": "Brazil",
+  "club": "Fenerbahçe SK",
+  "prog": "Street Stars",
+  "sm": 1,
+  "wf": 3
+ },
+ "Essien|CDM|120": {
+  "nat": "Ghana",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Estêvão|RW|120": {
+  "nat": "Brazil",
+  "club": "Chelsea",
+  "prog": "Champions Club",
+  "alt": [
+   "RM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Ferran Torres|LW|120": {
+  "nat": "Spain",
+  "club": "Paris Saint-Germain",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "RW",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Foden|RW|120": {
+  "nat": "England",
+  "club": "Manchester City",
+  "prog": "Champions Club",
+  "alt": [
+   "CM",
+   "LW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Grimaldo|LB|120": {
+  "nat": "Spain",
+  "club": "Atlético de Madrid",
+  "prog": "Scream Team",
+  "alt": [
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Gvardiol|LB|120": {
+  "nat": "Croatia",
+  "club": "Manchester City",
+  "prog": "Champions Club",
+  "alt": [
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 5
+ },
+ "Hansen|GK|120": {
+  "nat": "Denmark",
+  "club": "FC Nordsjælland",
+  "prog": "UECL",
+  "sm": 1,
+  "wf": 3
+ },
+ "Haraldsson|CAM|120": {
+  "nat": "Iceland",
+  "club": "LOSC",
+  "prog": "Winter Wonders",
+  "alt": [
+   "LM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Hoeneß|CAM|120": {
+  "nat": "Germany",
+  "club": "Heroes",
+  "prog": "Rivals",
+  "alt": [
+   "RM",
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Iniesta|CAM|120": {
+  "nat": "Spain",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "alt": [
+   "CM",
+   "LW"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Johansson|GK|120": {
+  "nat": "Sweden",
+  "club": "Stoke City",
+  "prog": "Winter Wonders",
+  "sm": 1,
+  "wf": 3
+ },
+ "Kahn|GK|120": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "sm": 1,
+  "wf": 2
+ },
+ "Kayode|RB|120": {
+  "nat": "Italy",
+  "club": "Italy",
+  "prog": "Rivals",
+  "sm": 4,
+  "wf": 3
+ },
+ "Kobel|GK|120": {
+  "nat": "Switzerland",
+  "club": "Switzerland",
+  "prog": "The World's Game",
+  "sm": 1,
+  "wf": 3
+ },
+ "Kvaratskhelia|LW|120": {
+  "nat": "Georgia",
+  "club": "Paris Saint-Germain",
+  "prog": "UCL Best XI",
+  "alt": [
+   "RW"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Lamine Yamal|RW|120": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "The World's Game",
+  "alt": [
+   "RM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Laudrup|CAM|120": {
+  "nat": "Denmark",
+  "club": "Icons",
+  "prog": "Winter Wonders",
+  "alt": [
+   "LW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Layún|RB|120": {
+  "nat": "Mexico",
+  "club": "Classics",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 5
+ },
+ "Lee Kang In|RW|120": {
+  "nat": "Korea Republic",
+  "club": "Korea Republic",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Ljungberg|LW|120": {
+  "nat": "Sweden",
+  "club": "Heroes",
+  "prog": "Winter Wonders",
+  "alt": [
+   "LM",
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Lunin|GK|120": {
+  "nat": "Ukraine",
+  "club": "Real Madrid",
+  "prog": "Winter Wonders",
+  "sm": 1,
+  "wf": 3
+ },
+ "Luís Figo|RW|120": {
+  "nat": "Portugal",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "alt": [
+   "RM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Maignan|GK|120": {
+  "nat": "France",
+  "club": "France",
+  "prog": "Rivals",
+  "sm": 1,
+  "wf": 4
+ },
+ "Mané|LW|120": {
+  "nat": "Senegal",
+  "club": "Al Nassr",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "RW",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Maradona|RW|120": {
+  "nat": "Argentina",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "ST",
+   "CAM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Martínez|GK|120": {
+  "nat": "Argentina",
+  "club": "Argentina",
+  "prog": "The World's Game",
+  "sm": 1,
+  "wf": 4
+ },
+ "Mbappé|LW|120": {
+  "nat": "France",
+  "club": "Real Madrid",
+  "prog": "TOTS Ultimate",
+  "alt": [
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Messi|RW|120": {
+  "nat": "Argentina",
+  "club": "Argentina",
+  "prog": "The World's Game",
+  "alt": [
+   "CAM",
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Musiala|CAM|120": {
+  "nat": "Germany",
+  "club": "FC Bayern München",
+  "prog": "Winter Wonders",
+  "alt": [
+   "LM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Nakata|CAM|120": {
+  "nat": "Japan",
+  "club": "Heroes",
+  "prog": "The World's Game",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Nedeljković|RB|120": {
+  "nat": "Serbia",
+  "club": "Rangers",
+  "prog": "Stellar: Sagittarius",
+  "sm": 2,
+  "wf": 3
+ },
+ "Nedvěd|LW|120": {
+  "nat": "Czech Republic",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "alt": [
+   "LM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Neymar Jr|LW|120": {
+  "nat": "Brazil",
+  "club": "Brazil",
+  "prog": "The World's Game",
+  "alt": [
+   "CAM",
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Nmecha|CDM|120": {
+  "nat": "Germany",
+  "club": "Borussia Dortmund",
+  "prog": "Numero 8",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Nuno Mendes|LB|120": {
+  "nat": "Portugal",
+  "club": "Paris Saint-Germain",
+  "prog": "TOTS",
+  "sm": 3,
+  "wf": 4
+ },
+ "Nübel|GK|120": {
+  "nat": "Germany",
+  "club": "Beşiktaş JK",
+  "prog": "Stellar: Libra",
+  "sm": 1,
+  "wf": 5
+ },
+ "Olise|RW|120": {
+  "nat": "France",
+  "club": "FC Bayern München",
+  "prog": "TOTS Ultimate",
+  "alt": [
+   "RM",
+   "CAM"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Pasveer|GK|120": {
+  "nat": "Netherlands",
+  "club": "FC Twente",
+  "prog": "Stellar: Scorpio",
+  "sm": 1,
+  "wf": 4
+ },
+ "Pedro Porro|RB|120": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "The World's Game",
+  "sm": 3,
+  "wf": 3
+ },
+ "Pickford|GK|120": {
+  "nat": "England",
+  "club": "England",
+  "prog": "Rivals",
+  "sm": 1,
+  "wf": 4
+ },
+ "Pirès|LW|120": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "RM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Rice|CDM|120": {
+  "nat": "England",
+  "club": "England",
+  "prog": "The World's Game",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Riise|LB|120": {
+  "nat": "Norway",
+  "club": "Heroes",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "LM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Rijkaard|CDM|120": {
+  "nat": "Netherlands",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "alt": [
+   "CM",
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Riquelme|CAM|120": {
+  "nat": "Argentina",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "alt": [
+   "CM"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Rivaldo|LW|120": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "alt": [
+   "ST",
+   "RW"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Rivellino|CAM|120": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "The World's Game",
+  "alt": [
+   "LW"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Rodri|CDM|120": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "The World's Game",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Ronaldinho|LW|120": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Ginga",
+  "alt": [
+   "CAM"
+  ],
+  "sm": 5,
+  "wf": 5
+ },
+ "Salah|RW|120": {
+  "nat": "Egypt",
+  "club": "Egypt",
+  "prog": "The World's Game",
+  "alt": [
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Shevchenko|RW|120": {
+  "nat": "Ukraine",
+  "club": "Icons",
+  "prog": "Future Stars",
+  "alt": [
+   "ST"
+  ],
+  "sm": 4,
+  "wf": 5
+ },
+ "Sócrates|CAM|120": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Rivals",
+  "sm": 4,
+  "wf": 5
+ },
+ "Tagliafico|LB|120": {
+  "nat": "Argentina",
+  "club": "Argentina",
+  "prog": "Rivals",
+  "sm": 3,
+  "wf": 3
+ },
+ "Thuram|CDM|120": {
+  "nat": "France",
+  "club": "Juventus FC",
+  "prog": "Champions Club",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Tonali|CDM|120": {
+  "nat": "Italy",
+  "club": "Tottenham Hotspur",
+  "prog": "Top Duos",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Tonali|RW|120": {
+  "nat": "Italy",
+  "club": "Tottenham Hotspur",
+  "prog": "Shape Shifters",
+  "alt": [
+   "LW"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Torreira|CDM|120": {
+  "nat": "Uruguay",
+  "club": "Galatasaray SK",
+  "prog": "Winter Wonders",
+  "alt": [
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Unai Simón|GK|120": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "Rivals",
+  "sm": 1,
+  "wf": 3
+ },
+ "Vanderson|RB|120": {
+  "nat": "Brazil",
+  "club": "Brazil",
+  "prog": "Rivals",
+  "alt": [
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Veltman|RB|120": {
+  "nat": "Netherlands",
+  "club": "West Ham United",
+  "prog": "Stellar: Capricorn",
+  "sm": 2,
+  "wf": 4
+ },
+ "Vini Jr.|LW|120": {
+  "nat": "Brazil",
+  "club": "Brazil",
+  "prog": "The World's Game",
+  "alt": [
+   "ST"
+  ],
+  "sm": 5,
+  "wf": 4
+ },
+ "Víctor Gómez|RB|120": {
+  "nat": "Spain",
+  "club": "SC Braga",
+  "prog": "UECL",
+  "alt": [
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Wiegele|GK|120": {
+  "nat": "Austria",
+  "club": "FC Viktoria Plzeň",
+  "prog": "UEL",
+  "sm": 1,
+  "wf": 3
+ },
+ "Xabi Alonso|CDM|120": {
+  "nat": "Spain",
+  "club": "Icons",
+  "prog": "Ballon d'Or",
+  "alt": [
+   "CM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Zanetti|RB|120": {
+  "nat": "Argentina",
+  "club": "Icons",
+  "prog": "TOTS",
+  "sm": 2,
+  "wf": 4
+ },
+ "ter Stegen|GK|120": {
+  "nat": "Germany",
+  "club": "Germany",
+  "prog": "Rivals",
+  "sm": 1,
+  "wf": 4
+ },
+ "van Bommel|LW|120": {
+  "nat": "Netherlands",
+  "club": "Netherlands",
+  "prog": "Rivals",
+  "sm": 3,
+  "wf": 3
+ },
+ "van der Sar|GK|120": {
+  "nat": "Netherlands",
+  "club": "Icons",
+  "prog": "Record Holders",
+  "sm": 1,
+  "wf": 3
+ },
+ "Abdulhamid|RB|119": {
+  "nat": "Saudi Arabia",
+  "club": "Saudi Arabia",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Abedi Pelé|LW|119": {
+  "nat": "Ghana",
+  "club": "Heroes",
+  "prog": "Prime Icon",
+  "alt": [
+   "LM",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Adeyemi|RW|119": {
+  "nat": "Germany",
+  "club": "FC Barcelona",
+  "prog": "Team of the Week",
+  "alt": [
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Alexander-Arnold|RB|119": {
+  "nat": "England",
+  "club": "England",
+  "prog": "Rivals",
+  "sm": 3,
+  "wf": 4
+ },
+ "Best|RW|119": {
+  "nat": "Northern Ireland",
+  "club": "Icons",
+  "prog": "TOTS",
+  "alt": [
+   "RM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Brown|LB|119": {
+  "nat": "Germany",
+  "club": "Germany",
+  "prog": "Rivals",
+  "sm": 4,
+  "wf": 3
+ },
+ "Bureerat|RB|119": {
+  "nat": "Thailand",
+  "club": "Thailand",
+  "prog": "Road to Asian Cup",
+  "sm": 2,
+  "wf": 3
+ },
+ "Camara|RB|119": {
+  "nat": "Senegal",
+  "club": "RSC Anderlecht",
+  "prog": "Stellar: Capricorn",
+  "alt": [
+   "LM",
+   "RM"
+  ],
+  "sm": 2,
+  "wf": 4
+ },
+ "Casteels|GK|119": {
+  "nat": "Belgium",
+  "club": "Al Qadsiah",
+  "prog": "Unbreakable",
+  "sm": 1,
+  "wf": 2
+ },
+ "Cole|RW|119": {
+  "nat": "England",
+  "club": "Heroes",
+  "prog": "Champions Club",
+  "alt": [
+   "LW",
+   "CAM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Cucurella|LB|119": {
+  "nat": "Spain",
+  "club": "Spain",
+  "prog": "The World's Game",
+  "sm": 3,
+  "wf": 3
+ },
+ "Davies|LB|119": {
+  "nat": "Canada",
+  "club": "Canada",
+  "prog": "The World's Game",
+  "alt": [
+   "LM",
+   "LW"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "De Gea|GK|119": {
+  "nat": "Spain",
+  "club": "ACF Fiorentina",
+  "prog": "Game Changer",
+  "sm": 2,
+  "wf": 2
+ },
+ "Dimarco|LB|119": {
+  "nat": "Italy",
+  "club": "Lombardia FC",
+  "prog": "TOTS Ultimate",
+  "alt": [
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Douglas Santos|LB|119": {
+  "nat": "Brazil",
+  "club": "Brazil",
+  "prog": "The World's Game",
+  "sm": 3,
+  "wf": 3
+ },
+ "Gaaei|RB|119": {
+  "nat": "Denmark",
+  "club": "Ajax",
+  "prog": "Stellar: Scorpio",
+  "sm": 3,
+  "wf": 1
+ },
+ "Giroud|GK|119": {
+  "nat": "France",
+  "club": "LOSC",
+  "prog": "Shape Shifters",
+  "sm": 3,
+  "wf": 3
+ },
+ "Goodman|GK|119": {
+  "nat": "Canada",
+  "club": "Dundee FC",
+  "prog": "Stellar: Sagittarius",
+  "sm": 1,
+  "wf": 3
+ },
+ "Gusto|RB|119": {
+  "nat": "France",
+  "club": "Chelsea",
+  "prog": "Champions Club",
+  "sm": 3,
+  "wf": 3
+ },
+ "Hato|LB|119": {
+  "nat": "Netherlands",
+  "club": "Chelsea",
+  "prog": "Street Stars",
+  "alt": [
+   "CB"
+  ],
+  "sm": 2,
+  "wf": 3
+ },
+ "Hernández|LB|119": {
+  "nat": "France",
+  "club": "France",
+  "prog": "The World's Game",
+  "alt": [
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 3
+ },
+ "Hincapié|LB|119": {
+  "nat": "Ecuador",
+  "club": "Ecuador",
+  "prog": "The World's Game",
+  "alt": [
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Howard|GK|119": {
+  "nat": "United States",
+  "club": "Heroes",
+  "prog": "3rd Anniversary",
+  "sm": 1,
+  "wf": 3
+ },
+ "James|RB|119": {
+  "nat": "England",
+  "club": "England",
+  "prog": "The World's Game",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Kadıoğlu|LB|119": {
+  "nat": "Türkiye",
+  "club": "Brighton & Hove Albion",
+  "prog": "Street Stars",
+  "alt": [
+   "RB"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Kewell|LW|119": {
+  "nat": "Australia",
+  "club": "Heroes",
+  "prog": "Champions Club",
+  "alt": [
+   "CAM",
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Koundé|RB|119": {
+  "nat": "France",
+  "club": "France",
+  "prog": "Rivals",
+  "alt": [
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Lizarazu|LB|119": {
+  "nat": "France",
+  "club": "Heroes",
+  "prog": "Prime Icon",
+  "sm": 3,
+  "wf": 3
+ },
+ "Ljungberg|RW|119": {
+  "nat": "Sweden",
+  "club": "Heroes",
+  "prog": "Record Holders",
+  "alt": [
+   "LW",
+   "LM"
+  ],
+  "sm": 4,
+  "wf": 4
+ },
+ "Marcelo|LB|119": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "sm": 5,
+  "wf": 4
+ },
+ "Mascherano|CDM|119": {
+  "nat": "Argentina",
+  "club": "Heroes",
+  "prog": "Champions Club",
+  "alt": [
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Mickelson|LB|119": {
+  "nat": "Thailand",
+  "club": "Thailand",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "RB"
+  ],
+  "sm": 2,
+  "wf": 4
+ },
+ "Miszta|GK|119": {
+  "nat": "Poland",
+  "club": "Rio Ave FC",
+  "prog": "Stellar: Scorpio",
+  "sm": 1,
+  "wf": 2
+ },
+ "Muñoz|RB|119": {
+  "nat": "Colombia",
+  "club": "Colombia",
+  "prog": "The World's Game",
+  "sm": 3,
+  "wf": 3
+ },
+ "Nozawa|GK|119": {
+  "nat": "Japan",
+  "club": "Royal Antwerp FC",
+  "prog": "Stellar: Capricorn",
+  "sm": 1,
+  "wf": 3
+ },
+ "Nuno Mendes|LB|119": {
+  "nat": "Portugal",
+  "club": "Paris Saint-Germain",
+  "prog": "UCL Best XI",
+  "sm": 3,
+  "wf": 4
+ },
+ "O'Reilly|LB|119": {
+  "nat": "England",
+  "club": "Manchester City",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "LM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Paes|GK|119": {
+  "nat": "Indonesia",
+  "club": "Indonesia",
+  "prog": "Road to Asian Cup",
+  "sm": 1,
+  "wf": 3
+ },
+ "Roberto Carlos|LB|119": {
+  "nat": "Brazil",
+  "club": "Icons",
+  "prog": "Pitch Perfect",
+  "sm": 3,
+  "wf": 4
+ },
+ "Schmeichel|GK|119": {
+  "nat": "Denmark",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "sm": 1,
+  "wf": 3
+ },
+ "Sidny Cabral|RB|119": {
+  "nat": "Cape Verde Islands",
+  "club": "Cabo Verde",
+  "prog": "The World's Game",
+  "alt": [
+   "LB",
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Svensson|LB|119": {
+  "nat": "Sweden",
+  "club": "Borussia Dortmund",
+  "prog": "Winter Wonders",
+  "alt": [
+   "LM"
+  ],
+  "sm": 2,
+  "wf": 4
+ },
+ "Svilar|GK|119": {
+  "nat": "Serbia",
+  "club": "AS Roma",
+  "prog": "Ballon d'Or",
+  "sm": 2,
+  "wf": 3
+ },
+ "Timber|RB|119": {
+  "nat": "Netherlands",
+  "club": "Netherlands",
+  "prog": "Rivals",
+  "alt": [
+   "LB",
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Valle|GK|119": {
+  "nat": "Ecuador",
+  "club": "Liga Deportiva Universitaria",
+  "prog": "CONMEBOL Libertadores",
+  "sm": 1,
+  "wf": 2
+ },
+ "Verbruggen|GK|119": {
+  "nat": "Netherlands",
+  "club": "Netherlands",
+  "prog": "Rivals",
+  "sm": 1,
+  "wf": 4
+ },
+ "ter Stegen|GK|119": {
+  "nat": "Germany",
+  "club": "Ajax",
+  "prog": "3rd Anniversary",
+  "sm": 1,
+  "wf": 4
+ },
+ "Álvaro Carreras|LB|119": {
+  "nat": "Spain",
+  "club": "Real Madrid",
+  "prog": "Street Stars",
+  "alt": [
+   "CB"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Abdulhamid|RB|118": {
+  "nat": "Saudi Arabia",
+  "club": "Saudi Arabia",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Al Amin|LB|118": {
+  "nat": "Qatar",
+  "club": "Qatar",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "LM"
+  ],
+  "sm": 2,
+  "wf": 4
+ },
+ "Alizhonov|RB|118": {
+  "nat": "Uzbekistan",
+  "club": "Uzbekistan",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "RM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Bos|LB|118": {
+  "nat": "Australia",
+  "club": "Australia",
+  "prog": "Road to Asian Cup",
+  "alt": [
+   "LW"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Dorn|RB|118": {
+  "nat": "Germany",
+  "club": "FC Luzern",
+  "prog": "Stellar: Libra",
+  "alt": [
+   "CM",
+   "RM"
+  ],
+  "sm": 2,
+  "wf": 4
+ },
+ "James|RB|118": {
+  "nat": "England",
+  "club": "Chelsea",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Lahm|LB|118": {
+  "nat": "Germany",
+  "club": "Icons",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "RB"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Marcos Llorente|RB|118": {
+  "nat": "Spain",
+  "club": "Atlético de Madrid",
+  "prog": "3rd Anniversary",
+  "alt": [
+   "RM",
+   "CM"
+  ],
+  "sm": 3,
+  "wf": 4
+ },
+ "Molina|RB|118": {
+  "nat": "Argentina",
+  "club": "AS Roma",
+  "prog": "3rd Anniversary",
+  "sm": 3,
+  "wf": 3
+ },
+ "Petit|LB|118": {
+  "nat": "France",
+  "club": "Icons",
+  "prog": "Champions Club",
+  "alt": [
+   "CM",
+   "CDM"
+  ],
+  "sm": 3,
+  "wf": 3
+ },
+ "Reyes|RB|118": {
+  "nat": "Mexico",
+  "club": "Club América",
+  "prog": "Scream Team",
+  "alt": [
+   "CB",
+   "CDM"
+  ],
+  "sm": 2,
+  "wf": 4
+ }
+}
