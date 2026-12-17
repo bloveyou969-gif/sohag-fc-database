@@ -439,6 +439,11 @@ footer{padding:0!important;margin-top:44px}
 .slot .avatar{margin:3px auto 2px}
 .slot .sname{font-weight:900;font-size:12px;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px #000}
 .slot .smeta{color:#bfe0ff;font-size:9px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.src-chip{display:block;margin-top:2px;color:#8ff5c8;font-size:8.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preset-summary{margin:12px auto;max-width:980px;background:linear-gradient(165deg,rgba(22,44,110,.82),rgba(6,14,44,.92));border:1px solid rgba(255,215,94,.55);border-radius:18px;padding:14px 16px;color:#dbe8ff}
+.preset-summary h3{margin:0 0 6px;color:#ffd75e}
+.preset-summary .ps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 16px;font-size:13px}
+.preset-summary .ps-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-top:1px solid rgba(120,160,255,.18)}
 .fit-chip{display:inline-block;margin-top:2px;padding:1px 6px;border-radius:99px;font-size:9px;font-weight:900;letter-spacing:.4px}
 .fit-ok{background:rgba(53,224,122,.22);color:#7dffb0;border:1px solid rgba(53,224,122,.6)}
 .fit-alt{background:rgba(255,196,64,.22);color:#ffd75e;border:1px solid rgba(255,196,64,.65)}
@@ -533,6 +538,7 @@ footer{padding:0!important;margin-top:44px}
 <button class="ghost" onclick="presetSquad('best')">⭐ Best Possible XI</button>
 <button class="ghost" onclick="presetSquad('f2p')">💎 Best F2P XI</button>
 <button class="ghost" onclick="presetSquad('sig')">👑 Sohag Signature 4-2-1-3</button></div>
+<div id="presetSummary"></div>
 <div id="mySquads"></div>
 <p class="note">Share link encodes your XI in the URL — anyone opening it sees your squad. Saved squads stay in this browser.</p></section>
 <section id="sec-exchanges"><h2>🔄 Shard Exchanges — Best Value Right Now</h2>
@@ -897,7 +903,7 @@ function drawSquad(){const f=FORM[curForm()];
    `<div class="slot tier-${tierOf(s.p)}${i===swapSrc?' swap-src':''}" data-slot="${i}" style="left:${s.x}%;top:${s.y}%" onclick="slotTap(${i})" title="${esc(s.p.name)} — tap for options, drag to swap">
      <div class="slot-top"><span class="so">${OV(s.p)}</span>${posBadge(s.pos)}</div>${avatar(s.p,'av-sm')}
      <div class="sname">${esc(s.p.name)}</div>
-     <div class="smeta">${[s.p.nat,s.p.prog].filter(Boolean).map(esc).join(' • ')||'&nbsp;'}</div>${fitChip(s.p,s.pos)}</div>`
+     <div class="smeta">${[s.p.nat,s.p.prog].filter(Boolean).map(esc).join(' • ')||'&nbsp;'}</div>${f2pSource(s.p)?`<span class="src-chip">${f2pSource(s.p)}</span>`:''}${fitChip(s.p,s.pos)}</div>`
    :`<div class="slot empty${i===swapSrc?' swap-src':''}" data-slot="${i}" style="left:${s.x}%;top:${s.y}%" onclick="slotTap(${i})" title="Pick your ${s.pos}">
      <span class="plus">+</span>${posBadge(s.pos)}<small>PICK</small></div>`).join('');
  attachDrag();drawTeamPanel(rating);
@@ -929,7 +935,7 @@ function drawTeamPanel(rating){rating=rating||teamRating();
 function setBadges(d){teamBadges=Math.max(0,Math.min(3,teamBadges+d));drawSquad();}
 
 function cancelSwap(){swapSrc=-1;drawSquad();}
-function doSwap(a,b){if(a===b)return;const t=squad[a].p;squad[a].p=squad[b].p;squad[b].p=t;swapSrc=-1;drawSquad();}
+function doSwap(a,b){if(a===b)return;const t=squad[a].p;squad[a].p=squad[b].p;squad[b].p=t;swapSrc=-1;clearPresetSummary();drawSquad();}
 function slotTap(i){if(Date.now()<suppressClickUntil)return;
  if(swapSrc>=0){if(swapSrc===i){cancelSwap();return;}doSwap(swapSrc,i);return;}
  if(squad[i].p)slotActions(i);else pick(i);}
@@ -947,7 +953,7 @@ function slotActions(i){const s=squad[i],p=s.p;if(!p){pick(i);return;}
  modal.classList.add('open');}
 function startSwap(i){swapSrc=i;modal.classList.remove('open');drawSquad();
  document.getElementById('pitch').scrollIntoView({behavior:'smooth',block:'center'});}
-function removeSlot(i){squad[i].p=null;modal.classList.remove('open');drawSquad();}
+function removeSlot(i){squad[i].p=null;modal.classList.remove('open');clearPresetSummary();drawSquad();}
 let pickState={i:0,f2p:false,sort:'ovr',q:''};
 function pick(i){pickState={i,f2p:false,sort:'ovr',q:''};
  const pos=squad[i].pos;
@@ -966,7 +972,7 @@ function pick(i){pickState={i,f2p:false,sort:'ovr',q:''};
   document.getElementById('pickList').innerHTML=list.slice(0,80).map(p=>{
    return `<div class="prow" onclick="choose(${i},${p.id})">${avatar(p,'av-xs')}<span class="povr">${OV(p)}</span>
    <span class="pmain"><span class="pname">${esc(p.name)}</span> ${posBadge(p.pos)}${p.pos!==pos?' <span class="alt-tag">ALT '+pos+'</span>':''}
-   <div class="psub">${[p.nat,p.prog].filter(Boolean).map(esc).join(' • ')}${p.nat||p.prog?' • ':''}PAC ${M(p.pac)} SHO ${M(p.sho)} DRI ${M(p.dri)}${p.shard?' • 🪙 '+p.shard.toLocaleString():p.f2p?' • F2P':''}</div></span>
+   <div class="psub">${[p.nat,p.prog].filter(Boolean).map(esc).join(' • ')}${p.nat||p.prog?' • ':''}PAC ${M(p.pac)} SHO ${M(p.sho)} DRI ${M(p.dri)}${f2pSource(p)?' • '+f2pSource(p):''}</div></span>
     ${fitChip(p,pos)}</div>`}).join('')||'<p class="note" style="padding:12px">No players match — clear search or F2P filter.</p>';};
  document.getElementById('pickQ').oninput=e=>{pickState.q=e.target.value;draw();};
  document.getElementById('pickF2p').onclick=e=>{pickState.f2p=!pickState.f2p;e.target.textContent='💎 F2P only: '+(pickState.f2p?'ON':'OFF');draw();};
@@ -975,7 +981,7 @@ function pick(i){pickState={i,f2p:false,sort:'ovr',q:''};
 function choose(i,id){const p=P[id];
  const existing=squad.findIndex((s,j)=>j!==i&&s.p&&s.p.id===id);
  if(existing>=0)squad[existing].p=squad[i].p; /* move/swap instead of duplicating */
- squad[i].p=p;modal.classList.remove('open');drawSquad();}
+ squad[i].p=p;modal.classList.remove('open');clearPresetSummary();drawSquad();}
 function remapFormation(){const f=FORM[curForm()];
  const players=squad.filter(s=>s.p).map(s=>s.p);
  const next=f.map(s=>({pos:s[0],x:s[1],y:s[2],p:null}));const used=new Set();
@@ -983,16 +989,43 @@ function remapFormation(){const f=FORM[curForm()];
  [1,0.7,0].forEach(want=>{next.forEach(slot=>{if(slot.p)return;
    const p=players.find(p=>!used.has(p.id)&&(want===0||fitOf(p,slot.pos)===want));
    if(p){slot.p=p;used.add(p.id);}});});
- squad=next;swapSrc=-1;drawSquad();}
+ squad=next;swapSrc=-1;clearPresetSummary();drawSquad();}
 document.getElementById('formation').onchange=remapFormation;
-document.getElementById('clearSquad').onclick=()=>{squad.forEach(s=>s.p=null);swapSrc=-1;drawSquad();};
-function bestFor(pos,used,kind){let pool=P.filter(p=>!used.has(p.id)&&(p.pos===pos||(p.alt&&p.alt.includes(pos))));
+document.getElementById('clearSquad').onclick=()=>{squad.forEach(s=>s.p=null);swapSrc=-1;clearPresetSummary();drawSquad();};
+/* How a card is F2P-obtainable (for source chips). Shard exchange = grindable Star Shards;
+   f2p flag = event grind / draft / free-track obtainable in our verified data. */
+function f2pSource(p){if(!p)return '';
+ if(p.shard)return '🪙 '+p.shard.toLocaleString()+' shards';
+ if(p.f2p)return '💎 F2P / Event';
+ return '';}
+const KEY_STATS={GK:['dri','pac','phy','sho'],CB:['def','phy','pac'],LB:['pac','def','pas','dri'],RB:['pac','def','pas','dri'],
+ CDM:['def','phy','pas'],CM:['pas','dri','def'],CAM:['pas','dri','sho'],LW:['pac','dri','sho','pas'],RW:['pac','dri','sho','pas'],
+ LM:['pac','dri','pas'],RM:['pac','dri','pas'],ST:['sho','pac','dri','phy'],CF:['sho','dri','pas']};
+const statScore=(p,pos)=>(KEY_STATS[pos]||['pac','sho','pas','dri']).reduce((t,k,i)=>t+p[k]*[4,3,2,1][i],0);
+const effOvr=(p,pos)=>p.ovr-posFit(p,pos).pen;
+/* BEST means best: highest effective OVR at the position (alt-position penalty applied),
+   tie-break position-relevant stats, then lower shard cost. Never shard efficiency —
+   that picked cheap average cards (the old Best F2P bug). */
+function bestFor(pos,used,kind,usedNames){let pool=P.filter(p=>!used.has(p.id)&&!(usedNames&&usedNames.has(p.name))&&(p.pos===pos||(p.alt&&p.alt.includes(pos))));
  if(kind==='f2p')pool=pool.filter(p=>p.f2p||p.shard);
- pool.sort((a,b)=>kind==='f2p'?((b.shard?b.ovr*1000/b.shard:b.ovr)-(a.shard?a.ovr*1000/a.shard:a.ovr))
-   :(fitOf(b,pos)-fitOf(a,pos))||b.ovr-a.ovr||b.pac-a.pac);
+ pool.sort((a,b)=>effOvr(b,pos)-effOvr(a,pos)||fitOf(b,pos)-fitOf(a,pos)||statScore(b,pos)-statScore(a,pos)||(a.shard||0)-(b.shard||0));
  return pool[0]||null;}
-document.getElementById('autoFill').onclick=()=>{const used=new Set();
- squad.forEach(s=>{s.p=bestFor(s.pos,used,'best');if(s.p)used.add(s.p.id)});drawSquad();};
+function clearPresetSummary(){const el=document.getElementById('presetSummary');if(el)el.innerHTML='';}
+function showPresetSummary(title,kind){const el=document.getElementById('presetSummary');if(!el)return;
+ const picked=squad.filter(s=>s.p),rating=teamRating();
+ const avg=picked.length?(picked.reduce((t,s)=>t+s.p.ovr,0)/picked.length).toFixed(1):'—';
+ const known=picked.filter(s=>s.p.shard),shards=known.reduce((t,s)=>t+s.p.shard,0);
+ const rows=picked.map(s=>`<div class="ps-row"><span>${posBadge(s.pos)} <b>${esc(s.p.name)}</b></span><span><b>${s.p.ovr}</b>${f2pSource(s.p)?' • '+f2pSource(s.p):''}</span></div>`).join('');
+ let note='';
+ if(kind==='f2p'){const gaps=picked.filter(s=>{const bestAll=Math.max(...P.filter(p=>p.pos===s.pos||(p.alt&&p.alt.includes(s.pos))).map(p=>effOvr(p,s.pos)));return effOvr(s.p,s.pos)<bestAll;});
+  note=`<p class="note">💎 Highest-OVR F2P-obtainable card at every position (shard exchange / event / draft) — not the cheapest. `+
+   (gaps.length?`Only ${gaps.map(s=>s.pos+' '+s.p.ovr).join(', ')} sit${gaps.length===1?'s':''} below the absolute best card there — that is genuinely the best F2P option available.`:'Every pick matches the best card in the database at its position.')+
+   ` Shard total is a long grind — that is the price of the best.</p>`;}
+ el.innerHTML=`<div class="preset-summary"><h3>${title} — ${curForm()}</h3>
+ <p class="note" style="margin:0 0 8px">Team OVR <b>${rating.teamOvr??'—'}</b> • Avg base OVR <b>${avg}</b> • 🪙 Total shard cost <b>${known.length?shards.toLocaleString():'—'}</b>${picked.length&&known.length<picked.length?' (known '+known.length+'/'+picked.length+')':''}</p>
+ <div class="ps-grid">${rows}</div>${note}</div>`;}
+document.getElementById('autoFill').onclick=()=>{const used=new Set(),names=new Set();
+ squad.forEach(s=>{s.p=bestFor(s.pos,used,'best',names);if(s.p){used.add(s.p.id);names.add(s.p.name)}});drawSquad();showPresetSummary('⭐ Auto-fill Best XI','best');};
 document.getElementById('maxBtn').onclick=e=>{MAX=!MAX;e.target.textContent='⭐ MAX (Rank 6 + Lv30): '+(MAX?'ON':'OFF');e.target.classList.toggle('on',MAX);render(false);drawSquad();const t=document.querySelector('#topTabs button.on')?.textContent.replace('Top 10 ','')||'F2P';showTop(t);};
 /* drag to swap (pointer events, tap-tap fallback via Swap slot) */
 function attachDrag(){document.querySelectorAll('#pitch .slot').forEach(el=>{
@@ -1217,9 +1250,11 @@ document.getElementById('about').textContent='Unofficial fan database by Sohag G
    drawSquad();ids.split('.').forEach((x,i)=>{if(x!=='-'&&squad[i])squad[i].p=P[parseInt(x,36)]||null});drawSquad();return true}catch(e){return false}};
  window.presetSquad=kind=>{
   if(kind==='sig'){document.getElementById('formation').value='4-2-1-3';squad=[];drawSquad();}
-  const used=new Set();
-  squad.forEach(s=>{s.p=bestFor(s.pos,used,kind==='f2p'?'f2p':'best');if(s.p)used.add(s.p.id);});
-  drawSquad();};
+  const used=new Set(),names=new Set();
+  squad.forEach(s=>{s.p=bestFor(s.pos,used,kind==='f2p'?'f2p':'best',names);if(s.p){used.add(s.p.id);names.add(s.p.name);}});
+  drawSquad();
+  showPresetSummary(kind==='f2p'?'💎 Best F2P XI':kind==='sig'?'👑 Sohag Signature XI':'⭐ Best Possible XI',kind);
+  document.getElementById('pitch').scrollIntoView({behavior:'smooth',block:'center'});};
  const loadMine=()=>{try{return JSON.parse(localStorage.getItem('sg360_squads')||'[]')}catch(e){return[]}};
  const drawMine=()=>{const m=loadMine();document.getElementById('mySquads').innerHTML=m.length?
   '<h4>My Squads</h4>'+m.map((q,i)=>`<p class="note">⚽ <b>${esc(q.name)}</b> (${esc(q.formation)}) <button class="small" onclick="loadMySquad(${i})">Load</button> <button class="small ghost" onclick="delMySquad(${i})">Delete</button></p>`).join('')
