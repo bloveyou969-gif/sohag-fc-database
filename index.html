@@ -734,9 +734,22 @@ let META={"Bale|RW|124":{"nat":"Wales","club":"Icons","prog":"Winter Wonders","a
 P.forEach(p=>{const m=META[p.name+'|'+p.pos+'|'+p.ovr];if(m){p.nat=m.nat;p.club=m.club;p.prog=m.prog;p.alt=m.alt||[];p.sm=m.sm;p.wf=m.wf;}});
 /* Phase 2: stable IDs on embedded fallback (same slug rules as data/players.json) */
 {const seen={};const slugOf=p=>p.name.normalize('NFKD').replace(/[^\x00-\x7F]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase()+'-'+p.pos.toLowerCase()+'-'+p.ovr;P.forEach(p=>{const sl=slugOf(p);seen[sl]=(seen[sl]||0)+1;p.stable_id=seen[sl]===1?sl:sl+'-'+p.id;});}
-let MAX=false;const M=v=>MAX?Math.min(199,Math.round(v*1.2)):v;const OV=p=>p.ovr+(MAX?6:0);
+let MAX=false;
+/* Global Stats Display: ONE final-stat calculation for every component.
+   Base, training and skill boost stay separate internally; only the
+   displayed value is combined. NO 199 cap: base 199 + boost 20 = 219.
+   trained = round(base x (1+0.2*train/30)) (existing EST factor);
+   final = trained + boost. Skill boosts are passed in ONLY where an
+   actual allocation exists (modal/profile simulator, compare entries,
+   squad slots). Cards/strips/Top10 under global MAX pass boost=0. */
+const STAT_SCALE=260;
+const finalStat=(base,train=0,boost=0)=>{const b=+base||0,t=Math.max(0,Math.min(30,+train||0)),sb=+boost||0;
+ const trained=Math.round(b*(1+0.2*t/30));return{base:b,train:t,boost:sb,trained,final:trained+sb};};
+const finalStatValue=(base,train,boost)=>finalStat(base,train,boost).final;
+const statBarPct=v=>Math.min(100,Math.max(0,(+v||0)/(STAT_SCALE/100)));
+const M=v=>MAX?finalStatValue(v,30,0):v;const OV=p=>p.ovr+(MAX?6:0);
 const SIX=p=>p.pos==='GK'?[['DIV',M(p.pac)],['HAN',M(p.sho)],['KIC',M(p.pas)],['REF',M(p.dri)],['SPD',M(p.def)],['POS',M(p.phy)]]:[['PAC',M(p.pac)],['SHO',M(p.sho)],['PAS',M(p.pas)],['DRI',M(p.dri)],['DEF',M(p.def)],['PHY',M(p.phy)]];
-const bar=(l,v,b=0)=>`<div class="bar-row"><span>${l}</span><span class="bar"><i style="width:${Math.min(100,v/1.7)}%"></i></span><b>${v}${b?` <span class="boost">+${b}</span>`:''}</b></div>`;
+const bar=(l,v)=>`<div class="bar-row"><span>${l}</span><span class="bar"><i style="width:${statBarPct(v)}%"></i></span><b>${v}</b></div>`;
 
 const GRADS=[['#b8860b','#ffc440'],['#1450b4','#2e9bff'],['#5b2ea6','#9b5cff'],['#067a5e','#19c39c'],['#a61c1c','#ff5a3c'],['#0b3d91','#00c2ff'],['#8a5a00','#ffb300'],['#6d1b7b','#d05cff']];
 const hashName=n=>{let h=0;for(const c of n)h=(h*31+c.codePointAt(0))>>>0;return h};
@@ -816,7 +829,7 @@ function skillBoostsAlloc(p,a){const t=treeOf(p.pos),main={},det={};
    const mk=ATTR_MAIN[c];if(mk)main[mk]=(main[mk]||0)+Math.round(amt/4);});});
  return{main,det};}
 function skillBoosts(p,force){if(!MAX&&!force)return{main:{},det:{}};return skillBoostsAlloc(p,allocOf(p));}
-const boostedMain=(p,k)=>Math.min(199,M(p[k])+(skillBoosts(p).main[k]||0));
+const boostedMain=(p,k)=>finalStatValue(p[k],MAX?30:0,skillBoosts(p).main[k]||0);
 function spChange(id,i,d){const p=P[id],a=allocOf(p),used=a.reduce((x,y)=>x+y,0),pts=rankOf(p).rank;
  if(d>0){if(used>=pts||a[i]>=skillMax(p,i)||(i>0&&a[0]<2))return;a[i]++;}
  else{if(a[i]<=0)return;if(i===0&&a[0]<=2&&a.slice(1).some(x=>x>0))return;a[i]--;}
@@ -894,14 +907,15 @@ function closeDetail(){if(!modal.classList.contains('open'))return;modal.classLi
 modal.onclick=e=>{if(e.target===modal)closeDetail()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
 const tierCls=v=>v>=155?'t-elite':v>=140?'t-great':v>=120?'t-good':'t-weak';
-const gbar=(v,cls)=>`<span class="gbar"><i class="${cls||tierCls(v)}" style="--w:${Math.min(100,v/1.9)}%"></i></span>`;
+const gbar=(v,cls)=>`<span class="gbar"><i class="${cls||tierCls(v)}" style="--w:${statBarPct(v)}%"></i></span>`;
 function radarSVG(labels,vals,baseVals){
  const cx=150,cy=140,R=96;
  const pt=(i,f)=>{const a=-Math.PI/2+i*Math.PI/3;return (cx+Math.cos(a)*R*f).toFixed(1)+','+(cy+Math.sin(a)*R*f).toFixed(1)};
  const ring=f=>'<polygon class="ring" points="'+labels.map((_,i)=>pt(i,f)).join(' ')+'"/>';
  const axes=labels.map((_,i)=>{const p=pt(i,1).split(',');return `<line class="axis" x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}"/>`}).join('');
- const poly=(vs,cls)=>'<polygon class="'+cls+'" points="'+vs.map((v,i)=>pt(i,Math.min(1,v/175))).join(' ')+'"/>';
- const dots=vals.map((v,i)=>{const p=pt(i,Math.min(1,v/175)).split(',');return `<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="4"/>`}).join('');
+ const scale=Math.min(STAT_SCALE,Math.max(190,...vals,...(baseVals||[])));
+ const poly=(vs,cls)=>'<polygon class="'+cls+'" points="'+vs.map((v,i)=>pt(i,Math.min(1,v/scale))).join(' ')+'"/>';
+ const dots=vals.map((v,i)=>{const p=pt(i,Math.min(1,v/scale)).split(',');return `<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="4"/>`}).join('');
  const texts=labels.map((l,i)=>{const a=-Math.PI/2+i*Math.PI/3;
   const x=cx+Math.cos(a)*(R+24),y=cy+Math.sin(a)*(R+24);
   return `<text x="${x.toFixed(0)}" y="${(y-2).toFixed(0)}">${l}</text><text class="rv" x="${x.toFixed(0)}" y="${(y+15).toFixed(0)}">${vals[i]}</text>`}).join('');
@@ -916,20 +930,20 @@ function estDet(p){if(p.pos==='GK'){const g=[p.pac,p.sho,p.pas,p.dri,p.phy];
  return EST_SRC.map((k,i)=>Math.max(30,p[k]+EST_OFF[i]));}
 let _lastDetailId=null;
 function detail(id){const p=P[id];const st=rankOf(p);if(MAX&&st.rank===0&&st.train===0){st.rank=6;st.train=30;}
- const sb=skillBoosts(p,true);const TF=v=>Math.min(199,Math.round(v*(1+0.2*st.train/30)));
+ const sb=skillBoosts(p,true);
  const mainKeys=p.pos==='GK'?[['DIV','pac'],['HAN','sho'],['KIC','pas'],['REF','dri'],['SPD','def'],['POS','phy']]
   :[['PAC','pac'],['SHO','sho'],['PAS','pas'],['DRI','dri'],['DEF','def'],['PHY','phy']];
- const mainVals=mainKeys.map(x=>Math.min(199,TF(p[x[1]])+(sb.main[x[1]]||0)));
+ const mainVals=mainKeys.map(x=>finalStatValue(p[x[1]],st.train,sb.main[x[1]]||0));
  const baseVals=mainKeys.map(x=>p[x[1]]);
  const upgraded=st.rank>0||st.train>0||Object.keys(sb.main).length>0;
- const mainHtml=mainKeys.map((x,i)=>{const v=mainVals[i],b=sb.main[x[1]]||0;
-  return `<div class="gstat"><span class="gl">${x[0]}</span>${gbar(v)}<span class="gv ${tierCls(v)}"><span data-cu="${v}">${v}</span>${b?` <span class="boost">+${b}</span>`:''}</span></div>`}).join('');
+ const mainHtml=mainKeys.map((x,i)=>{const v=mainVals[i];
+  return `<div class="gstat"><span class="gl">${x[0]}</span>${gbar(v)}<span class="gv ${tierCls(v)}"><span data-cu="${v}">${v}</span></span></div>`}).join('');
  let det;
  const detArr=p.det||estDet(p),isEst=!p.det,cats=p.pos==='GK'?GKCATS:SUBCATS;
  {det='<div class="god-sec">🔬 Detailed Stats'+(isEst?' <span class="note">(EST — estimated from main stats)</span>':'')+'</div><div class="subgrid">'+cats.map(cat=>{
-   const rows=cat[1].filter(i=>detArr[i]).map(i=>{const v=Math.min(199,TF(detArr[i])+(sb.det[i]||0)),b=sb.det[i]||0;
-    return `<div class="sstat"><span class="sl">${LABELS[i]}${isEst?' <span class="note">EST</span>':''}</span><span class="sv ${tierCls(v)}">${isEst?'~':''}${v}${b?` <span class="boost">+${b}</span>`:''}</span>${gbar(v)}</div>`}).join('');
-   const avg=Math.round(cat[1].filter(i=>detArr[i]).reduce((t,i)=>t+Math.min(199,TF(detArr[i])+(sb.det[i]||0)),0)/Math.max(1,cat[1].filter(i=>detArr[i]).length));
+   const rows=cat[1].filter(i=>detArr[i]).map(i=>{const v=finalStatValue(detArr[i],st.train,sb.det[i]||0);
+    return `<div class="sstat"><span class="sl">${LABELS[i]}${isEst?' <span class="note">EST</span>':''}</span><span class="sv ${tierCls(v)}">${isEst?'~':''}${v}</span>${gbar(v)}</div>`}).join('');
+   const avg=Math.round(cat[1].filter(i=>detArr[i]).reduce((t,i)=>t+finalStatValue(detArr[i],st.train,sb.det[i]||0),0)/Math.max(1,cat[1].filter(i=>detArr[i]).length));
    return rows?`<div class="subcard"><h4>${cat[0]}<span class="avg ${tierCls(avg)}">${isEst?'~':''}${avg}</span></h4>${rows}</div>`:''}).join('')+'</div>'+(isEst?'<p class="note">~ Estimated sub-stats derived from this card\'s main stats — exact detailed stats not yet in database for this card.</p>':'');}
  const val=p.shard?Math.min(5,Math.max(1,Math.round(p.ovr*1000/p.shard/1.2))):0;
  const valHtml=p.shard?`<div class="god-sec">💎 Shard Value</div>
@@ -1038,7 +1052,7 @@ function cmpSkillChange(e,idx,d,maxLv){const a=e.skills,used=a.reduce((x,y)=>x+y
 const cmpResetEntryState=e=>{e.rank=0;e.train=0;e.skills=[0,0,0,0,0,0];return e;};
 const cmpMaxEntryState=e=>{e.rank=6;e.train=30;return e;};
 const cmpOvrValue=(ovr,rank)=>ovr+rank;
-const cmpMainValue=(base,train,boost)=>Math.min(199,Math.round(base*(1+0.2*train/30))+(boost||0));
+const cmpMainValue=(base,train,boost)=>finalStatValue(base,train,boost||0);
 /*CMP6-PURE-END*/
 let cmpEntries=[cmpNewEntry(),cmpNewEntry()];
 let cmpOpenSkills=new Set();
@@ -1146,7 +1160,7 @@ function cmpRowHtml(label,values,win,fmt){const f=fmt||(v=>v===null||v===undefin
   values.map((v,idx)=>{const isWin=win.winners.includes(idx);
    const cls=isWin?(win.tie?'tie':'win'):'';
    const delta=(typeof v==='number'&&win.max!==null&&v<win.max)?`<span class="cmp6-delta">−${Math.round((win.max-v)*10)/10} vs best</span>`:'';
-   const bar=(typeof v==='number')?`<span class="cmp6-bar"><i style="width:${Math.min(100,v/1.7)}%"></i></span>`:'';
+   const bar=(typeof v==='number')?`<span class="cmp6-bar"><i style="width:${statBarPct(v)}%"></i></span>`:'';
    return `<td class="${cls}"><span class="cmp6-val">${f(v)}</span>${isWin?(win.tie?' 🤝':' 🏆'):''}${delta}${bar}</td>`;}).join('')+'</tr>';}
 function cmpTablesHtml(filled){
  const players=filled.map(x=>x.p),mixed=cmpMixedGK(players),allGK=players.every(p=>p.pos==='GK');
@@ -1217,8 +1231,7 @@ const slotInit=s=>{if(s.rank===undefined)s.rank=0;if(s.train===undefined)s.train
 const effRank=s=>MAX?6:(slotInit(s).rank||0);
 const effTrain=s=>MAX?30:(slotInit(s).train||0);
 const slotOvr=s=>s.p?s.p.ovr+effRank(s):0;
-const slotMain=(s,k)=>{const tf=Math.min(199,Math.round(s.p[k]*(1+0.2*effTrain(s)/30)));
- return Math.min(199,tf+(MAX?0:(skillBoostsAlloc(s.p,s.skills).main[k]||0)));};
+const slotMain=(s,k)=>finalStatValue(s.p[k],effTrain(s),MAX?0:(skillBoostsAlloc(s.p,s.skills).main[k]||0));
 const custOf=s=>({rank:s.rank||0,train:s.train||0,skills:[...(s.skills||[0,0,0,0,0,0])]});
 const applyCust=(s,c)=>{s.rank=c?c.rank||0:0;s.train=c?c.train||0:0;s.skills=c&&Array.isArray(c.skills)?[...c.skills]:[0,0,0,0,0,0];};
 /* Undo/redo history: snapshots of formation+badges+slots incl customization */
@@ -1298,7 +1311,7 @@ function drawTeamPanel(rating){rating=rating||teamRating();
   <div class="tp-row"><span>🏅 Max-level Team Badges (+1 each)</span><b><button class="small ghost" aria-label="Remove team badge" onclick="setBadges(-1)">−</button> ${teamBadges}/3 <button class="small ghost" aria-label="Add team badge" onclick="setBadges(1)">+</button></b></div>
   <div class="tp-row"><span>🎯 Position fit</span><b>✓ ${rating.inPos} in pos • ALT ${rating.alt} • ⚠ OOP ${rating.oop}${rating.penTotal?' • −'+rating.penTotal+' OVR pen. EST':''}</b></div>
  ${keys.map(([l,k])=>{const v=avgPool.length?Math.round(avgPool.reduce((t,s)=>t+slotMain(s,k),0)/avgPool.length):0;
-   return `<div class="tp-bar"><span>${l}</span><span class="bar"><i style="width:${Math.min(100,v/1.9)}%"></i></span><b>${v||'—'}</b></div>`}).join('')}
+   return `<div class="tp-bar"><span>${l}</span><span class="bar"><i style="width:${statBarPct(v)}%"></i></span><b>${v||'—'}</b></div>`}).join('')}
  <div class="note" style="margin:4px 0 8px">Averages: outfield players, per-slot rank/training/skills applied${MAX?' (global MAX display: Rank 6 + Lv30, stored values unchanged)':''}. Training stats are estimates (EST).</div>
  <div class="tp-row"><span>🪙 Total shard cost</span><b>${knownShard.length?shardSum.toLocaleString()+' shards':'—'}${picked.length&&knownShard.length<picked.length?' <span class="note">(known '+knownShard.length+'/'+picked.length+')</span>':''}</b></div>
  <div class="tp-row"><span>💎 F2P / shard players</span><b>${picked.length?f2pN+'/'+picked.length+' ('+Math.round(f2pN/picked.length*100)+'%)':'—'}</b></div>
@@ -1336,7 +1349,7 @@ function slotActions(i){const s=slotInit(squad[i]),p=s.p;if(!p){pick(i);return;}
  const keys=p.pos==='GK'?[['DIV','pac'],['HAN','sho'],['KIC','pas'],['REF','dri'],['SPD','def'],['POS','phy']]
   :[['PAC','pac'],['SHO','sho'],['PAS','pas'],['DRI','dri'],['DEF','def'],['PHY','phy']];
  const stats=keys.map(([l,k])=>{const v=slotMain(s,k);
-  return `<div class="cust-stat"><small>${l}</small><b>${v}</b><small>base ${p[k]}${v!==p[k]?' <span class="boost">+'+(v-p[k])+'</span>':''}</small></div>`}).join('');
+  return `<div class="cust-stat"><small>${l}</small><b>${v}</b></div>`}).join('');
  const rankBtns=[0,1,2,3,4,5,6].map(r=>`<button class="${s.rank===r?'on':''}" onclick="sqSetRank(${i},${r})" aria-label="Set rank ${r}">${r}</button>`).join('');
  const cards=t.skills.map((sk,idx)=>{const un=idx===0||s.skills[0]>=2,adv=idx>0;
   const canPlus=un&&used<s.rank&&s.skills[idx]<sk[2];
@@ -1456,7 +1469,7 @@ function showPresetSummary(title,kind){const el=document.getElementById('presetS
  <div class="ps-grid">${rows}</div>${note}</div>`;}
 document.getElementById('autoFill').onclick=()=>{pushHistory();const used=new Set(),names=new Set();
  squad.forEach(s=>{s.p=bestFor(s.pos,used,'best',names);applyCust(s,null);if(s.p){used.add(s.p.id);names.add(s.p.name)}});drawSquad();showPresetSummary('⭐ Auto-fill Best XI','best');};
-document.getElementById('maxBtn').onclick=e=>{MAX=!MAX;e.target.textContent='⭐ MAX (Rank 6 + Lv30): '+(MAX?'ON':'OFF');e.target.classList.toggle('on',MAX);render(false);drawSquad();const t=document.querySelector('#topTabs button.on')?.textContent.replace('Top 10 ','')||'F2P';showTop(t);};
+document.getElementById('maxBtn').onclick=e=>{MAX=!MAX;e.target.textContent='⭐ MAX (Rank 6 + Lv30): '+(MAX?'ON':'OFF');e.target.classList.toggle('on',MAX);render(false);drawSquad();const t=document.querySelector('#topTabs button.on')?.textContent.replace('Top 10 ','')||'F2P';showTop(t);if(window.__renderStrips)window.__renderStrips();if(window.renderFavs)window.renderFavs();if(window.__profileRefresh)window.__profileRefresh();};
 /* drag to swap (pointer events, tap-tap fallback via Swap slot) */
 function attachDrag(){document.querySelectorAll('#pitch .slot').forEach(el=>{
  const i=+el.dataset.slot;let sx=0,sy=0,dragging=false,clone=null,pressTimer=null;
@@ -1644,7 +1657,7 @@ addEventListener('resize',sugPosition);
 document.getElementById('maxBtn').addEventListener('click',()=>setTimeout(()=>{if(sugBox.classList.contains('open'))sugRender()},0));
 
 drawSquad();render(true);
-document.getElementById('about').textContent='Unofficial fan database by Sohag Gaming 360. '+P.length+' top cards across all positions with full stats for top cards, updated 17 Dec 2026 with Winter Wonders + Shape Shifters Week 2 cards. Shard costs checked 17 Dec and may change. MAX mode is an estimate: Rank 6 = +6 OVR, Training Lv30 stats estimated at base x1.20 (capped 199) from in-game examples; Skill Points simulator in each player detail view applies published +5 (normal) / +10 (advanced) boosts at Rank 6 — check in-game for exact numbers. Shard costs change — always check the in-game exchange before committing. Not affiliated with EA SPORTS.';
+document.getElementById('about').textContent='Unofficial fan database by Sohag Gaming 360. '+P.length+' top cards across all positions with full stats for top cards, updated 17 Dec 2026 with Winter Wonders + Shape Shifters Week 2 cards. Shard costs checked 17 Dec and may change. MAX mode is an estimate: Rank 6 = +6 OVR, Training Lv30 stats estimated at base x1.20 from in-game examples, with skill boosts added into the final displayed value (no 199 cap); Skill Points simulator in each player detail view applies published +5 (normal) / +10 (advanced) boosts at Rank 6 — check in-game for exact numbers. Shard costs change — always check the in-game exchange before committing. Not affiliated with EA SPORTS.';
 
 /* ===== Nation/Program filters, Exchanges, Drafts, Community Squads ===== */
 (function(){
@@ -1749,15 +1762,17 @@ document.getElementById('about').textContent='Unofficial fan database by Sohag G
 
 <script>
 (function(){const idx=p=>P.indexOf(p);
-const mini=p=>`<div class="mini" onclick="detail(${idx(p)})">${PHOTOS[p.name]?`<img src="${PHOTOS[p.name]}" alt="${p.name}" style="width:100%;height:110px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid #c9971c">`:''}<div class="ovr">${p.ovr+(typeof MAX!=='undefined'&&MAX?6:0)}</div><div class="name" style="font-size:18px">${p.name}</div><span class="pos">${p.pos}</span> <span class="note">PAC ${p.pac}</span>${p.shard?`<div class="note">🪙 ${p.shard.toLocaleString()} shards</div>`:''}<br><button class="maxchip" aria-label="Open player at Rank 6 plus Level 30" onclick="openMaxed(${idx(p)},event)">⚡ MAX</button><a class="profchip" href="#/player/${p.stable_id}" onclick="event.stopPropagation()" aria-label="Open full profile">👤 Profile</a></div>`;
+const mini=p=>`<div class="mini" onclick="detail(${idx(p)})">${PHOTOS[p.name]?`<img src="${PHOTOS[p.name]}" alt="${p.name}" style="width:100%;height:110px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid #c9971c">`:''}<div class="ovr">${p.ovr+(typeof MAX!=='undefined'&&MAX?6:0)}</div><div class="name" style="font-size:18px">${p.name}</div><span class="pos">${p.pos}</span> <span class="note">PAC ${M(p.pac)}</span>${p.shard?`<div class="note">🪙 ${p.shard.toLocaleString()} shards</div>`:''}<br><button class="maxchip" aria-label="Open player at Rank 6 plus Level 30" onclick="openMaxed(${idx(p)},event)">⚡ MAX</button><a class="profchip" href="#/player/${p.stable_id}" onclick="event.stopPropagation()" aria-label="Open full profile">👤 Profile</a></div>`;
 const latest=['Varane','Vidić','Marcelo','Courtois','Bale','Bergkamp','Milinković-Savić','Barnes','Petit','Pepe','Pedri','Pulisic'];
+window.__renderStrips=function(){
 document.getElementById('stripTrend').innerHTML=[...P].sort((a,b)=>b.ovr-a.ovr||b.pac-a.pac).slice(0,12).map(mini).join('');
 document.getElementById('stripNew').innerHTML=latest.map(n=>P.filter(p=>p.name===n).sort((a,b)=>b.ovr-a.ovr)[0]).filter(Boolean).map(mini).join('');
 document.getElementById('stripValue').innerHTML=P.filter(p=>p.shard&&p.ovr>=118).sort((a,b)=>(b.ovr*1000/b.shard)-(a.ovr*1000/a.shard)).slice(0,12).map(mini).join('');
+};window.__renderStrips();
 const _detail=detail;detail=function(id){_detail(id);const p=P[id];
 const sim=P.filter(x=>x!==p&&x.pos===p.pos).sort((a,b)=>Math.abs(a.ovr-p.ovr)-Math.abs(b.ovr-p.ovr)||b.pac-a.pac).slice(0,8);
 const body=sheet.querySelector('.god-body');
-const html=`<div class="god-sec">👥 Similar ${p.pos} Players</div><div class="simstrip">${sim.map(x=>`<div class="simcard" onclick="detail(${idx(x)})">${avatar(x,'av-md')}<div class="sim-ovr">${x.ovr+(typeof MAX!=='undefined'&&MAX?6:0)}</div><div class="sim-name">${esc(x.name)}</div>${posBadge(x.pos)}<div class="note" style="margin-top:6px">PAC ${x.pac} • DRI ${x.dri}${x.shard?'<br>🪙 '+x.shard.toLocaleString()+' shards':''}<br><button class="maxchip" aria-label="Open player at Rank 6 plus Level 30" onclick="openMaxed(${idx(x)},event)">⚡ MAX</button><a class="profchip" href="#/player/${x.stable_id}" onclick="event.stopPropagation();closeDetail()" aria-label="Open full profile">👤 Profile</a></div></div>`).join('')}</div>`;
+const html=`<div class="god-sec">👥 Similar ${p.pos} Players</div><div class="simstrip">${sim.map(x=>`<div class="simcard" onclick="detail(${idx(x)})">${avatar(x,'av-md')}<div class="sim-ovr">${x.ovr+(typeof MAX!=='undefined'&&MAX?6:0)}</div><div class="sim-name">${esc(x.name)}</div>${posBadge(x.pos)}<span class="note" style="margin-top:6px">PAC ${M(x.pac)} • DRI ${M(x.dri)}${x.shard?'<br>🪙 '+x.shard.toLocaleString()+' shards':''}<br><button class="maxchip" aria-label="Open player at Rank 6 plus Level 30" onclick="openMaxed(${idx(x)},event)">⚡ MAX</button><a class="profchip" href="#/player/${x.stable_id}" onclick="event.stopPropagation();closeDetail()" aria-label="Open full profile">👤 Profile</a></div></div>`).join('')}</div>`;
 if(body)body.insertAdjacentHTML('beforeend',html);else sheet.insertAdjacentHTML('beforeend',html);};
 })();
 </script>
@@ -1967,19 +1982,19 @@ window.pfShare=function(btn,id){const p=P[id],url=profileUrl(p);
 function renderProfile(p,scrollTop){
  state.active=true;state.id=p.id;
  const st=rankOf(p);if(MAX&&st.rank===0&&st.train===0){st.rank=6;st.train=30;}
- const sb=skillBoosts(p,true);const TF=v=>Math.min(199,Math.round(v*(1+0.2*st.train/30)));
+ const sb=skillBoosts(p,true);
  const mainKeys=p.pos==='GK'?[['DIV','pac'],['HAN','sho'],['KIC','pas'],['REF','dri'],['SPD','def'],['POS','phy']]
   :[['PAC','pac'],['SHO','sho'],['PAS','pas'],['DRI','dri'],['DEF','def'],['PHY','phy']];
- const mainVals=mainKeys.map(x=>Math.min(199,TF(p[x[1]])+(sb.main[x[1]]||0)));
+ const mainVals=mainKeys.map(x=>finalStatValue(p[x[1]],st.train,sb.main[x[1]]||0));
  const baseVals=mainKeys.map(x=>p[x[1]]);
  const upgraded=st.rank>0||st.train>0||Object.keys(sb.main).length>0;
- const mainHtml=mainKeys.map((x,i)=>{const v=mainVals[i],b=sb.main[x[1]]||0;
-  return `<div class="gstat"><span class="gl">${x[0]}</span>${gbar(v)}<span class="gv ${tierCls(v)}">${v}${b?` <span class="boost">+${b}</span>`:''}</span></div>`}).join('');
+ const mainHtml=mainKeys.map((x,i)=>{const v=mainVals[i];
+  return `<div class="gstat"><span class="gl">${x[0]}</span>${gbar(v)}<span class="gv ${tierCls(v)}">${v}</span></div>`}).join('');
  const detArr=p.det||estDet(p),isEst=!p.det,cats=p.pos==='GK'?GKCATS:SUBCATS;
  const det='<div class="god-sec">🔬 Detailed Stats'+(isEst?' <span class="note">(EST — estimated from main stats)</span>':' <span class="note">(exact)</span>')+'</div><div class="subgrid">'+cats.map(cat=>{
-   const rows=cat[1].filter(i=>detArr[i]).map(i=>{const v=Math.min(199,TF(detArr[i])+(sb.det[i]||0)),b=sb.det[i]||0;
-    return `<div class="sstat"><span class="sl">${LABELS[i]}${isEst?' <span class="note">EST</span>':''}</span><span class="sv ${tierCls(v)}">${isEst?'~':''}${v}${b?` <span class="boost">+${b}</span>`:''}</span>${gbar(v)}</div>`}).join('');
-   const avg=Math.round(cat[1].filter(i=>detArr[i]).reduce((t,i)=>t+Math.min(199,TF(detArr[i])+(sb.det[i]||0)),0)/Math.max(1,cat[1].filter(i=>detArr[i]).length));
+   const rows=cat[1].filter(i=>detArr[i]).map(i=>{const v=finalStatValue(detArr[i],st.train,sb.det[i]||0);
+    return `<div class="sstat"><span class="sl">${LABELS[i]}${isEst?' <span class="note">EST</span>':''}</span><span class="sv ${tierCls(v)}">${isEst?'~':''}${v}</span>${gbar(v)}</div>`}).join('');
+   const avg=Math.round(cat[1].filter(i=>detArr[i]).reduce((t,i)=>t+finalStatValue(detArr[i],st.train,sb.det[i]||0),0)/Math.max(1,cat[1].filter(i=>detArr[i]).length));
    return rows?`<div class="subcard"><h4>${cat[0]}<span class="avg ${tierCls(avg)}">${isEst?'~':''}${avg}</span></h4>${rows}</div>`:''}).join('')+'</div>'
   +(isEst?'<p class="note">~ Estimated sub-stats derived from this card\'s main stats — exact detailed stats not yet in database for this card.</p>':'');
  const info=infoGrid(p);
@@ -2104,11 +2119,13 @@ route();
   const t=document.querySelector('#topTabs button.on')?.textContent.replace('Top 10 ','')||'F2P';showTop(t);
   document.getElementById('names').innerHTML=[...P].sort((a,b)=>b.ovr-a.ovr).slice(0,400)
    .map(p=>`<option value="${esc(p.name)} ${p.ovr} ${p.pos}">`).join('');
-  const mini=p=>`<div class="mini" onclick="detail(${p.id})">${PHOTOS[p.name]?`<img src="${PHOTOS[p.name]}" alt="${p.name}" style="width:100%;height:110px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid #c9971c">`:''}<div class="ovr">${p.ovr+(typeof MAX!=='undefined'&&MAX?6:0)}</div><div class="name" style="font-size:18px">${p.name}</div><span class="pos">${p.pos}</span> <span class="note">PAC ${p.pac}</span>${p.shard?`<div class="note">🪙 ${p.shard.toLocaleString()} shards</div>`:''}<br><button class="maxchip" aria-label="Open player at Rank 6 plus Level 30" onclick="openMaxed(${p.id},event)">⚡ MAX</button><a class="profchip" href="#/player/${p.stable_id}" onclick="event.stopPropagation()" aria-label="Open full profile">👤 Profile</a></div>`;
+  const mini=p=>`<div class="mini" onclick="detail(${p.id})">${PHOTOS[p.name]?`<img src="${PHOTOS[p.name]}" alt="${p.name}" style="width:100%;height:110px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid #c9971c">`:''}<div class="ovr">${p.ovr+(typeof MAX!=='undefined'&&MAX?6:0)}</div><div class="name" style="font-size:18px">${p.name}</div><span class="pos">${p.pos}</span> <span class="note">PAC ${M(p.pac)}</span>${p.shard?`<div class="note">🪙 ${p.shard.toLocaleString()} shards</div>`:''}<br><button class="maxchip" aria-label="Open player at Rank 6 plus Level 30" onclick="openMaxed(${p.id},event)">⚡ MAX</button><a class="profchip" href="#/player/${p.stable_id}" onclick="event.stopPropagation()" aria-label="Open full profile">👤 Profile</a></div>`;
   const latest=['Varane','Vidić','Marcelo','Courtois','Bale','Bergkamp','Milinković-Savić','Barnes','Petit','Pepe','Pedri','Pulisic'];
+  window.__renderStrips=function(){
   document.getElementById('stripTrend').innerHTML=[...P].sort((a,b)=>b.ovr-a.ovr||b.pac-a.pac).slice(0,12).map(mini).join('');
   document.getElementById('stripNew').innerHTML=latest.map(n=>P.filter(p=>p.name===n).sort((a,b)=>b.ovr-a.ovr)[0]).filter(Boolean).map(mini).join('');
   document.getElementById('stripValue').innerHTML=P.filter(p=>p.shard&&p.ovr>=118).sort((a,b)=>(b.ovr*1000/b.shard)-(a.ovr*1000/a.shard)).slice(0,12).map(mini).join('');
+  };window.__renderStrips();
   const shardCards=P.filter(p=>p.shard>0);const val=p=>p.ovr*1000/p.shard;
   const row=p=>`<tr onclick="detail(${p.id})" style="cursor:pointer"><td>${avatar(p,'av-sm')}<b>${esc(p.name)}</b> <a class="prof-link" href="#/player/${p.stable_id}" onclick="event.stopPropagation()" aria-label="Open full profile of ${esc(p.name)}">👤</a></td><td>${posBadge(p.pos)}</td><td class="win">${p.ovr}</td><td>🪙 ${p.shard.toLocaleString()}</td><td>${val(p).toFixed(2)}</td></tr>`;
   const tbl=list=>'<table><tr><th>Player</th><th>Pos</th><th>OVR</th><th>Shards</th><th>Value</th></tr>'+list.map(row).join('')+'</table>';
