@@ -380,3 +380,9 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 - Tests: extracted-code Node simulation 19/19 PASS — nine featured portraits lazy/onerror/initials-underlay, av-md/av-sm/av-xs sizing, duplicate/unknown initials, null safe, single manifest fetch, licensed resolves while unverified/user_supplied blocked; image validator self-test PASS (2,371 players, 9 records); all 9 inline scripts `node --check` OK; CSS braces balanced; local server 200 for `/` (1,190,608 bytes, MD5 matches) and `data/images.json`; mobile logic 360/390/430px (86% snap card, fixed portrait boxes, no overflow by construction).
 - Files: index.html 1,189,321 -> 1,190,608 bytes (+1,287), PARITY_CHECKLIST.md updated. Backup: `sohag-fc-database-backups/2026-12-17-player-image-p3-pre/`.
 - Limitations: no headless browser locally — rendering/mobile overflow verified by simulation/CSS logic, not real rendering; on-device spot-check after push (Compare selector/header crop, pitch slot crop). Approved external portrait coverage remains 0; only nine embedded featured portraits display until approved assets are added.
+
+## Player Image P4-1 — Licensed Wikimedia batch integration (17 Dec 2026)
+- 35 licensed records added to data/images.json, portrait images/<stable_id>.webp relative paths, source attribution+licence+source URL, verified_at 2026-12-17; nine ea_promo preserved; total 44 records.
+- Validator accepts safe relative images/*.webp, still rejects unverified/user_supplied URLs and malformed paths. Resolver resolves licensed relative paths; onerror initials fallback means 404 before upload does not break layout.
+- Footer portrait credits details section lists all attributions/licences/source links (CC compliance).
+- Binary WebP files pending user GitHub upload to images/ folder; until then initials fallback displays.

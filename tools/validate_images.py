@@ -39,6 +39,8 @@ def player_ids(path):
 def valid_url(v):
     if not isinstance(v, str) or not v.strip() or any(c.isspace() for c in v):
         return False
+    if v.startswith("images/") and v.endswith(".webp") and ".." not in v and " " not in v:
+        return True
     u = urlparse(v)
     return u.scheme in {"http", "https"} and bool(u.netloc) and "." in u.netloc
 
