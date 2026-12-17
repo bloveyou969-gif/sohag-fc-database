@@ -542,6 +542,20 @@ table td,table th{padding:10px 8px}
  .slot{width:min(62px,18.5vw);min-height:88px}
  .pitch{height:580px}
 }
+
+/* Phase 4A squad customization */
+.cust-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cust-ovr{font-size:30px;font-weight:900;color:var(--gold)}
+.cust-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.cust-stat{background:var(--surface-2,rgba(255,255,255,.05));border:1px solid var(--border-soft,rgba(255,255,255,.14));border-radius:var(--radius-sm,12px);padding:10px;text-align:center}
+.cust-stat b{display:block;font-size:22px;color:#fff}.cust-stat small{color:var(--muted,#a9c6ff);font-weight:800;letter-spacing:.06em}
+.cust-stat .boost{color:#7dff9a;font-size:13px}
+.cust-train{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.cust-train input[type=range]{flex:1;min-width:160px;min-height:40px}
+.cust-train button{min-width:44px;min-height:44px}
+.rankseg button{min-width:44px;min-height:44px}
+.slot .cust-chip{display:block;margin-top:2px;font-size:10px;font-weight:900;color:#0a1c52;background:linear-gradient(180deg,#ffe27a,#ffc440);border-radius:999px;padding:1px 6px}
+@media(max-width:640px){.cust-stats{grid-template-columns:repeat(2,1fr)}.cust-head{gap:10px}.action-grid{grid-template-columns:1fr 1fr}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
 <div class="livebadge"><i></i>LIVE &bull; UPDATED 17 DEC 2026</div>
@@ -592,10 +606,10 @@ table td,table th{padding:10px 8px}
 <datalist id="names"></datalist><button id="cmpGo">Compare</button></div><div id="cmpOut"></div></section>
 <section id="sec-squad"><h2>🧩 Squad Builder</h2>
 <div class="controls"><select id="formation" aria-label="Formation"><option>4-3-3</option><option>4-2-1-3</option><option>4-2-3-1</option><option>4-1-2-1-2</option><option>3-5-2</option><option>5-3-2</option><option>4-4-2</option></select>
-<button id="autoFill" class="ghost">Auto-fill best XI</button><button id="clearSquad" class="ghost">Clear</button><button id="dlSquad">⬇ Download squad image</button><span class="note" id="teamOvr"></span></div>
+<button id="autoFill" class="ghost">Auto-fill best XI</button><button id="undoSquad" class="ghost" disabled aria-label="Undo squad change">↩ Undo</button><button id="redoSquad" class="ghost" disabled aria-label="Redo squad change">↪ Redo</button><button id="clearSquad" class="ghost">Clear</button><button id="dlSquad">⬇ Download squad image</button><span class="note" id="teamOvr"></span></div>
 <div id="swapBanner" class="swap-banner" hidden></div>
 <div class="squad-wrap"><div class="pitch" id="pitch"></div><aside class="team-panel" id="teamPanel" aria-label="Team stats"></aside></div>
-<p class="note">Tap an empty slot to pick (best for position + alt positions first) • Tap a player for detail / ⚡ MAX / swap / remove • Drag one card onto another to swap. No chemistry in FC Mobile — Team OVR = base OVR + rank (see Team Stats). Nation/program are info only.</p>
+<p class="note">Tap an empty slot to pick (best for position + alt positions first) • Tap a player to customize rank, training &amp; skill points (each slot independent) / detail / swap / remove • Drag one card onto another to swap. No chemistry in FC Mobile — Team OVR = base OVR + rank (see Team Stats). Nation/program are info only.</p>
 <h3>👥 Community Squads</h3>
 <div class="controls"><button id="shareSquad">🔗 Copy share link</button><button id="saveSquad" class="ghost">💾 Save my squad</button>
 <button class="ghost" onclick="presetSquad('best')">⭐ Best Possible XI</button>
@@ -717,12 +731,12 @@ const SP={},RANKST={};
 const allocOf=p=>SP[p.id]||(SP[p.id]=[0,0,0,0,0,0]);
 const rankOf=p=>RANKST[p.id]||(RANKST[p.id]={rank:MAX?6:0,train:MAX?30:0});
 const skillMax=(p,i)=>treeOf(p.pos).skills[i][2];
-function skillBoosts(p,force){const t=treeOf(p.pos),a=allocOf(p),main={},det={};
- if(!MAX&&!force)return{main,det};
- a.forEach((lv,i)=>{if(!lv)return;const amt=i===0?lv*10:20;
+function skillBoostsAlloc(p,a){const t=treeOf(p.pos),main={},det={};
+ (a||[]).forEach((lv,i)=>{if(!lv||!t.skills[i])return;const amt=i===0?lv*10:20;
   t.skills[i][1].forEach(c=>{if(ATTR[c]!==undefined)det[ATTR[c]]=(det[ATTR[c]]||0)+amt;
    const mk=ATTR_MAIN[c];if(mk)main[mk]=(main[mk]||0)+Math.round(amt/4);});});
  return{main,det};}
+function skillBoosts(p,force){if(!MAX&&!force)return{main:{},det:{}};return skillBoostsAlloc(p,allocOf(p));}
 const boostedMain=(p,k)=>Math.min(199,M(p[k])+(skillBoosts(p).main[k]||0));
 function spChange(id,i,d){const p=P[id],a=allocOf(p),used=a.reduce((x,y)=>x+y,0),pts=rankOf(p).rank;
  if(d>0){if(used>=pts||a[i]>=skillMax(p,i)||(i>0&&a[0]<2))return;a[i]++;}
@@ -933,20 +947,46 @@ const fitOf=(p,pos)=>!p?0:p.pos===pos?1:(p.alt&&p.alt.includes(pos))?0.7:0;
    Training + Skill Points do NOT count toward Team OVR. Position penalty = community estimate (EA unpublished):
    alt/secondary -2 on 105+ cards (removed at Rank 6), unlisted position -4, GK mismatch unusable. */
 let teamBadges=0;
-function posFit(p,pos){ /* returns {kind,label,pen} pen = effective base OVR penalty (estimate) */
+/* Phase 4A: per-slot customization {rank,train,skills[6]} — independent per slot.
+   Global MAX is display-only precedence: shows Rank 6/Lv30 everywhere, never overwrites stored values. */
+const slotInit=s=>{if(s.rank===undefined)s.rank=0;if(s.train===undefined)s.train=0;if(!Array.isArray(s.skills))s.skills=[0,0,0,0,0,0];return s;};
+const effRank=s=>MAX?6:(slotInit(s).rank||0);
+const effTrain=s=>MAX?30:(slotInit(s).train||0);
+const slotOvr=s=>s.p?s.p.ovr+effRank(s):0;
+const slotMain=(s,k)=>{const tf=Math.min(199,Math.round(s.p[k]*(1+0.2*effTrain(s)/30)));
+ return Math.min(199,tf+(MAX?0:(skillBoostsAlloc(s.p,s.skills).main[k]||0)));};
+const custOf=s=>({rank:s.rank||0,train:s.train||0,skills:[...(s.skills||[0,0,0,0,0,0])]});
+const applyCust=(s,c)=>{s.rank=c?c.rank||0:0;s.train=c?c.train||0:0;s.skills=c&&Array.isArray(c.skills)?[...c.skills]:[0,0,0,0,0,0];};
+/* Undo/redo history: snapshots of formation+badges+slots incl customization */
+let undoStack=[],redoStack=[],_lastForm=null;
+const squadSnapshot=()=>({formation:_lastForm||curForm(),badges:teamBadges,
+ slots:squad.map(s=>({id:s.p?s.p.id:null,...custOf(slotInit(s))}))});
+function updateHistoryBtns(){const u=document.getElementById('undoSquad'),r=document.getElementById('redoSquad');
+ if(u)u.disabled=!undoStack.length;if(r)r.disabled=!redoStack.length;}
+function pushHistory(){undoStack.push(squadSnapshot());if(undoStack.length>50)undoStack.shift();redoStack=[];updateHistoryBtns();}
+function restoreSnapshot(st){if(!st)return;document.getElementById('formation').value=st.formation;_lastForm=st.formation;teamBadges=st.badges||0;
+ const f=FORM[st.formation];squad=f.map((x,i)=>{const sv=st.slots[i]||{};const slot={pos:x[0],x:x[1],y:x[2],p:sv.id!==null&&sv.id!==undefined?P[sv.id]||null:null};applyCust(slot,sv);return slot;});
+ swapSrc=-1;clearPresetSummary();drawSquad();}
+function undoSquad(){if(!undoStack.length)return;redoStack.push(squadSnapshot());restoreSnapshot(undoStack.pop());updateHistoryBtns();}
+function redoSquad(){if(!redoStack.length)return;undoStack.push(squadSnapshot());restoreSnapshot(redoStack.pop());updateHistoryBtns();}
+document.addEventListener('keydown',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redoSquad():undoSquad();}
+ else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redoSquad();}});
+function posFit(p,pos,rank){ /* pen = effective base OVR penalty (estimate); Rank 6 removes alt penalty */
  if(!p)return{kind:'none',label:'',pen:0};
+ const r=rank===undefined?(MAX?6:0):rank;
  if((p.pos==='GK')!==(pos==='GK'))return{kind:'oop',label:'⚠ GK MISMATCH',pen:4};
  if(p.pos===pos)return{kind:'ok',label:'✓ IN POS',pen:0};
- if(p.alt&&p.alt.includes(pos))return MAX?{kind:'alt',label:'ALT • RANK 6 ✓',pen:0}:{kind:'alt',label:'ALT −2 EST',pen:2};
+ if(p.alt&&p.alt.includes(pos))return r>=6?{kind:'alt',label:'ALT • RANK 6 ✓',pen:0}:{kind:'alt',label:'ALT −2 EST',pen:2};
  return{kind:'oop',label:'⚠ OOP −4 EST',pen:4};}
-const fitChip=(p,pos)=>{const f=posFit(p,pos);return '<span class="fit-chip fit-'+f.kind+'" title="Position fit (penalty = community estimate)">'+f.label+'</span>';};
+const fitChip=(p,pos,rank)=>{const f=posFit(p,pos,rank);return '<span class="fit-chip fit-'+f.kind+'" title="Position fit (penalty = community estimate)">'+f.label+'</span>';};
 function teamRating(sq=squad){const picked=sq.filter(x=>x.p);
  if(!picked.length)return{picked:0,teamOvr:null,baseAvg:0,baseCeil:0,rankAvg:0,rankCeil:0,badges:teamBadges,penTotal:0,inPos:0,alt:0,oop:0};
- const eff=picked.map(x=>x.p.ovr-posFit(x.p,x.pos).pen);
+ const eff=picked.map(x=>x.p.ovr-posFit(x.p,x.pos,effRank(x)).pen);
  const baseAvg=eff.reduce((t,v)=>t+v,0)/picked.length;
- const rank=MAX?6:0; /* base cards = rank 0; MAX toggle = Rank 6 for all */
- const fits=picked.map(x=>posFit(x.p,x.pos));
- return{picked:picked.length,baseAvg,baseCeil:Math.ceil(baseAvg),rankAvg:rank,rankCeil:Math.ceil(rank),badges:teamBadges,
+ const rank=picked.reduce((t,x)=>t+effRank(x),0)/picked.length; /* per-slot ranks; MAX display = 6 */
+ const fits=picked.map(x=>posFit(x.p,x.pos,effRank(x)));
+ return{picked:picked.length,incomplete:picked.length<11,baseAvg,baseCeil:Math.ceil(baseAvg),rankAvg:rank,rankCeil:Math.ceil(rank),badges:teamBadges,
   teamOvr:Math.ceil(baseAvg)+Math.ceil(rank)+teamBadges,
   penTotal:fits.reduce((t,f)=>t+f.pen,0),
   inPos:fits.filter(f=>f.kind==='ok').length,alt:fits.filter(f=>f.kind==='alt').length,oop:fits.filter(f=>f.kind==='oop').length};}
@@ -957,8 +997,9 @@ function pitchLinesSVG(){return `<svg class="pitch-lines" viewBox="0 0 100 100" 
  <ellipse cx="50" cy="50" rx="15" ry="9.5"/><rect x="24" y="2" width="52" height="15"/><rect x="37" y="2" width="26" height="6.5"/>
  <rect x="24" y="83" width="52" height="15"/><rect x="37" y="91.5" width="26" height="6.5"/></g>
  <circle cx="50" cy="50" r=".9" fill="rgba(255,255,255,.9)"/><circle cx="50" cy="11" r=".7" fill="rgba(255,255,255,.9)"/><circle cx="50" cy="89" r=".7" fill="rgba(255,255,255,.9)"/></svg>`;}
-function drawSquad(){const f=FORM[curForm()];
- if(squad.length!==11)squad=f.map(s=>({pos:s[0],x:s[1],y:s[2],p:null}));
+function drawSquad(){const f=FORM[curForm()];_lastForm=curForm();
+ if(squad.length!==11)squad=f.map(s=>slotInit({pos:s[0],x:s[1],y:s[2],p:null}));
+ squad.forEach(slotInit);
  squad.forEach((s,i)=>{s.pos=f[i][0];s.x=f[i][1];s.y=f[i][2]});
  const rating=teamRating();
  const logo=document.querySelector('.hero-logo');
@@ -966,14 +1007,15 @@ function drawSquad(){const f=FORM[curForm()];
   (logo?`<img class="pitch-logo" src="${logo.src}" alt="">`:'')+
   squad.map((s,i)=>s.p?
    `<div class="slot tier-${tierOf(s.p)}${i===swapSrc?' swap-src':''}" data-slot="${i}" style="left:${s.x}%;top:${s.y}%" onclick="slotTap(${i})" title="${esc(s.p.name)} — tap for options, drag to swap">
-     <div class="slot-top"><span class="so">${OV(s.p)}</span>${posBadge(s.pos)}</div>${avatar(s.p,'av-sm')}
+     <div class="slot-top"><span class="so">${slotOvr(s)}</span>${posBadge(s.pos)}</div>${avatar(s.p,'av-sm')}
      <div class="sname">${esc(s.p.name)}</div>
-     <div class="smeta">${[s.p.nat,s.p.prog].filter(Boolean).map(esc).join(' • ')||'&nbsp;'}</div>${f2pSource(s.p)?`<span class="src-chip">${f2pSource(s.p)}</span>`:''}${fitChip(s.p,s.pos)}</div>`
+     <div class="smeta">${[s.p.nat,s.p.prog].filter(Boolean).map(esc).join(' • ')||'&nbsp;'}</div>${f2pSource(s.p)?`<span class="src-chip">${f2pSource(s.p)}</span>`:''}${!MAX&&(s.rank||s.train)?`<span class="cust-chip">R${s.rank} • Lv${s.train}</span>`:''}${fitChip(s.p,s.pos,effRank(s))}</div>`
    :`<div class="slot empty${i===swapSrc?' swap-src':''}" data-slot="${i}" style="left:${s.x}%;top:${s.y}%" onclick="slotTap(${i})" title="Pick your ${s.pos}">
      <span class="plus">+</span>${posBadge(s.pos)}<small>PICK</small></div>`).join('');
  attachDrag();drawTeamPanel(rating);
  const picked=squad.filter(s=>s.p);
- document.getElementById('teamOvr').textContent=picked.length?('Team OVR: '+rating.teamOvr+'  (base '+rating.baseCeil+' + rank '+rating.rankCeil+(rating.badges?' + badges '+rating.badges:'')+') • '+picked.length+'/11'+(picked.length<11?' • estimate until XI complete':'')):'No players picked yet';
+ document.getElementById('teamOvr').textContent=picked.length?((picked.length<11?'Projected Team OVR (incomplete '+picked.length+'/11): ':'Team OVR: ')+rating.teamOvr+'  (base '+rating.baseCeil+' + rank '+rating.rankCeil+(rating.badges?' + badges '+rating.badges:'')+') • '+picked.length+'/11'):'No players picked yet';
+ updateHistoryBtns();
  const banner=document.getElementById('swapBanner');
  if(swapSrc>=0&&squad[swapSrc]){banner.hidden=false;
   banner.innerHTML=`<span>🔀 Swapping <b>${esc(squad[swapSrc].p?squad[swapSrc].p.name:squad[swapSrc].pos)}</b> — tap the destination slot</span><button class="small ghost" onclick="cancelSwap()">Cancel</button>`;}
@@ -986,39 +1028,94 @@ function drawTeamPanel(rating){rating=rating||teamRating();
  const knownShard=picked.filter(s=>s.p.shard),shardSum=knownShard.reduce((t,s)=>t+s.p.shard,0);
  const f2pN=picked.filter(s=>s.p.f2p||s.p.shard).length;
  document.getElementById('teamPanel').innerHTML=`<h3>👑 Team Stats</h3><div class="note">${curForm()}${MAX?' • MAX Rank 6 + Lv30':''} • ${picked.length}/11 picked</div>
- <div class="tp-big"><div class="tp-stat"><b>${teamOvr}</b><small>TEAM OVR</small></div>
+ <div class="tp-big"><div class="tp-stat"><b>${teamOvr}</b><small>${rating.incomplete?'PROJECTED OVR ('+picked.length+'/11)':'TEAM OVR'}</small></div>
  <div class="tp-stat"><b>${rating.inPos}/${rating.picked||0}</b><small>IN POSITION</small></div></div>
   <div class="tp-row"><span>📐 Team OVR breakdown</span><b>Base ${rating.baseCeil||'—'} <span class="note">(avg ${rating.picked?rating.baseAvg.toFixed(1):'—'})</span> + Rank ${rating.rankCeil} + Badges ${rating.badges}</b></div>
   <div class="tp-row"><span>🏅 Max-level Team Badges (+1 each)</span><b><button class="small ghost" aria-label="Remove team badge" onclick="setBadges(-1)">−</button> ${teamBadges}/3 <button class="small ghost" aria-label="Add team badge" onclick="setBadges(1)">+</button></b></div>
   <div class="tp-row"><span>🎯 Position fit</span><b>✓ ${rating.inPos} in pos • ALT ${rating.alt} • ⚠ OOP ${rating.oop}${rating.penTotal?' • −'+rating.penTotal+' OVR pen. EST':''}</b></div>
- ${keys.map(([l,k])=>{const v=avgPool.length?Math.round(avgPool.reduce((t,s)=>t+M(s.p[k]),0)/avgPool.length):0;
+ ${keys.map(([l,k])=>{const v=avgPool.length?Math.round(avgPool.reduce((t,s)=>t+slotMain(s,k),0)/avgPool.length):0;
    return `<div class="tp-bar"><span>${l}</span><span class="bar"><i style="width:${Math.min(100,v/1.9)}%"></i></span><b>${v||'—'}</b></div>`}).join('')}
- <div class="note" style="margin:4px 0 8px">Averages: outfield players${MAX?', MAX trained estimate':''}.</div>
+ <div class="note" style="margin:4px 0 8px">Averages: outfield players, per-slot rank/training/skills applied${MAX?' (global MAX display: Rank 6 + Lv30, stored values unchanged)':''}. Training stats are estimates (EST).</div>
  <div class="tp-row"><span>🪙 Total shard cost</span><b>${knownShard.length?shardSum.toLocaleString()+' shards':'—'}${picked.length&&knownShard.length<picked.length?' <span class="note">(known '+knownShard.length+'/'+picked.length+')</span>':''}</b></div>
  <div class="tp-row"><span>💎 F2P / shard players</span><b>${picked.length?f2pN+'/'+picked.length+' ('+Math.round(f2pN/picked.length*100)+'%)':'—'}</b></div>
  <div class="ovr-note">ℹ️ <b>No chemistry in FC Mobile anymore.</b> EA: Team OVR is the average of ranks, boosts &amp; player OVR. Community formula used here: <b>ceil(avg base OVR) + ceil(avg rank) + Team Badges</b>. Training &amp; Skill Points boost stats only — they don't raise Team OVR. Alt-position −2 / out-of-position −4 are community estimates (EA hasn't published exact numbers); Rank 6 removes the alt penalty. Nation/program shown as info only.</div>`;}
-function setBadges(d){teamBadges=Math.max(0,Math.min(3,teamBadges+d));drawSquad();}
+function setBadges(d){const n=Math.max(0,Math.min(3,teamBadges+d));if(n===teamBadges)return;pushHistory();teamBadges=n;drawSquad();}
 
 function cancelSwap(){swapSrc=-1;drawSquad();}
-function doSwap(a,b){if(a===b)return;const t=squad[a].p;squad[a].p=squad[b].p;squad[b].p=t;swapSrc=-1;clearPresetSummary();drawSquad();}
+function doSwap(a,b){if(a===b)return;pushHistory();
+ const A={p:squad[a].p,...custOf(squad[a])},B={p:squad[b].p,...custOf(squad[b])};
+ squad[a].p=B.p;applyCust(squad[a],B);squad[b].p=A.p;applyCust(squad[b],A);
+ swapSrc=-1;clearPresetSummary();drawSquad();}
 function slotTap(i){if(Date.now()<suppressClickUntil)return;
  if(swapSrc>=0){if(swapSrc===i){cancelSwap();return;}doSwap(swapSrc,i);return;}
  if(squad[i].p)slotActions(i);else pick(i);}
-function slotActions(i){const s=squad[i],p=s.p;if(!p){pick(i);return;}
+function sqTrimSkills(s){let a=s.skills,used=a.reduce((x,y)=>x+y,0);
+ while(used>s.rank){for(let i=5;i>=0;i--){if(a[i]>0){a[i]--;used--;break;}}}
+ if(a[0]<2)s.skills=a.map((v,i)=>i===0?v:0);}
+function sqSetRank(i,r){const s=slotInit(squad[i]);if(s.rank===r)return;pushHistory();s.rank=r;
+ if(s.train>r*5&&r<6)s.train=r*5;sqTrimSkills(s);drawSquad();slotActions(i);}
+function sqSetTrain(i,v){const s=slotInit(squad[i]);v=Math.max(0,Math.min(30,+v||0));if(s.train===v)return;
+ pushHistory();s.train=v;drawSquad();slotActions(i);}
+function sqTrainStep(i,d){sqSetTrain(i,(squad[i].train||0)+d);}
+function sqSkill(i,idx,d){const s=slotInit(squad[i]),p=s.p,a=s.skills,used=a.reduce((x,y)=>x+y,0);
+ if(d>0){if(used>=s.rank||a[idx]>=treeOf(p.pos).skills[idx][2]||(idx>0&&a[0]<2))return;}
+ else{if(a[idx]<=0||(idx===0&&a[0]<=2&&a.slice(1).some(x=>x>0)))return;}
+ pushHistory();a[idx]+=d;drawSquad();slotActions(i);}
+function sqRecommend(i){const s=slotInit(squad[i]);pushHistory();const a=[0,0,0,0,0,0];
+ if(s.rank>=1)a[0]=1;if(s.rank>=2)a[0]=2;let left=s.rank-a[0];
+ (REC_ADV[s.p.pos]||REC_ADV.ST).forEach(ai=>{if(left>0){a[1+ai]=1;left--;}});
+ s.skills=a;drawSquad();slotActions(i);}
+function sqReset(i){const s=slotInit(squad[i]);pushHistory();applyCust(s,null);drawSquad();slotActions(i);}
+function sqMax(i){const s=slotInit(squad[i]);pushHistory();s.rank=6;s.train=30;drawSquad();slotActions(i);}
+function slotActions(i){const s=slotInit(squad[i]),p=s.p;if(!p){pick(i);return;}
+ const t=treeOf(p.pos),used=s.skills.reduce((x,y)=>x+y,0),fit=posFit(p,s.pos,effRank(s));
+ const keys=p.pos==='GK'?[['DIV','pac'],['HAN','sho'],['KIC','pas'],['REF','dri'],['SPD','def'],['POS','phy']]
+  :[['PAC','pac'],['SHO','sho'],['PAS','pas'],['DRI','dri'],['DEF','def'],['PHY','phy']];
+ const stats=keys.map(([l,k])=>{const v=slotMain(s,k);
+  return `<div class="cust-stat"><small>${l}</small><b>${v}</b><small>base ${p[k]}${v!==p[k]?' <span class="boost">+'+(v-p[k])+'</span>':''}</small></div>`}).join('');
+ const rankBtns=[0,1,2,3,4,5,6].map(r=>`<button class="${s.rank===r?'on':''}" onclick="sqSetRank(${i},${r})" aria-label="Set rank ${r}">${r}</button>`).join('');
+ const cards=t.skills.map((sk,idx)=>{const un=idx===0||s.skills[0]>=2,adv=idx>0;
+  const canPlus=un&&used<s.rank&&s.skills[idx]<sk[2];
+  const canMinus=s.skills[idx]>0&&!(idx===0&&s.skills[0]<=2&&s.skills.slice(1).some(x=>x>0));
+  const attrs=sk[1].map(c=>ATTR[c]!==undefined?LABELS[ATTR[c]]:c.toUpperCase()).join(' • ');
+  return `<div class="skillcard${adv?' adv':''}${s.skills[idx]>0?' active':''}${un?'':' locked'}">
+   <div class="sk-name">${adv?'⭐ ':''}${sk[0]} <span class="note">LVL ${s.skills[idx]}/${sk[2]}</span></div>
+   <div class="sk-attrs">${un?attrs:'🔒 Unlocks after '+t.skills[0][0]+' reaches LVL 2'}<br><b style="color:#7dff9a">${adv?'+20 to each attribute':'+10 at LVL1 • +20 total at LVL2'}</b></div>
+   <div class="sk-foot"><span class="pips">${'●'.repeat(s.skills[idx])+'○'.repeat(sk[2]-s.skills[idx])}</span><span class="sk-btns">
+   <button ${canMinus?'':'disabled'} onclick="sqSkill(${i},${idx},-1)" aria-label="Remove skill point">−</button>
+   <button ${canPlus?'':'disabled'} onclick="sqSkill(${i},${idx},1)" aria-label="Add skill point">+</button></span></div></div>`}).join('');
  sheet.innerHTML=`<button class="small ghost" onclick="modal.classList.remove('open')">✕ Close</button>
- <div class="pick-head"><h3 style="margin:8px 0">${avatar(p,'av-sm')} ${esc(p.name)} <span style="color:#ffd75e">${OV(p)}</span> ${posBadge(s.pos)}</h3></div>
- <p class="note">${[p.nat,p.prog,p.club].filter(Boolean).map(esc).join(' • ')}${p.shard?' • 🪙 '+p.shard.toLocaleString()+' shards':''}${p.pos!==s.pos?' • '+p.pos+' → '+s.pos+' ('+posFit(p,s.pos).label+')':' • ✓ In position'}</p>
+ <div class="cust-head">${avatar(p,'av-sm')}<div><h3 style="margin:4px 0">${esc(p.name)} ${posBadge(s.pos)}</h3>
+ <div class="note">${[p.nat,p.prog,p.club].filter(Boolean).map(esc).join(' • ')}${p.shard?' • 🪙 '+p.shard.toLocaleString()+' shards':''}</div>
+ <div class="note">${p.pos!==s.pos?p.pos+' → '+s.pos+' ('+fit.label+')':'✓ In position'}</div></div>
+ <div style="margin-left:auto;text-align:right"><div class="cust-ovr">${p.ovr} → ${slotOvr(s)}</div>
+ <div class="note">Base OVR → Upgraded (Rank ${effRank(s)})</div></div></div>
+ ${MAX?'<p class="note">⭐ Global MAX display is ON: showing Rank 6 + Lv30. Your stored per-slot values below are unchanged.</p>':''}
+ <p style="margin:14px 0 0"><b>Rank</b> <span class="note">Skill Points ${used}/${s.rank} spent • ${s.rank-used} available</span></p>
+ <div class="rankseg">${rankBtns}</div>
+ <div class="cust-train"><b>Training</b>
+ <button class="ghost" onclick="sqTrainStep(${i},-1)" aria-label="Decrease training">−</button>
+ <input type="range" min="0" max="30" value="${s.train}" aria-label="Training level"
+   oninput="document.getElementById('sqTrainLbl').textContent='Lv '+this.value"
+   onchange="sqSetTrain(${i},this.value)">
+ <button class="ghost" onclick="sqTrainStep(${i},1)" aria-label="Increase training">+</button>
+ <span class="trainlv" id="sqTrainLbl">Lv ${s.train}</span>
+ <span class="note">stats ×${(1+0.2*s.train/30).toFixed(2)} EST</span></div>
+ <div class="cust-stats">${stats}</div>
+ <div class="skillgrid">${cards}</div>
  <div class="action-grid">
+ <button class="ghost" onclick="sqRecommend(${i})">🎯 Recommended skills</button>
+ <button class="ghost" onclick="sqMax(${i})">⚡ Max this player (R6 + Lv30)</button>
+ <button class="ghost" onclick="sqReset(${i})">↺ Reset upgrades</button>
  <button onclick="detail(${p.id})">📊 Full detail</button>
- <button onclick="openMaxed(${p.id},event)">⚡ MAX stats</button>
- <button class="ghost" onclick="pick(${i})">🔁 Change player</button>
+ <button class="ghost" onclick="pick(${i})">🔁 Replace player</button>
  <button class="ghost" onclick="startSwap(${i})">🔀 Swap slot</button>
  <button class="ghost" onclick="removeSlot(${i})">🗑 Remove</button>
  <button class="ghost" onclick="modal.classList.remove('open')">Keep</button></div>`;
  modal.classList.add('open');}
 function startSwap(i){swapSrc=i;modal.classList.remove('open');drawSquad();
  document.getElementById('pitch').scrollIntoView({behavior:'smooth',block:'center'});}
-function removeSlot(i){squad[i].p=null;modal.classList.remove('open');clearPresetSummary();drawSquad();}
+function removeSlot(i){pushHistory();squad[i].p=null;applyCust(squad[i],null);modal.classList.remove('open');clearPresetSummary();drawSquad();}
 let pickState={i:0,f2p:false,sort:'ovr',q:''};
 function pick(i){pickState={i,f2p:false,sort:'ovr',q:''};
  const pos=squad[i].pos;
@@ -1043,20 +1140,23 @@ function pick(i){pickState={i,f2p:false,sort:'ovr',q:''};
  document.getElementById('pickF2p').onclick=e=>{pickState.f2p=!pickState.f2p;e.target.textContent='💎 F2P only: '+(pickState.f2p?'ON':'OFF');draw();};
  document.getElementById('pickSort').onchange=e=>{pickState.sort=e.target.value;draw();};
  draw();modal.classList.add('open');}
-function choose(i,id){const p=P[id];
+function choose(i,id){const p=P[id];pushHistory();
  const existing=squad.findIndex((s,j)=>j!==i&&s.p&&s.p.id===id);
- if(existing>=0)squad[existing].p=squad[i].p; /* move/swap instead of duplicating */
- squad[i].p=p;modal.classList.remove('open');clearPresetSummary();drawSquad();}
-function remapFormation(){const f=FORM[curForm()];
- const players=squad.filter(s=>s.p).map(s=>s.p);
- const next=f.map(s=>({pos:s[0],x:s[1],y:s[2],p:null}));const used=new Set();
- /* exact position first, then alt, then anywhere */
+ if(existing>=0){const A={p:squad[i].p,...custOf(squad[i])},B={p:squad[existing].p,...custOf(squad[existing])};
+  squad[i].p=B.p;applyCust(squad[i],B);squad[existing].p=A.p;applyCust(squad[existing],A);}
+ else{squad[i].p=p;applyCust(squad[i],null);}
+ modal.classList.remove('open');clearPresetSummary();drawSquad();}
+function remapFormation(){pushHistory();const f=FORM[curForm()];
+ const entries=squad.filter(s=>s.p).map(s=>({p:s.p,...custOf(s)}));
+ const next=f.map(s=>slotInit({pos:s[0],x:s[1],y:s[2],p:null}));const used=new Set();
  [1,0.7,0].forEach(want=>{next.forEach(slot=>{if(slot.p)return;
-   const p=players.find(p=>!used.has(p.id)&&(want===0||fitOf(p,slot.pos)===want));
-   if(p){slot.p=p;used.add(p.id);}});});
+   const e=entries.find(e=>!used.has(e.p.id)&&(want===0||fitOf(e.p,slot.pos)===want));
+   if(e){slot.p=e.p;applyCust(slot,e);used.add(e.p.id);}});});
  squad=next;swapSrc=-1;clearPresetSummary();drawSquad();}
 document.getElementById('formation').onchange=remapFormation;
-document.getElementById('clearSquad').onclick=()=>{squad.forEach(s=>s.p=null);swapSrc=-1;clearPresetSummary();drawSquad();};
+document.getElementById('clearSquad').onclick=()=>{pushHistory();squad.forEach(s=>{s.p=null;applyCust(s,null)});swapSrc=-1;clearPresetSummary();drawSquad();};
+document.getElementById('undoSquad').onclick=undoSquad;
+document.getElementById('redoSquad').onclick=redoSquad;
 /* How a card is F2P-obtainable (for source chips). Shard exchange = grindable Star Shards;
    f2p flag = event grind / draft / free-track obtainable in our verified data. */
 function f2pSource(p){if(!p)return '';
@@ -1080,7 +1180,7 @@ function showPresetSummary(title,kind){const el=document.getElementById('presetS
  const picked=squad.filter(s=>s.p),rating=teamRating();
  const avg=picked.length?(picked.reduce((t,s)=>t+s.p.ovr,0)/picked.length).toFixed(1):'—';
  const known=picked.filter(s=>s.p.shard),shards=known.reduce((t,s)=>t+s.p.shard,0);
- const rows=picked.map(s=>`<div class="ps-row"><span>${posBadge(s.pos)} <b>${esc(s.p.name)}</b></span><span><b>${s.p.ovr}</b>${f2pSource(s.p)?' • '+f2pSource(s.p):''}</span></div>`).join('');
+ const rows=picked.map(s=>`<div class="ps-row"><span>${posBadge(s.pos)} <b>${esc(s.p.name)}</b></span><span><b>${slotOvr(s)}</b>${f2pSource(s.p)?' • '+f2pSource(s.p):''}</span></div>`).join('');
  let note='';
  if(kind==='f2p'){const gaps=picked.filter(s=>{const bestAll=Math.max(...P.filter(p=>p.pos===s.pos||(p.alt&&p.alt.includes(s.pos))).map(p=>effOvr(p,s.pos)));return effOvr(s.p,s.pos)<bestAll;});
   note=`<p class="note">💎 Highest-OVR F2P-obtainable card at every position (shard exchange / event / draft) — not the cheapest. `+
@@ -1089,8 +1189,8 @@ function showPresetSummary(title,kind){const el=document.getElementById('presetS
  el.innerHTML=`<div class="preset-summary"><h3>${title} — ${curForm()}</h3>
  <p class="note" style="margin:0 0 8px">Team OVR <b>${rating.teamOvr??'—'}</b> • Avg base OVR <b>${avg}</b> • 🪙 Total shard cost <b>${known.length?shards.toLocaleString():'—'}</b>${picked.length&&known.length<picked.length?' (known '+known.length+'/'+picked.length+')':''}</p>
  <div class="ps-grid">${rows}</div>${note}</div>`;}
-document.getElementById('autoFill').onclick=()=>{const used=new Set(),names=new Set();
- squad.forEach(s=>{s.p=bestFor(s.pos,used,'best',names);if(s.p){used.add(s.p.id);names.add(s.p.name)}});drawSquad();showPresetSummary('⭐ Auto-fill Best XI','best');};
+document.getElementById('autoFill').onclick=()=>{pushHistory();const used=new Set(),names=new Set();
+ squad.forEach(s=>{s.p=bestFor(s.pos,used,'best',names);applyCust(s,null);if(s.p){used.add(s.p.id);names.add(s.p.name)}});drawSquad();showPresetSummary('⭐ Auto-fill Best XI','best');};
 document.getElementById('maxBtn').onclick=e=>{MAX=!MAX;e.target.textContent='⭐ MAX (Rank 6 + Lv30): '+(MAX?'ON':'OFF');e.target.classList.toggle('on',MAX);render(false);drawSquad();const t=document.querySelector('#topTabs button.on')?.textContent.replace('Top 10 ','')||'F2P';showTop(t);};
 /* drag to swap (pointer events, tap-tap fallback via Swap slot) */
 function attachDrag(){document.querySelectorAll('#pitch .slot').forEach(el=>{
@@ -1135,7 +1235,7 @@ document.getElementById('dlSquad').onclick=async()=>{
  x.fillText('SOHAG FC DATABASE',580,104);
  const ovr=rating.teamOvr;
  x.fillStyle='#fff';x.font='800 35px system-ui,Arial';
- x.fillText(curForm()+'  •  Team OVR '+ovr+'  (Base '+rating.baseCeil+' + Rank '+rating.rankCeil+(rating.badges?' + Badges '+rating.badges:'')+')'+(MAX?'  •  MAX':''),580,158);
+ x.fillText(curForm()+'  •  '+(rating.incomplete?'Projected Team OVR ('+rating.picked+'/11) ':'Team OVR ')+ovr+'  (Base '+rating.baseCeil+' + Rank '+rating.rankCeil+(rating.badges?' + Badges '+rating.badges:'')+')'+(MAX?'  •  MAX':''),580,158);
  /* pitch */
  const PX=60,PY=196,PW=960,PH=972;
  const pg=x.createLinearGradient(0,PY,0,PY+PH);pg.addColorStop(0,'#128a43');pg.addColorStop(1,'#07401f');
@@ -1159,7 +1259,7 @@ document.getElementById('dlSquad').onclick=async()=>{
   x.lineWidth=tierOf(s.p||{ovr:0})==='legend'?5:3;if(!s.p)x.setLineDash([7,6]);x.stroke();x.setLineDash([]);
   if(!s.p){x.fillStyle='#ffd75e';x.font='900 44px system-ui,Arial';x.fillText('+',px,py-2);
    x.fillStyle='#fff';x.font='900 26px system-ui,Arial';x.fillText(s.pos,px,py+38);return;}
-  x.textAlign='left';x.fillStyle='#ffd75e';x.font='900 32px system-ui,Arial';x.fillText(OV(s.p),a+10,b+36);
+  x.textAlign='left';x.fillStyle='#ffd75e';x.font='900 32px system-ui,Arial';x.fillText(slotOvr(s),a+10,b+36);
   x.textAlign='right';x.fillStyle='#7fd0ff';x.font='900 21px system-ui,Arial';x.fillText(s.pos,a+W-10,b+34);
   const ph=photos[i];
   x.save();x.beginPath();x.arc(px,b+66,27,0,7);x.clip();
@@ -1309,17 +1409,32 @@ document.getElementById('about').textContent='Unofficial fan database by Sohag G
   return `<h3>${t}</h3><div class="grid">${cards.map(card).join('')||'<p class="note">Pool updating…</p>'}</div>`}).join('')
   +'<p class="note">💡 Voucher tips: save vouchers for pools with a 124 you actually need; use the free WINTERWONDERFUL voucher first; check shard exchange value above before spending shards on a draft card you could exchange directly.</p>';
  /* Community squads */
- const enc=()=>'v2|'+document.getElementById('formation').value+'|'+squad.map(s=>s.p?(s.p.stable_id||s.p.id.toString(36)):'-').join('.');
- const dec=str=>{try{const parts=String(str).split('|');let f,ids,v2=false;
-   if(parts[0]==='v2'){v2=true;f=parts[1];ids=parts[2];}else{f=parts[0];ids=parts[1];}
+ const enc=()=>'v3|'+document.getElementById('formation').value+'|'+teamBadges+'|'+squad.map(s=>{slotInit(s);
+   if(!s.p)return '-';const id=s.p.stable_id||s.p.id.toString(36);
+   const custom=s.rank||s.train||s.skills.some(x=>x);
+   return custom?id+'~'+s.rank+'.'+s.train+'.'+s.skills.join(''):id;}).join(',');
+ const dec=str=>{try{const parts=String(str).split('|');let f,ids,ver=1,badges=null;
+   if(parts[0]==='v3'){ver=3;f=parts[1];badges=+parts[2]||0;ids=parts[3];}
+   else if(parts[0]==='v2'){ver=2;f=parts[1];ids=parts[2];}
+   else{f=parts[0];ids=parts[1];}
    if(!FORM[f]||ids===undefined)return false;
    const byStable={};P.forEach(p=>{if(p.stable_id)byStable[p.stable_id]=p});
-   document.getElementById('formation').value=f;squad=[];
-   drawSquad();ids.split('.').forEach((x,i)=>{if(x!=='-'&&squad[i])squad[i].p=(v2?(byStable[x]||P[parseInt(x,36)]):P[parseInt(x,36)])||null});drawSquad();return true}catch(e){return false}};
- window.presetSquad=kind=>{
+   if(squad.some(s=>s.p))pushHistory();
+   document.getElementById('formation').value=f;if(badges!==null)teamBadges=Math.max(0,Math.min(3,badges));squad=[];
+   drawSquad();
+   const toks=ver===3?ids.split(','):ids.split('.');
+   toks.forEach((x,i)=>{if(x==='-'||!squad[i])return;
+    let idPart=x,cust=null;
+    if(ver===3&&x.includes('~')){const seg=x.split('~');idPart=seg[0];const c=seg[1].split('.');
+     cust={rank:Math.max(0,Math.min(6,+c[0]||0)),train:Math.max(0,Math.min(30,+c[1]||0)),
+      skills:(c[2]||'').split('').map(d=>Math.max(0,Math.min(2,+d||0))).concat([0,0,0,0,0,0]).slice(0,6)};}
+    squad[i].p=(ver>=2?(byStable[idPart]||P[parseInt(idPart,36)]):P[parseInt(idPart,36)])||null;
+    applyCust(squad[i],squad[i].p?cust:null);if(squad[i].p)sqTrimSkills(squad[i]);});
+   drawSquad();return true}catch(e){return false}};
+ window.presetSquad=kind=>{pushHistory();
   if(kind==='sig'){document.getElementById('formation').value='4-2-1-3';squad=[];drawSquad();}
   const used=new Set(),names=new Set();
-  squad.forEach(s=>{s.p=bestFor(s.pos,used,kind==='f2p'?'f2p':'best',names);if(s.p){used.add(s.p.id);names.add(s.p.name);}});
+  squad.forEach(s=>{s.p=bestFor(s.pos,used,kind==='f2p'?'f2p':'best',names);applyCust(s,null);if(s.p){used.add(s.p.id);names.add(s.p.name);}});
   drawSquad();
   showPresetSummary(kind==='f2p'?'💎 Best F2P XI':kind==='sig'?'👑 Sohag Signature XI':'⭐ Best Possible XI',kind);
   document.getElementById('pitch').scrollIntoView({behavior:'smooth',block:'center'});};

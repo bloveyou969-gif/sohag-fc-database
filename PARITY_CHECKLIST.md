@@ -87,3 +87,11 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 - Tests: `node --check` passes all 6 inline scripts; CSS braces balanced (503/503); 8 sections present; all protected-feature element IDs present; local server `/`, `data/players.json`, `data/meta.json`, `data/info.json` all HTTP 200; players.json still 2,371.
 - Size: index.html 952,270 → 957,430 bytes (+5,160). Backup: `sohag-fc-database-backups/2026-12-17-phase3-pre/` (sha256 734e4a47…6385); new sha256 c391ad59…83a4.
 - Limitation: no headless browser available locally — visual/mobile rendering not browser-verified; spot-check pitch, nav scroll, modal and filters at ~390px after push.
+
+## Phase 4A verification (17 Dec 2026)
+- Per-slot independent rank 0–6 / training 0–30 / skill allocation stored on each squad slot; global MAX is display-only precedence and never overwrites stored values.
+- Customization panel on filled-slot tap: base→upgraded OVR, rank selector, training slider/steppers, skill points (= rank, main LVL2 before advanced), six attributes live (training EST + skill boosts), recommended/max/reset, replace/swap/remove/detail preserved.
+- Team OVR: existing model ceil(avg effective base) + ceil(avg per-slot rank) + badges 0–3; alt −2 removed at slot Rank 6, OOP −4 EST unchanged; incomplete XI labelled "Projected Team OVR (incomplete n/11)" in header, panel and poster.
+- Undo/redo: snapshot history (cap 50) for placement/replacement/removal/swap/formation/clear/presets/auto-fill/badges/rank/train/skill; buttons + Ctrl/Cmd+Z, Ctrl+Shift+Z / Ctrl+Y (ignored in inputs).
+- Persistence: saves/share links now v3 `v3|formation|badges|stable_id~rank.train.skills,...`; decoder accepts legacy index, v2 stable-ID, and v3; old saves load with rank0/train0/no-skill defaults.
+- Tests: node logic tests on extracted functions (independence, OVR math full 123 / partial projected 123 at 8/11, undo/redo, v3+legacy+v2 roundtrip, skill cap), all 6 inline scripts `node --check`, local server 200 for `/` + data JSON. No headless browser — mobile panel rendering not visually verified.
