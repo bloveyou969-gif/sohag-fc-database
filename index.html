@@ -1255,6 +1255,44 @@ td .p3-portrait,.pick .p3-portrait{margin-right:8px}.simcard .p3-portrait{margin
  .hero-actions button{font-size:14px}
  .hero-search button{padding-left:14px;padding-right:14px}
 }
+
+/* ===== Event Command Centre Stage 1 ===== */
+.ecc-intro{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:4px 0 14px}
+.ecc-reset{background:linear-gradient(135deg,rgba(240,196,76,.16),rgba(7,18,46,.92));border:1px solid rgba(240,196,76,.5);border-radius:14px;padding:10px 14px;font-size:13px;color:#f3d98b}
+.ecc-reset b{font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
+.ecc-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ecc-tabs::-webkit-scrollbar{display:none}
+.ecc-tabs button{flex:0 0 auto;background:#0a1a42;color:#cfe0ff;border:1px solid rgba(127,176,255,.35);border-radius:999px;padding:10px 15px;min-height:44px;font-size:14px}
+.ecc-tabs button.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.ecc-tabs .ecc-count{opacity:.75;font-weight:800;margin-left:5px}
+.ecc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.ecc-card{background:linear-gradient(160deg,#10245c,#050f2c 68%);border:1px solid rgba(240,196,76,.45);border-radius:18px;padding:14px;box-shadow:0 10px 26px rgba(0,0,0,.42);display:flex;flex-direction:column;gap:9px}
+.ecc-card[hidden]{display:none}
+.ecc-media{position:relative;border-radius:13px;overflow:hidden;border:1px solid rgba(240,196,76,.55);background:#081638;min-height:132px}
+.ecc-media img{width:100%;height:150px;object-fit:cover;object-position:top center;display:block}
+.ecc-media .ecc-fallback{height:150px;display:flex;align-items:center;justify-content:center;font-size:44px;background:radial-gradient(circle at 50% 35%,rgba(240,196,76,.28),transparent 55%),linear-gradient(150deg,#12306f,#050f2c)}
+.ecc-badges{position:absolute;top:9px;left:9px;right:9px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.ecc-badge{font-size:10.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:rgba(3,8,28,.88);border:1px solid rgba(240,196,76,.65);color:#f3d98b}
+.ecc-badge.live{color:#8dffc7;border-color:rgba(80,255,170,.6)}
+.ecc-badge.leak{color:#ffb3d9;border-color:rgba(255,120,190,.65)}
+.ecc-badge.ended{color:#b9c4de;border-color:rgba(185,196,222,.5)}
+.ecc-title{font-size:21px;font-weight:900;line-height:1.15;margin:0}
+.ecc-when{font-size:13px;color:#bcd2ff;line-height:1.45}
+.ecc-countdown{font-size:15px;font-weight:900;color:#f3d98b;font-variant-numeric:tabular-nums}
+.ecc-desc{font-size:13.5px;line-height:1.55;color:#dbe7ff;margin:0}
+.ecc-verdict{border-left:3px solid var(--gold);background:rgba(240,196,76,.09);border-radius:0 10px 10px 0;padding:9px 11px;font-size:13px;line-height:1.5;color:#fff2cf}
+.ecc-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.ecc-actions button,.ecc-actions a{min-height:40px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center}
+.ecc-actions .ghost{background:#12265c;color:#dbe7ff;border:1px solid rgba(127,176,255,.35)}
+.ecc-empty{border:1px dashed rgba(240,196,76,.45);border-radius:14px;padding:18px;color:#bcd2ff;text-align:center}
+.ecc-check{margin-top:18px;background:linear-gradient(160deg,#0c2050,#050f2c);border:1px solid rgba(240,196,76,.45);border-radius:18px;padding:16px}
+.ecc-check h3{margin:0 0 4px;font-size:19px}
+.ecc-check-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;margin-top:12px}
+.ecc-check label{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid rgba(127,176,255,.22);border-radius:12px;padding:11px;font-size:13.5px;line-height:1.45;cursor:pointer}
+.ecc-check input{width:20px;height:20px;flex:0 0 auto;accent-color:#f0c44c;margin-top:1px}
+.ecc-check label.done{opacity:.62;text-decoration:line-through}
+.ecc-fine{font-size:12px;color:#9fb6dd;line-height:1.5;margin-top:12px}
+@media(max-width:640px){.ecc-grid{grid-template-columns:1fr}.ecc-media img,.ecc-media .ecc-fallback{height:142px}.ecc-title{font-size:20px}.ecc-tabs button{padding:9px 13px}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
 <div class="hero-grid">
@@ -1381,12 +1419,72 @@ td .p3-portrait,.pick .p3-portrait{margin-right:8px}.simcard .p3-portrait{margin
 <div class="card"><div class="name">WINTERWONDERFUL</div><p class="note">1 Draft Voucher + 100 Rank Up Points (Winter Wonders).</p><button onclick="copyCode(this,'WINTERWONDERFUL')">Copy code</button></div>
 <div class="card"><div class="name">SNOWBALLFIGHT</div><p class="note">Free 118–120 OVR Rivals pack — released 13 Dec, may already be expired. Try it, no harm.</p><button onclick="copyCode(this,'SNOWBALLFIGHT')">Copy code</button></div>
 </div></section>
-<section id="sec-events"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Events</p><h2>Live Events</h2></div></div><p class="note">Updated 17 Dec 2026.</p>
-<div class="grid">
-<div class="card"><img data-photo-stable="bergkamp-cam-124" alt="Bergkamp — EA official promo" style="width:100%;height:150px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid #c9971c"><div class="name">🎄 Winter Wonders</div><p class="note">Started 17 Dec, runs 4 weeks. Star Pass: De Bruyne 122 → 127. Draft A: Bergkamp 124, Pulisic 123, Dorgu 122. Also Week 1: Milinković-Savić 124, Oblak 123, Emenike 122, Bale 124 box. Code: WINTERWONDERFUL.</p></div>
-<div class="card"><img data-photo-stable="gerrard-rw-124" alt="Gerrard — EA official promo" style="width:100%;height:150px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid #c9971c"><div class="name">🔀 Shape Shifters</div><p class="note">10–24 Dec. Week 2 unlocked 17 Dec: Marcelo 124 CAM, Courtois 124 ST, Petit 123 CB, Barnes 123 LB, Pedri 123 RW, Pepe 123 CM, Gyökeres 122 CB, Crouch 122 RB, Pirès 122 CDM, Etheridge 122 ST.</p></div>
-<div class="card"><div class="name">🏆 TOTY Voting</div><p class="note">In-game Fans' Vote open from 17 Dec until 8 Jan 2027. Vote for your Men's XI, Women's XI and Captains.</p></div>
-</div></section>
+<section id="sec-events"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Event Command Centre</p><h2>Events</h2></div></div>
+<div class="ecc-intro"><p class="note" style="margin:0">Live, ending soon, upcoming and ended — updated 17 Dec 2026. Times shown for Asia/Dhaka; your device time is used for countdowns.</p>
+<div class="ecc-reset">Next daily reset (07:00 Dhaka): <b id="eccResetTimer">--:--:--</b></div></div>
+<div class="ecc-tabs" role="tablist" aria-label="Event status">
+<button type="button" class="on" data-ecc-tab="live" role="tab" aria-selected="true">Live Now<span class="ecc-count" data-ecc-count="live"></span></button>
+<button type="button" data-ecc-tab="ending" role="tab" aria-selected="false">Ending Soon<span class="ecc-count" data-ecc-count="ending"></span></button>
+<button type="button" data-ecc-tab="upcoming" role="tab" aria-selected="false">Upcoming<span class="ecc-count" data-ecc-count="upcoming"></span></button>
+<button type="button" data-ecc-tab="ended" role="tab" aria-selected="false">Ended<span class="ecc-count" data-ecc-count="ended"></span></button>
+</div>
+<div class="ecc-grid" id="eccGrid"><article class="ecc-card" data-ecc-status="live" data-ecc-start="2026-12-17T01:00:00Z" data-ecc-end="2027-01-14T01:00:00Z">
+<div class="ecc-media"><div class="ecc-badges"><span class="ecc-badge live">Live now</span><span class="ecc-badge ">Confirmed</span></div><img data-photo-stable="bergkamp-cam-124" alt="Bergkamp portrait" loading="lazy" decoding="async"></div>
+<h3 class="ecc-title">Winter Wonders</h3><div class="ecc-when">Started Thu 17 Dec 2026 at reset · runs 4 weeks · expected end around 14 Jan 2027 <b>(exact end unconfirmed)</b></div>
+<div class="ecc-countdown" data-ecc-countdown>Checking time…</div>
+<p class="ecc-desc">Star Pass De Bruyne 122 → 127. Draft A: Bergkamp 124 CAM, Pulisic 123 RW, Dorgu 122 LB. Week 1 also includes Milinković-Savić 124, Oblak 123, Emenike 122 and Bale 124 RW box.</p><div class="ecc-verdict"><b>F2P verdict:</b> Worth grinding daily. Use the free WINTERWONDERFUL voucher before spending; do not chase the box without a shard plan.</div>
+<div class="ecc-actions"><button data-ecc-program="Winter Wonders">View roster</button><button class="ghost" data-ecc-goto="drafts">Drafts</button><button class="ghost" data-ecc-goto="exchanges">Exchanges</button><button class="ghost" onclick="copyCode(this,'WINTERWONDERFUL')">Copy code</button></div></article><article class="ecc-card" data-ecc-status="live" data-ecc-start="2026-12-10T01:00:00Z" data-ecc-end="2026-12-24T01:00:00Z">
+<div class="ecc-media"><div class="ecc-badges"><span class="ecc-badge live">Live now</span><span class="ecc-badge ">Week 2</span><span class="ecc-badge ">Confirmed</span></div><img data-photo-stable="gerrard-rw-124" alt="Gerrard portrait" loading="lazy" decoding="async"></div>
+<h3 class="ecc-title">Shape Shifters</h3><div class="ecc-when">10–24 Dec 2026 · Week 2 unlocked 17 Dec · ends 24 Dec at reset</div>
+<div class="ecc-countdown" data-ecc-countdown>Checking time…</div>
+<p class="ecc-desc">Week 2 includes Marcelo 124 CAM, Courtois 124 ST, Petit 123, Barnes 123, Pedri 123, Pepe 123, Gyökeres 122, Crouch 122, Pirès 122 and Etheridge 122. Week 1 headliners: Gerrard 124, Cafu 124, Fellaini 123, Akinfenwa 123.</p><div class="ecc-verdict"><b>F2P verdict:</b> Finish daily tokens and trivia first; this ends soonest, so spend event currency before expiry rather than saving it.</div>
+<div class="ecc-actions"><button data-ecc-program="Shape Shifters">View roster</button><button class="ghost" data-ecc-goto="drafts">Drafts</button><button class="ghost" data-ecc-goto="exchanges">Exchanges</button></div></article><article class="ecc-card" data-ecc-status="live" data-ecc-start="2026-12-17T01:00:00Z" data-ecc-end="2027-01-08T17:59:00Z">
+<div class="ecc-media"><div class="ecc-badges"><span class="ecc-badge live">Live now</span><span class="ecc-badge ">Confirmed</span></div><img data-photo-stable="mbappe-lw-122" alt="Mbappé portrait" loading="lazy" decoding="async"></div>
+<h3 class="ecc-title">TOTY Voting</h3><div class="ecc-when">In-game voting opened 17 Dec 2026 · closes 8 Jan 2027, 23:59 Dhaka (17:59 UTC)</div>
+<div class="ecc-countdown" data-ecc-countdown>Checking time…</div>
+<p class="ecc-desc">Vote for Men’s XI, Women’s XI and Captains in game. Web voting is also available through EA’s TOTY site. TOTY card OVRs and release timing are not confirmed here.</p><div class="ecc-verdict"><b>F2P verdict:</b> Free to vote — do it once and move on. Do not spend resources based on unconfirmed TOTY card details.</div>
+<div class="ecc-actions"><a href="https://toty.easports.com" target="_blank" rel="noopener">EA TOTY voting</a><button class="ghost" data-ecc-goto="players">Browse players</button></div></article><article class="ecc-card" data-ecc-status="live" data-ecc-start="2026-12-17T04:00:00Z" data-ecc-end="">
+<div class="ecc-media"><div class="ecc-badges"><span class="ecc-badge live">Live now</span><span class="ecc-badge ">Season</span><span class="ecc-badge ">End unconfirmed</span></div><img data-photo-stable="kahn-gk-124" alt="Kahn portrait" loading="lazy" decoding="async"></div>
+<h3 class="ecc-title">Division Rivals Season</h3><div class="ecc-when">New season started 17 Dec 2026, 10:00 Dhaka · season end date not confirmed in our data</div>
+<div class="ecc-countdown" data-ecc-countdown>Checking time…</div>
+<p class="ecc-desc">H2H and VSA progression for the new Division Rivals season. Rewards and exact season end should be checked on the in-game Rivals screen.</p><div class="ecc-verdict"><b>F2P verdict:</b> Play for rewards you actually need; protect your rank late in the season instead of tilting for one more division.</div>
+<div class="ecc-actions"><button data-ecc-goto="squad">Build squad</button><button class="ghost" data-ecc-goto="top10">Top 10</button></div></article><article class="ecc-card" data-ecc-status="upcoming" data-ecc-start="" data-ecc-end="">
+<div class="ecc-media"><div class="ecc-badges"><span class="ecc-badge leak">Leaked</span><span class="ecc-badge ">Week 2</span></div><img data-photo-stable="ginola-lw-122" alt="Ginola portrait" loading="lazy" decoding="async"></div>
+<h3 class="ecc-title">Winter Wonders Week 2</h3><div class="ecc-when">Upcoming week · exact start/end not confirmed here</div>
+<div class="ecc-countdown" data-ecc-countdown>Checking time…</div>
+<p class="ecc-desc">Leaked: Ginola 124 LW in Draft C. This is leak information, not EA-confirmed scheduling. Credit: @MadridistaaFC.</p><div class="ecc-verdict"><b>F2P verdict:</b> Wait for confirmation before saving or spending around Ginola; keep shards flexible.</div>
+<div class="ecc-actions"><button data-ecc-program="Winter Wonders">Current roster</button><button class="ghost" data-ecc-goto="drafts">Drafts</button></div></article><article class="ecc-card" data-ecc-status="upcoming" data-ecc-start="" data-ecc-end="">
+<div class="ecc-media"><div class="ecc-badges"><span class="ecc-badge leak">Leaked</span><span class="ecc-badge ">Week 3</span></div><img data-photo-stable="cech-gk-121" alt="Čech portrait" loading="lazy" decoding="async"></div>
+<h3 class="ecc-title">Winter Wonders Week 3</h3><div class="ecc-when">Upcoming week · exact start/end not confirmed here</div>
+<div class="ecc-countdown" data-ecc-countdown>Checking time…</div>
+<p class="ecc-desc">Leaked: Čech 124 GK in Draft E and Hamšík 124 CM in Box. Leak only — not EA-confirmed. Credit: @MadridistaaFC.</p><div class="ecc-verdict"><b>F2P verdict:</b> Do not commit shards yet. Reassess once EA confirms pools, costs and dates.</div>
+<div class="ecc-actions"><button data-ecc-program="Winter Wonders">Current roster</button><button class="ghost" data-ecc-goto="exchanges">Exchanges</button></div></article><article class="ecc-card" data-ecc-status="ended" data-ecc-start="" data-ecc-end="2026-12-17T01:00:00Z">
+<div class="ecc-media"><div class="ecc-badges"><span class="ecc-badge ended">Ended</span><span class="ecc-badge ">Confirmed</span></div><img data-photo-stable="fellaini-lw-123" alt="Fellaini portrait" loading="lazy" decoding="async"></div>
+<h3 class="ecc-title">Rivals Main Event</h3><div class="ecc-when">Ended 17 Dec 2026 at reset</div>
+<div class="ecc-countdown" data-ecc-countdown>Checking time…</div>
+<p class="ecc-desc">Ended at the 17 Dec 2026 reset. ELMINUTO116 may still be redeemable — no expiry was announced, so try the code while it works.</p><div class="ecc-verdict"><b>F2P verdict:</b> No grind left. Claim anything still available in game and move resources to live events.</div>
+<div class="ecc-actions"><button class="ghost" data-ecc-goto="codes">Check codes</button><button class="ghost" onclick="copyCode(this,'ELMINUTO116')">Copy ELMINUTO116</button></div></article><article class="ecc-card" data-ecc-status="ended" data-ecc-start="" data-ecc-end="2026-12-17T01:00:00Z">
+<div class="ecc-media"><div class="ecc-badges"><span class="ecc-badge ended">Ended</span><span class="ecc-badge ">Confirmed</span></div><div class="ecc-fallback" aria-hidden="true">✓</div></div>
+<h3 class="ecc-title">PL Barclaysmen</h3><div class="ecc-when">Ended 17 Dec 2026 at reset</div>
+<div class="ecc-countdown" data-ecc-countdown>Checking time…</div>
+<p class="ecc-desc">Ended at the 17 Dec 2026 reset. Any unclaimed event rewards should be checked in game; availability is not guaranteed.</p><div class="ecc-verdict"><b>F2P verdict:</b> No grind left. Claim anything still available in game and move resources to live events.</div>
+<div class="ecc-actions"><button class="ghost" data-ecc-goto="events">Live events</button></div></article><article class="ecc-card" data-ecc-status="ended" data-ecc-start="" data-ecc-end="2026-12-17T01:00:00Z">
+<div class="ecc-media"><div class="ecc-badges"><span class="ecc-badge ended">Ended</span><span class="ecc-badge ">Confirmed</span></div><div class="ecc-fallback" aria-hidden="true">✓</div></div>
+<h3 class="ecc-title">Stellar: Sagittarius</h3><div class="ecc-when">Ended 17 Dec 2026 at reset</div>
+<div class="ecc-countdown" data-ecc-countdown>Checking time…</div>
+<p class="ecc-desc">Ended at the 17 Dec 2026 reset. Stellar: Capricorn was not confirmed live in our 17 Dec check, so it is not listed as live.</p><div class="ecc-verdict"><b>F2P verdict:</b> No grind left. Claim anything still available in game and move resources to live events.</div>
+<div class="ecc-actions"><button class="ghost" data-ecc-goto="events">Live events</button></div></article></div>
+<div class="ecc-empty" id="eccEmpty" hidden>No events in this tab right now.</div>
+<div class="ecc-check"><h3>Daily checklist</h3><p class="note" style="margin:0">Saved on this device for today (Dhaka date). Reset timer above counts to 07:00 Dhaka.</p>
+<div class="ecc-check-list">
+<label><input type="checkbox" data-ecc-check="login">Claim login / calendar rewards</label>
+<label><input type="checkbox" data-ecc-check="winter">Winter Wonders daily tasks</label>
+<label><input type="checkbox" data-ecc-check="shape">Shape Shifters tokens + trivia</label>
+<label><input type="checkbox" data-ecc-check="toty">TOTY vote checked</label>
+<label><input type="checkbox" data-ecc-check="codes">Redeem codes checked: ELMINUTO116 · WINTERWONDERFUL</label>
+<label><input type="checkbox" data-ecc-check="rivals">Division Rivals daily matches</label>
+</div><p class="ecc-fine">Dates are only shown as confirmed where verified. Leaked Winter Wonders Week 2/3 details are credited to @MadridistaaFC and may change. Winter Wonders exact end and Division Rivals season end are marked unconfirmed rather than guessed.</p></div>
+</section>
 <section id="sec-profile"><div class="prof-wrap" id="profileOut"></div></section>
 <div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Sohag Gaming 360</p><h2>About</h2></div></div><p class="note" id="about"></p>
 </div>
@@ -4546,6 +4644,94 @@ renderHero();
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
  window.__topMetaStage3={state:state,load:load,render:render,whyLine:whyLine,cardHtml:cardHtml,currentList:currentList,categoryBadge:categoryBadge,CATEGORIES:CATEGORIES};
  window.__topMetaStageB=window.__topMetaStage3;
+})();
+</script>
+
+<script>
+/* ===== Event Command Centre Stage 1 ===== */
+(function(){
+ var DAY=86400000;
+ function parse(v){var t=Date.parse(v||'');return isNaN(t)?null:t;}
+ function status(card,now){
+  var declared=card.getAttribute('data-ecc-status'),start=parse(card.getAttribute('data-ecc-start')),end=parse(card.getAttribute('data-ecc-end'));
+  if(declared==='upcoming')return 'upcoming';
+  if(end&&now>=end)return 'ended';
+  if(start&&now<start)return 'upcoming';
+  if(declared==='ended')return 'ended';
+  return 'live';
+ }
+ function fmt(ms){
+  if(ms<=0)return 'Ended';
+  var d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);
+  if(d>0)return d+'d '+h+'h '+m+'m left';
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+' left';
+ }
+ function dhakaParts(now){
+  var d=new Date(now+6*3600000);
+  return {y:d.getUTCFullYear(),mo:d.getUTCMonth(),da:d.getUTCDate(),h:d.getUTCHours()};
+ }
+ function nextReset(now){
+  var p=dhakaParts(now),reset=Date.UTC(p.y,p.mo,p.da,1,0,0); /* 07:00 Dhaka = 01:00 UTC */
+  if(now>=reset)reset+=DAY;
+  return reset;
+ }
+ function tick(){
+  var now=Date.now(),counts={live:0,ending:0,upcoming:0,ended:0};
+  document.querySelectorAll('.ecc-card').forEach(function(card){
+   var st=status(card,now),end=parse(card.getAttribute('data-ecc-end')),start=parse(card.getAttribute('data-ecc-start'));
+   card.dataset.eccComputed=st;counts[st]++;
+   if(st==='live'&&end&&end-now<=7*DAY)counts.ending++;
+   var el=card.querySelector('[data-ecc-countdown]');
+   if(el){
+    if(st==='ended')el.textContent='Ended';
+    else if(st==='upcoming'&&start)el.textContent='Starts in '+fmt(start-now).replace(' left','');
+    else if(st==='upcoming')el.textContent='Date to be confirmed';
+    else if(end)el.textContent=fmt(end-now)+(card.textContent.indexOf('exact end unconfirmed')>-1?' (expected)':'');
+    else el.textContent='Live now · end date unconfirmed';
+   }
+  });
+  Object.keys(counts).forEach(function(k){var el=document.querySelector('[data-ecc-count="'+k+'"]');if(el)el.textContent=' '+counts[k];});
+  var active=document.querySelector('[data-ecc-tab].on'),tab=active?active.getAttribute('data-ecc-tab'):'live',visible=0;
+  document.querySelectorAll('.ecc-card').forEach(function(card){
+   var st=card.dataset.eccComputed,end=parse(card.getAttribute('data-ecc-end'));
+   var show=tab==='ending'?(st==='live'&&end&&end-now<=7*DAY):st===tab;
+   card.hidden=!show;if(show)visible++;
+  });
+  var empty=document.getElementById('eccEmpty');if(empty)empty.hidden=visible>0;
+  var rt=document.getElementById('eccResetTimer');if(rt)rt.textContent=fmt(nextReset(now)-now).replace(' left','');
+ }
+ document.querySelectorAll('[data-ecc-tab]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   document.querySelectorAll('[data-ecc-tab]').forEach(function(b){b.classList.toggle('on',b===btn);b.setAttribute('aria-selected',b===btn?'true':'false');});
+   tick();
+  });
+ });
+ function goto(sec){
+  if(window.__sectionNav&&__sectionNav.show){__sectionNav.show(sec,{scroll:true});if(__sectionNav.setHash)__sectionNav.setHash(sec);}
+  else if(typeof go==='function')go(sec);
+ }
+ document.querySelectorAll('[data-ecc-goto]').forEach(function(btn){btn.addEventListener('click',function(){goto(btn.getAttribute('data-ecc-goto'));});});
+ document.querySelectorAll('[data-ecc-program]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var prog=btn.getAttribute('data-ecc-program'),sel=document.getElementById('progSel'),q=document.getElementById('q'),pos=document.getElementById('pos');
+   if(q)q.value='';if(pos)pos.value='';
+   if(sel){sel.value=prog;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));}
+   goto('players');
+  });
+ });
+ var p=dhakaParts(Date.now()),key='sg360_ecc_check_'+p.y+'-'+String(p.mo+1).padStart(2,'0')+'-'+String(p.da).padStart(2,'0'),saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){saved={};}
+ document.querySelectorAll('[data-ecc-check]').forEach(function(box){
+  box.checked=!!saved[box.getAttribute('data-ecc-check')];
+  box.closest('label').classList.toggle('done',box.checked);
+  box.addEventListener('change',function(){
+   saved[box.getAttribute('data-ecc-check')]=box.checked;
+   box.closest('label').classList.toggle('done',box.checked);
+   try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
+  });
+ });
+ tick();setInterval(tick,1000);
+ window.__eventCommandCentre={tick:tick,nextReset:nextReset,status:status};
 })();
 </script>
 </body></html>
