@@ -657,7 +657,9 @@ table td,table th{padding:10px 8px}
 .cmp6-delta{display:block;font-size:11px;color:var(--muted);font-weight:700}
 .cmp6-bar{display:block;height:6px;background:#1b2f66;border-radius:99px;overflow:hidden;margin-top:5px}
 .cmp6-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold))}
-.cmp6-nav,.cmp6-add-card{display:none}
+.cmp6-nav,.cmp6-add-card,.cmp6-tabs-wrap,.cmp6-pos-summary{display:none}
+.cmp6-panels{display:block}
+.cmp6-result-panel{min-width:0;box-sizing:border-box}
 .cmp6-group-head td{background:linear-gradient(90deg,rgba(255,196,64,.20),rgba(46,155,255,.12));color:#fff;font-weight:900}
 @media(max-width:900px){.cmp6-slots,.cmp6-slots.n3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.cmp6-slots,.cmp6-slots.n2,.cmp6-slots.n3{grid-template-columns:1fr}
@@ -744,6 +746,45 @@ table td,table th{padding:10px 8px}
  .cmp6-table-wrap th,.cmp6-table-wrap td{font-size:13.5px;line-height:1.3;padding:8px 7px}
  .cmp6-val{font-size:17px}
  .cmp6-delta{font-size:10.5px;line-height:1.3}
+ /* M2 horizontal comparison results navigation (mobile only) */
+ .cmp6-results{max-width:100%;box-sizing:border-box}
+ .cmp6-tabs-wrap{display:block;margin:4px 0 2px;max-width:100%;box-sizing:border-box}
+ .cmp6-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  border-bottom:1px solid var(--border-soft);max-width:100%;box-sizing:border-box}
+ .cmp6-tabs::-webkit-scrollbar{display:none}
+ .cmp6-tab{flex:1 1 0;min-width:0;min-height:44px;padding:8px 3px;font-size:12px;line-height:1.2;
+  font-weight:800;color:var(--text-soft);background:transparent;border:0;
+  border-bottom:3px solid transparent;border-radius:8px 8px 0 0;white-space:nowrap;cursor:pointer}
+ .cmp6-tab.on{color:var(--gold);border-bottom-color:var(--gold);
+  background:linear-gradient(180deg,rgba(255,196,64,.05),rgba(255,196,64,.16))}
+ .cmp6-tab:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+ .cmp6-tab-dots{display:flex;justify-content:center;gap:6px;padding:5px 0 1px}
+ .cmp6-tab-dots i{width:7px;height:7px;border-radius:50%;background:var(--border);transition:all .2s ease}
+ .cmp6-tab-dots i.on{width:20px;border-radius:99px;background:var(--gold)}
+ .cmp6-result-notes .note{margin:6px 0;font-size:12px;line-height:1.35}
+ .cmp6-panels{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  touch-action:pan-x pan-y;max-width:100%;box-sizing:border-box;transition:height .25s ease}
+ .cmp6-panels::-webkit-scrollbar{display:none}
+ .cmp6-result-panel{flex:0 0 100%;max-width:100%;min-width:0;box-sizing:border-box;
+  scroll-snap-align:start;scroll-snap-stop:always;align-self:flex-start;padding:0 1px}
+ .cmp6-result-panel[data-cmp-panel="overview"]{order:1}
+ .cmp6-result-panel[data-cmp-panel="attributes"]{order:2}
+ .cmp6-result-panel[data-cmp-panel="sub"]{order:3}
+ .cmp6-result-panel[data-cmp-panel="position"]{order:4}
+ .cmp6-result-panel>h3{font-size:17px;line-height:1.25;margin:11px 0 6px;color:var(--gold-soft)}
+ .cmp6-result-panel>.note{font-size:12px;line-height:1.35}
+ .cmp6-pos-summary{display:block;margin:11px 0;padding:11px;border:1px solid var(--border-soft);
+  border-radius:var(--radius-sm);background:linear-gradient(160deg,rgba(38,66,150,.34),rgba(8,22,56,.88));
+  box-shadow:var(--shadow-card);box-sizing:border-box;max-width:100%}
+ .cmp6-pos-summary h3{font-size:17px;line-height:1.25;margin:0 0 6px;color:var(--gold-soft)}
+ .cmp6-pos-summary .note{font-size:12px;line-height:1.35;margin:0 0 4px}
+ .cmp6-pos-sum-row{display:flex;align-items:center;gap:8px;padding:7px 0;
+  border-top:1px solid var(--border-soft);font-size:13px;line-height:1.3;min-width:0}
+ .cmp6-pos-sum-row .nm{font-weight:900;min-width:0;overflow-wrap:anywhere}
+ .cmp6-pos-sum-row .note{font-size:12px}
+ .cmp6-pos-sum-eff{margin-left:auto;font-size:20px;font-weight:900;color:var(--gold);line-height:1.1}
+ .cmp6-pos-summary button{min-height:44px;width:100%;margin-top:8px;font-size:13px}
 }
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
@@ -1207,10 +1248,22 @@ function cmpActiveSlotFromScroll(scrollLeft,step,count,maxScroll){
 const cmpScrollLeftForSlot=(i,step,maxScroll)=>{
  const target=Math.max(0,(+i||0)*(+step||0));
  return typeof maxScroll==='number'&&maxScroll>=0?Math.min(target,maxScroll):target;};
+const CMP_RESULT_TABS=['overview','attributes','sub','position'];
+const cmpClampTab=(active,count)=>Math.max(0,Math.min((count||CMP_RESULT_TABS.length)-1,+active||0));
+function cmpTabFromScroll(scrollLeft,step,count,maxScroll){
+ const total=count||CMP_RESULT_TABS.length;
+ if(total<=1||!(step>0))return 0;
+ if(typeof maxScroll==='number'&&maxScroll>0&&scrollLeft>=maxScroll-2)return total-1;
+ return Math.max(0,Math.min(total-1,Math.round((+scrollLeft||0)/step)));}
+const cmpScrollLeftForTab=(i,step,maxScroll)=>{
+ const target=Math.max(0,(+i||0)*(+step||0));
+ return typeof maxScroll==='number'&&maxScroll>=0?Math.min(target,maxScroll):target;};
+const cmpTabIndex=id=>{const i=CMP_RESULT_TABS.indexOf(id);return i<0?0:i;};
 /*CMP6-PURE-END*/
 let cmpEntries=[cmpNewEntry(),cmpNewEntry()];
 let cmpOpenSkills=new Set(),cmpManualClosedSkills=new Set(),cmpRadarHidden=new Set(),cmpTargetPos=null;
 let cmpActiveSlot=0,cmpRestoringScroll=false;
+let cmpActiveTab=0,cmpRestoringTabScroll=false,cmpTabSyncTimer=null;
 const cmpIsMobile=()=>typeof matchMedia==='function'&&matchMedia('(max-width:760px)').matches;
 function cmpCardStep(slots){const card=slots&&slots.querySelector('.cmp6-slot');
  return card?card.offsetWidth+12:Math.round((slots?slots.clientWidth:360)*0.86)+12;}
@@ -1240,6 +1293,45 @@ function cmpRestoreSlotScroll(deferred){const slots=document.getElementById('cmp
  cmpRestoringScroll=true;
  slots.scrollTo({left:cmpScrollLeftForSlot(cmpActiveSlot,cmpCardStep(slots),maxScroll),behavior:'auto'});
  requestAnimationFrame(()=>{cmpRestoringScroll=false;});}
+const CMP_TAB_LABELS=['Overview','Attributes','Sub-attributes','Position'];
+function cmpTabsHtml(){
+ return `<div class="cmp6-tabs-wrap"><div class="cmp6-tabs" role="tablist" aria-label="Comparison results sections">`
+  +CMP_RESULT_TABS.map((id,i)=>`<button type="button" role="tab" id="cmpTabBtn${i}" class="cmp6-tab${i===cmpActiveTab?' on':''}" aria-selected="${i===cmpActiveTab}" aria-controls="cmpPanel-${id}" onclick="cmpGoToTab(${i})">${CMP_TAB_LABELS[i]}</button>`).join('')
+  +`</div><div class="cmp6-tab-dots" aria-hidden="true">`
+  +CMP_RESULT_TABS.map((_,i)=>`<i class="${i===cmpActiveTab?'on':''}"></i>`).join('')
+  +`</div></div>`;}
+function cmpUpdateTabs(){cmpActiveTab=cmpClampTab(cmpActiveTab);
+ document.querySelectorAll('.cmp6-tab').forEach((b,i)=>{const on=i===cmpActiveTab;
+  b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+ document.querySelectorAll('.cmp6-tab-dots i').forEach((d,i)=>d.classList.toggle('on',i===cmpActiveTab));}
+function cmpPanelStep(panels){return panels?panels.clientWidth:0;}
+function cmpSyncPanelHeight(){const panels=document.getElementById('cmpPanels');if(!panels)return;
+ if(!cmpIsMobile()){panels.style.height='';return;}
+ const panel=panels.querySelector('[data-tab-index="'+cmpActiveTab+'"]');
+ if(panel&&panel.offsetHeight)panels.style.height=panel.offsetHeight+'px';}
+function cmpGoToTab(i,smooth){cmpActiveTab=cmpClampTab(i);cmpUpdateTabs();cmpSyncPanelHeight();
+ const panels=document.getElementById('cmpPanels');if(!panels||!cmpIsMobile())return;
+ const maxScroll=Math.max(0,panels.scrollWidth-panels.clientWidth);
+ panels.scrollTo({left:cmpScrollLeftForTab(cmpActiveTab,cmpPanelStep(panels),maxScroll),
+  behavior:smooth===false?'auto':'smooth'});}
+function cmpRestoreTabScroll(deferred){const panels=document.getElementById('cmpPanels');if(!panels)return;
+ if(cmpIsMobile()&&!panels.clientWidth&&!deferred){requestAnimationFrame(()=>cmpRestoreTabScroll(true));}
+ cmpActiveTab=cmpClampTab(cmpActiveTab);cmpUpdateTabs();
+ panels.onscroll=function(){if(cmpRestoringTabScroll||!cmpIsMobile())return;
+  const maxScroll=Math.max(0,panels.scrollWidth-panels.clientWidth);
+  const idx=cmpTabFromScroll(panels.scrollLeft,cmpPanelStep(panels),CMP_RESULT_TABS.length,maxScroll);
+  if(idx!==cmpActiveTab){cmpActiveTab=idx;cmpUpdateTabs();cmpSyncPanelHeight();}
+  clearTimeout(cmpTabSyncTimer);cmpTabSyncTimer=setTimeout(cmpSyncPanelHeight,120);};
+ if(!cmpIsMobile()){panels.style.height='';return;}
+ cmpSyncPanelHeight();
+ const maxScroll=Math.max(0,panels.scrollWidth-panels.clientWidth);
+ cmpRestoringTabScroll=true;
+ panels.scrollTo({left:cmpScrollLeftForTab(cmpActiveTab,cmpPanelStep(panels),maxScroll),behavior:'auto'});
+ requestAnimationFrame(()=>{cmpRestoringTabScroll=false;cmpSyncPanelHeight();});}
+let cmpResizeBound=false;
+function cmpBindResize(){if(cmpResizeBound||typeof window==='undefined')return;cmpResizeBound=true;
+ window.addEventListener('resize',()=>{cmpRestoreSlotScroll();cmpRestoreTabScroll();});}
+cmpBindResize();
 function cmpAddCardHtml(){if(!cmpShowAddCard(cmpEntries.length))return '';
  return `<button type="button" class="cmp6-slot cmp6-add-card" onclick="cmpAddSlot(true)" aria-label="Add player to comparison"><span class="cmp6-add-plus">＋</span><span>Add player</span><small>${cmpEntries.length} of 4 selected • tap to add</small></button>`;}
 function cmpToggleSkills(i){
@@ -1411,6 +1503,13 @@ function cmpPositionHtml(filled){
   <select id="cmpTargetPos" onchange="cmpSetTargetPos(this.value)">${opts}</select></div>
   <p class="note">Effective OVR at ${target} using existing position-fit estimates only (alt −2 EST, out of position −4 EST; Rank 6 removes the alt penalty). No chemistry or extra bonuses.</p>
   <div class="cmp6-pos-grid">${cards}</div></div>`;}
+function cmpPositionSummaryHtml(filled){
+ const target=cmpTargetPos||filled[0].p.pos;
+ const rows=filled.map(x=>{const f=cmpPositionFit(x.p,target,x.e.rank);
+  return `<div class="cmp6-pos-sum-row"><span class="nm">${esc(x.p.name)}</span>${posBadge(x.p.pos)}<span class="note">→ ${target} • ${f.label}</span><span class="cmp6-pos-sum-eff">${f.effectiveOvr}</span></div>`;}).join('');
+ return `<div class="cmp6-pos-summary"><h3>🧭 Position compatibility summary</h3>`
+  +`<p class="note">Effective OVR at ${target} using existing position-fit estimates only.</p>${rows}`
+  +`<button type="button" class="ghost" onclick="cmpGoToTab(3)">Full position analysis →</button></div>`;}
 function cmpTablesHtml(filled){
  const players=filled.map(x=>x.p),mixed=cmpMixedGK(players),allGK=players.every(p=>p.pos==='GK');
  const exactFlags=players.map(p=>!!p.det),provSub=cmpProvisional(exactFlags);
@@ -1425,8 +1524,9 @@ function cmpTablesHtml(filled){
   cmpWinners(filled.map(x=>cmpOvrValue(x.p.ovr,x.e.rank)),{comparable}));
  labels.forEach((l,ci)=>{const vals=mains.map(m=>m[ci]);
   rows+=cmpRowHtml(l,vals,cmpWinners(vals,{comparable,provisional:trainProv}));});
- h+=cmpPositionHtml(filled)+cmpRadarHtml(filled,mains,mixed,allGK);
- h+='<h3>📊 Six-category comparison</h3>'+(trainProv?'<p class="note">Training boosts use the estimated ×(1+0.2·Lv/30) factor — category winners are provisional while training is applied.</p>':'')
+ const positionHtml=cmpPositionHtml(filled);
+ const overviewHtml=cmpRadarHtml(filled,mains,mixed,allGK)+cmpPositionSummaryHtml(filled);
+ const attributesHtml='<h3>📊 Six-category comparison</h3>'+(trainProv?'<p class="note">Training boosts use the estimated ×(1+0.2·Lv/30) factor — category winners are provisional while training is applied.</p>':'')
   +`<div class="cmp6-table-wrap"><table>${cmpHeadRow(filled)}${rows}</table></div>`;
  const dets=filled.map(cmpDetVals);
  const cats=allGK?GKCATS:(mixed?[...SUBCATS,['🧤 GK attributes',[28,29,30,31,32]]]:SUBCATS);
@@ -1441,9 +1541,20 @@ function cmpTablesHtml(filled){
   idxs.forEach(idx=>{const vals=dets.map(d=>d[idx]===undefined?null:d[idx]);
    sub+=cmpRowHtml(LABELS[idx]+(provSub?'':'') ,vals,cmpWinners(vals,{comparable,provisional:provSub}),
     v=>v===null?'—':v);});});
- h+='<h3>🔬 Detailed sub-attributes</h3><p class="note">EXACT = full detailed stats in database; EST = estimated from main stats (~). Skill boosts and training estimate applied per player.</p>'
+ const subHtml='<h3>🔬 Detailed sub-attributes</h3><p class="note">EXACT = full detailed stats in database; EST = estimated from main stats (~). Skill boosts and training estimate applied per player.</p>'
   +`<div class="cmp6-table-wrap"><table>${cmpHeadRow(filled)}${sub}</table></div>`;
- return h;}
+ /* M2: same parts wrapped in result panels. DOM order (position, overview,
+    attributes, sub) preserves the desktop vertical layout; mobile CSS order
+    presents Overview / Attributes / Sub-attributes / Position as swipe tabs. */
+ const panel=(id,idx,html)=>`<section class="cmp6-result-panel" id="cmpPanel-${id}" data-cmp-panel="${id}" data-tab-index="${idx}" role="tabpanel" aria-labelledby="cmpTabBtn${idx}">${html}</section>`;
+ return '<div class="cmp6-results">'+cmpTabsHtml()
+  +(h?`<div class="cmp6-result-notes">${h}</div>`:'')
+  +'<div class="cmp6-panels" id="cmpPanels">'
+  +panel('position',3,positionHtml)
+  +panel('overview',0,overviewHtml)
+  +panel('attributes',1,attributesHtml)
+  +panel('sub',2,subHtml)
+  +'</div></div>';}
 function renderCompare(){const slots=document.getElementById('cmpSlots'),out=document.getElementById('cmpOut');
  if(!slots||!out)return;
  slots.className='cmp6-slots n'+cmpEntries.length;
@@ -1452,7 +1563,8 @@ function renderCompare(){const slots=document.getElementById('cmpSlots'),out=doc
  const add=document.getElementById('cmpAddBtn');if(add)add.disabled=!cmpCanAdd(cmpEntries);
  const filled=cmpFilled();
  out.innerHTML=filled.length>=2?cmpTablesHtml(filled)
-  :'<p class="note">Pick at least two players above to compare up to four cards side by side. Each player has independent rank, training and skill points.</p>';}
+  :'<p class="note">Pick at least two players above to compare up to four cards side by side. Each player has independent rank, training and skill points.</p>';
+ cmpRestoreTabScroll();}
 window.__compareRefresh=function(){_cmpByStableSrc=null;renderCompare();};
 window.__phase6a={cmpNewEntry,cmpCanAdd,cmpCanRemove,cmpResolve,cmpWinners,cmpMixedGK,cmpProvisional,
  cmpTrimSkills,cmpSetRankEntry,cmpSkillChange,cmpResetEntryState,cmpMaxEntryState,cmpOvrValue,cmpMainValue,
@@ -1463,6 +1575,8 @@ window.__phase6b1={cmpSkillUsed,cmpSkillHint,cmpShouldAutoExpandSkills,cmpRadarS
   radarHidden:[...cmpRadarHidden],targetPos:cmpTargetPos})};
 window.__compareMobileM1={cmpTotalCards,cmpShowAddCard,cmpClampActiveSlot,cmpActiveSlotFromScroll,
  cmpScrollLeftForSlot,getActiveSlot:()=>cmpActiveSlot};
+window.__compareMobileM2={CMP_RESULT_TABS,CMP_TAB_LABELS,cmpClampTab,cmpTabFromScroll,
+ cmpScrollLeftForTab,cmpTabIndex,cmpGoToTab,getActiveTab:()=>cmpActiveTab};
 renderCompare();
 
 /* squad builder — godly: cinematic pitch, real Team OVR (no chemistry), smart picker, drag swap, poster */
