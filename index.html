@@ -1122,6 +1122,36 @@ nav .logo img{width:34px;height:34px}
  .pf-apply{min-height:48px;width:100%;font-weight:900;background:linear-gradient(180deg,#ffe9a8,#f5b921);color:#231a00;border:1px solid #ffd97a;margin-top:8px}
  .pf-cancel{min-height:48px;width:100%;font-weight:800;margin-top:6px}
  @media(max-width:760px){.pf-list{grid-template-columns:1fr}.pf-controls button{flex:1 1 auto}.pf-opp{flex-basis:100%}}
+
+/* SOHAG SQUAD LAB Stage 4A: SQUAD IQ (Balance + Strengths) */
+.squad-iq{flex-basis:100%;border-top:1px solid rgba(255,201,71,.35);padding-top:6px;margin-top:2px;min-width:0}
+.squad-iq>summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;color:#ffd97a;font-weight:900;letter-spacing:.04em;list-style:none}
+.squad-iq>summary::-webkit-details-marker{display:none}
+.squad-iq>summary .iq-stage{margin-left:auto;font-size:10px;letter-spacing:.12em;border:1px solid rgba(255,201,71,.55);border-radius:999px;padding:3px 9px;color:#ffe9a8}
+.iq-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.iq-controls button{min-height:48px;padding:8px 14px;font-weight:800;border-radius:12px}
+.iq-controls button.on{background:linear-gradient(180deg,#ffe9a8,#f5b921);color:#231a00;border:1px solid #ffd97a}
+.iq-controls .iq-sep{width:1px;align-self:stretch;background:rgba(255,201,71,.35);margin:4px 2px}
+.iq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.iq-card{border:1px solid rgba(255,201,71,.4);border-radius:14px;padding:12px;background:rgba(255,255,255,.04);color:#e8eeff;min-width:0;overflow-wrap:anywhere}
+.iq-card h4{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#c8d3f5}
+.iq-score{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}
+.iq-score b{font-size:34px;line-height:1;color:#ffd97a;font-variant-numeric:tabular-nums}
+.iq-band{font-weight:900;letter-spacing:.06em;border:1px solid;border-radius:999px;padding:3px 10px;font-size:11px}
+.iq-band.elite{color:#231a00;background:linear-gradient(180deg,#ffe9a8,#f5b921);border-color:#ffd97a}
+.iq-band.strong{color:#b9ffd9;border-color:rgba(80,255,170,.7)}
+.iq-band.balanced{color:#a8d8ff;border-color:rgba(90,170,255,.7)}
+.iq-band.developing{color:#ffd9a8;border-color:rgba(255,190,90,.8)}
+.iq-band.weak{color:#ffb3a8;border-color:rgba(255,110,90,.8)}
+.iq-band.qualitative{color:#cfd8ea;border-color:rgba(160,175,205,.55)}
+.iq-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}
+.iq-bar i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#ffd97a);border-radius:99px}
+.iq-meta{font-size:12px;color:#c8d3f5;line-height:1.5}
+.iq-evidence{margin-top:8px}
+.iq-evidence>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800;color:#ffe9a8}
+.iq-evidence .iq-ev-body{font-size:12.5px;line-height:1.55;color:#dbe4ff;border-top:1px solid rgba(255,201,71,.25);padding-top:8px}
+.iq-evidence ul{margin:6px 0;padding-left:18px}
+@media(max-width:760px){.iq-grid{grid-template-columns:1fr}.iq-controls button{flex:1 1 auto}.iq-controls .iq-sep{display:none}.iq-score b{font-size:30px}}
 @media(max-width:760px){.squad-lab{padding:10px}.lab-actions{flex-basis:100%}.lab-actions button{flex:1;min-height:48px}.lab-stat{flex:1;padding:7px 6px}.lab-stat b{font-size:18px}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
@@ -1225,6 +1255,7 @@ nav .logo img{width:34px;height:34px}
 <h3>🧭 PLAYER FIT — Intelligent Replacement Finder</h3>
 <div class="note">Stored Rank/Training only — Display MAX preview is ignored. Ranked by actual projected Team OVR improvement first; Meta Rating is only a secondary signal. Verified alternative positions only; out-of-position candidates are hidden unless you enable them. Position penalties are EST. Acquisition uses the acquisition database: legacy F2P shows VERIFY PENDING, unknown is never labelled F2P or Premium, and shard costs show only where verified. A replacement starts Rank 0, Training 0, with no Skill Points — upgrades do not transfer.</div>
 <div id="playerFitBody" aria-live="polite"></div></div>
+<details class="squad-iq" aria-label="Sohag Squad IQ balance and strength analysis"><summary>🧠 SQUAD IQ — Balance &amp; Strength Analysis<span class="iq-stage">STAGE 4A</span></summary><div id="squadIqBody" aria-live="polite"></div></details>
 </div>
 <div id="swapBanner" class="swap-banner" hidden></div>
 <div class="squad-wrap"><div class="pitch" id="pitch"></div><aside class="team-panel" id="teamPanel" aria-label="Team stats"></aside></div>
@@ -2239,7 +2270,7 @@ function drawUpgradeSummary(){const el=document.getElementById('upgradeSummary')
  <div class="lab-stat"><b>${d.picked?d.avgRank.toFixed(1):'—'}</b><small>Average Rank</small></div>
  <div class="lab-stat"><b>${d.maxed}/${d.picked||0}</b><small>Maxed Players</small></div>
  <div class="lab-stat"><b>${d.picked}/11</b><small>${d.projected?'Projected · Incomplete':'Squad Slots'}</small></div>`;
- const m=document.getElementById('squadLabMsg');if(m)m.textContent=squadLabMsg;drawOvrLab();if(window.__playerFit)drawPlayerFit();}
+ const m=document.getElementById('squadLabMsg');if(m)m.textContent=squadLabMsg;drawOvrLab();if(window.__playerFit)drawPlayerFit();if(window.__squadIq)drawSquadIq();}
 function sqReset(i){const s=slotInit(squad[i]);if(!s.p)return;const before=s.p.ovr+(s.rank||0);
  if(!s.rank&&!s.train&&!s.skills.some(x=>x)){squadLabSlotMsg=`${s.p.name} is already at base: stored OVR ${before} (Rank 0, Training 0, no Skill Points).`;slotActions(i);return;}
  pushHistory();applyCust(s,null);squadLabSlotMsg=`RESET PLAYER: ${s.p.name} stored OVR ${before} → ${s.p.ovr} (Rank 0, Training 0, Skill Points cleared).`;
@@ -2683,6 +2714,152 @@ window.__playerFit={candidates:fitCandidates,rankList:fitRankList,opportunities:
  select:fitSelectSlot,setCat:fitSetCat,setMode:fitSetMode,toggleOop:fitToggleOop,
  preview:fitPreviewCand,cancelPreview:fitCancelPreview,apply:fitApply,draw:drawPlayerFit,
  getState:()=>({slot:fitSlot,cat:fitCat,mode:fitMode,oop:fitShowOop,preview:fitPreview,msg:fitMsg})};
+
+/* SOHAG SQUAD LAB Stage 4A: SQUAD IQ — Balance, Attacking, Defensive, Midfield.
+   Methodology v1.0 (approved): six base categories = EXACT primary score;
+   trained/skill-adjusted view is separate and always labelled EST.
+   norm(v)=clamp(50+(v-140)*1.25,0,100); bands Elite>=85 Strong>=75
+   Balanced>=65 Developing>=55 Weak<55. Coverage <70% => qualitative only.
+   GK excluded from outfield means. No overall IQ (4C), no vulnerabilities/
+   priorities (4B) in this stage. Team OVR formula untouched. */
+let iqMode='h2h',iqView='exact';
+const IQ_WEIGHTS={
+ attack:{h2h:{pac:.25,sho:.30,pas:.15,dri:.25,phy:.05},
+         vsa:{pac:.20,sho:.40,pas:.15,dri:.20,phy:.05},
+         manager:{pac:.15,sho:.30,pas:.20,dri:.20,phy:.15}},
+ defence:{h2h:{def:.40,phy:.25,pac:.25,pas:.10},
+          vsa:{def:.35,phy:.20,pac:.30,pas:.15},
+          manager:{def:.40,phy:.30,pac:.15,pas:.15}},
+ midfield:{h2h:{pas:.35,dri:.25,def:.20,phy:.10,pac:.10},
+           vsa:{pas:.35,dri:.25,def:.15,phy:.10,pac:.15},
+           manager:{pas:.35,dri:.20,def:.25,phy:.15,pac:.05}}};
+const IQ_GROUPS={attack:['ST','CF','LW','RW','LM','RM','CAM'],
+ defence:['LB','CB','RB','CDM'],midfield:['CDM','CM','CAM','LM','RM']};
+const IQ_TITLES={balance:'Squad Balance',attack:'Attacking Strength',
+ defence:'Defensive Strength',midfield:'Midfield Control'};
+const iqNorm=v=>Math.max(0,Math.min(100,50+((+v||0)-140)*1.25));
+const iqBand=sc=>sc===null||sc===undefined?'Qualitative':sc>=85?'Elite':sc>=75?'Strong':sc>=65?'Balanced':sc>=55?'Developing':'Weak';
+const iqMean=a=>a.length?a.reduce((t,v)=>t+v,0)/a.length:null;
+function iqAttr(slot,key,view){
+ if(view==='est'){const boosts=skillBoostsAlloc(slot.p,slotInit(slot).skills).main;
+  return finalStatValue(slot.p[key],slotInit(slot).train||0,boosts[key]||0);}
+ return slot.p[key];}
+function iqConfidence(view,coverage){
+ const base=view==='est'?'EST':'EXACT';
+ return coverage<1?base+' · PROVISIONAL (partial coverage)':base;}
+function iqCalcCategory(sq,cat,mode,view){
+ const relevant=sq.filter(s=>IQ_GROUPS[cat].includes(s.pos));
+ const occupied=relevant.filter(s=>s.p);
+ const coverage=relevant.length?occupied.length/relevant.length:0;
+ const weights=IQ_WEIGHTS[cat][mode];
+ const slots=occupied.map(s=>({pos:s.pos,name:s.p.name,id:s.p.id,
+  score:Object.entries(weights).reduce((t,[k,w])=>t+iqNorm(iqAttr(s,k,view))*w,0)}));
+ const qualitative=!relevant.length||coverage<0.7;
+ return{cat,score:qualitative?null:iqMean(slots.map(x=>x.score)),
+  band:qualitative?'Qualitative':iqBand(iqMean(slots.map(x=>x.score))),
+  qualitative,coverage,occupied:occupied.length,relevant:relevant.length,
+  weights,slots,confidence:iqConfidence(view,coverage)};}
+function iqCalcBalance(sq,view){
+ const total=sq.length||11,picked=sq.filter(s=>s.p).length;
+ const coverage=total?picked/total:0;
+ const line=(positions,key)=>{const vals=sq.filter(s=>s.p&&positions.includes(s.pos))
+   .map(s=>iqNorm(iqAttr(s,key,view)));return{value:iqMean(vals),count:vals.length};};
+ const lines={defence:line(['LB','CB','RB'],'def'),
+  midfield:line(['CDM','CM','CAM','LM','RM'],'pas'),
+  attack:line(['LW','RW','ST','CF'],'sho')};
+ const ovrMean=positions=>iqMean(sq.filter(s=>s.p&&positions.includes(s.pos)).map(s=>s.p.ovr));
+ const left=ovrMean(['LB','LM','LW']),right=ovrMean(['RB','RM','RW']);
+ const wide=ovrMean(['LB','RB','LM','RM','LW','RW']),
+       centre=ovrMean(['CB','CDM','CM','CAM','ST','CF']);
+ const fitPoints=sq.map(s=>{if(!s.p)return 0;
+  const f=posFit(s.p,s.pos,slotInit(s).rank||0);
+  return f.kind==='ok'?100:f.kind==='alt'?((slotInit(s).rank||0)>=6?85:70):25;});
+ const fitShare=total?fitPoints.reduce((t,v)=>t+v,0)/total:null;
+ const missingLine=Object.values(lines).some(l=>l.value===null);
+ const missingSide=left===null||right===null||wide===null||centre===null;
+ const qualitative=coverage<0.7||missingLine||missingSide;
+ let spreadScore=null,symmetry=null,widthCentre=null,symComponent=null,score=null;
+ if(!missingLine){const vals=Object.values(lines).map(l=>l.value);
+  spreadScore=Math.max(0,Math.min(100,100-2*(Math.max(...vals)-Math.min(...vals))));}
+ if(!missingSide){symmetry=Math.max(0,Math.min(100,100-5*Math.abs(left-right)));
+  widthCentre=Math.max(0,Math.min(100,100-5*Math.abs(wide-centre)));
+  symComponent=(symmetry+widthCentre)/2;}
+ if(!qualitative)score=0.40*spreadScore+0.30*symComponent+0.30*fitShare;
+ return{cat:'balance',score,band:qualitative?'Qualitative':iqBand(score),qualitative,
+  coverage,occupied:picked,relevant:total,lines,left,right,wide,centre,
+  spreadScore,symmetry,widthCentre,symComponent,fitShare,fitPoints,
+  confidence:iqConfidence(view,coverage)};}
+function iqCalcAll(sq,mode,view){
+ sq=sq||squad;mode=mode||iqMode;view=view||iqView;
+ const picked=sq.filter(s=>s.p).length;
+ const gkSlot=sq.find(s=>s.pos==='GK');
+ return{picked,projected:picked>0&&picked<11,mode,view,
+  gk:gkSlot&&gkSlot.p?{name:gkSlot.p.name,ovr:gkSlot.p.ovr}:null,
+  balance:iqCalcBalance(sq,view),
+  attack:iqCalcCategory(sq,'attack',mode,view),
+  defence:iqCalcCategory(sq,'defence',mode,view),
+  midfield:iqCalcCategory(sq,'midfield',mode,view)};}
+function iqSetMode(m){iqMode=m;drawSquadIq();}
+function iqSetView(v){iqView=v;drawSquadIq();}
+const iqFmt=v=>v===null||v===undefined?'—':(+v).toFixed(2);
+const iqPct=v=>Math.round(v*100)+'%';
+function iqWeightsText(weights){return Object.entries(weights)
+ .map(([k,w])=>k.toUpperCase()+' '+Math.round(w*100)+'%').join(' · ');}
+function iqCard(r,evidenceHtml){
+ const bandCls=r.band.toLowerCase();
+ return `<div class="iq-card"><h4>${IQ_TITLES[r.cat]}</h4>
+  <div class="iq-score"><b>${r.qualitative?'—':iqFmt(r.score)}</b><span class="iq-band ${bandCls}">${r.band.toUpperCase()}</span></div>
+  ${r.qualitative?'':`<div class="iq-bar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,r.score))}%"></i></div>`}
+  <div class="iq-meta">${r.qualitative
+    ?`⚠ Limited data: ${r.occupied}/${r.relevant} relevant slots occupied (${iqPct(r.coverage)} coverage; 70% minimum for a numerical score). Qualitative assessment only — missing players are unknown, not poor.`
+    :`Coverage ${r.occupied}/${r.relevant} slots (${iqPct(r.coverage)})`}
+   <br>Confidence: <b>${r.confidence}</b></div>
+  <details class="iq-evidence"><summary>Evidence &amp; calculation</summary>
+   <div class="iq-ev-body">${evidenceHtml}</div></details></div>`;}
+function iqCategoryEvidence(r,mode,view){
+ const slotList=r.slots.length?'<ul>'+r.slots.map(x=>
+  `<li>${esc(x.name)} (${x.pos}) — slot score ${iqFmt(x.score)}</li>`).join('')+'</ul>'
+  :'<p>No occupied slots in this group yet.</p>';
+ return `<p><b>Weights (${mode==='manager'?'Manager Mode':mode.toUpperCase()}):</b> ${iqWeightsText(r.weights)} (sums to 100%).</p>
+  <p>Each attribute is normalised with fixed anchors: norm(v) = clamp(50 + (v − 140) × 1.25, 0, 100). Slot score is the weighted mean; category score is the mean of occupied relevant slots.</p>
+  <p>${view==='est'
+   ?'EST view: stored Training (estimated multiplier) and allocated Skill Points are included. Display MAX preview is ignored.'
+   :'EXACT view: base card categories only. Training and Skill Points never enter this score.'}</p>${slotList}`;}
+function iqBalanceEvidence(r,view){
+ return `<p><b>Weights:</b> line-mean spread 40% · width/centre symmetry 30% · natural-position fit 30%.</p>
+  <ul>
+   <li>Defence line (mean norm DEF, LB/CB/RB): ${iqFmt(r.lines.defence.value)}</li>
+   <li>Midfield line (mean norm PAS, CDM/CM/CAM/LM/RM): ${iqFmt(r.lines.midfield.value)}</li>
+   <li>Attack line (mean norm SHO, LW/RW/ST/CF): ${iqFmt(r.lines.attack.value)}</li>
+   <li>Spread score 100 − 2×(max−min): ${iqFmt(r.spreadScore)}</li>
+   <li>Left mean OVR ${iqFmt(r.left)} vs right ${iqFmt(r.right)} → symmetry ${iqFmt(r.symmetry)}</li>
+   <li>Wide mean OVR ${iqFmt(r.wide)} vs centre ${iqFmt(r.centre)} → ${iqFmt(r.widthCentre)}; symmetry component ${iqFmt(r.symComponent)}</li>
+   <li>Fit share (natural 100 · alt Rank 6 85 · alt 70 · OOP 25 EST · empty 0, mean over ${r.relevant} slots): ${iqFmt(r.fitShare)}</li>
+  </ul>
+  <p>Balance measures distribution, not player quality — an equally weak squad can be balanced. ${view==='est'?'EST view: line attributes include stored Training/Skill estimates.':'EXACT view: base categories and base OVR only.'}</p>`;}
+function drawSquadIq(){
+ const body=document.getElementById('squadIqBody');if(!body)return;
+ const r=iqCalcAll(squad,iqMode,iqView);
+ const modeBtn=(m,label)=>`<button class="${iqMode===m?'on':''}" onclick="iqSetMode('${m}')" aria-pressed="${iqMode===m}">${label}</button>`;
+ const viewBtn=(v,label)=>`<button class="${iqView===v?'on':''}" onclick="iqSetView('${v}')" aria-pressed="${iqView===v}">${label}</button>`;
+ let html=`<div class="note">Data-driven analysis of your actual selected squad. Bands: Elite ≥85 · Strong ≥75 · Balanced ≥65 · Developing ≥55 · Weak &lt;55. Individual quality, balance, formation fit and mode suitability are assessed separately. Position penalties are EST.</div>
+  <div class="iq-controls" role="group" aria-label="Squad IQ game mode">${modeBtn('h2h','H2H')}${modeBtn('vsa','VSA')}${modeBtn('manager','Manager Mode')}
+  <span class="iq-sep" aria-hidden="true"></span>${viewBtn('exact','EXACT base')}${viewBtn('est','EST trained + skills')}</div>`;
+ if(!r.picked)html+='<p class="note">Pick players to analyse your squad. Empty slots are unknown, never treated as poor players.</p>';
+ else if(r.projected)html+=`<p class="note">⚠ Incomplete squad (${r.picked}/11): assessments are projected over occupied slots; coverage below 70% is qualitative only.</p>`;
+ html+='<div class="iq-grid">'
+  +iqCard(r.balance,iqBalanceEvidence(r.balance,iqView))
+  +iqCard(r.attack,iqCategoryEvidence(r.attack,iqMode,iqView))
+  +iqCard(r.defence,iqCategoryEvidence(r.defence,iqMode,iqView))
+  +iqCard(r.midfield,iqCategoryEvidence(r.midfield,iqMode,iqView))
+  +'</div>';
+ html+=`<p class="note">🧤 Goalkeeper is excluded from outfield means and assessed separately${r.gk?`: ${esc(r.gk.name)} ${r.gk.ovr} OVR in the GK slot`:' — GK slot is currently empty'}.</p>`;
+ body.innerHTML=html;}
+window.__squadIq={calcAll:iqCalcAll,category:iqCalcCategory,balance:iqCalcBalance,
+ norm:iqNorm,band:iqBand,weights:IQ_WEIGHTS,groups:IQ_GROUPS,
+ setMode:iqSetMode,setView:iqSetView,draw:drawSquadIq,
+ getState:()=>({mode:iqMode,view:iqView})};
+
 
 function slotActions(i){const s=slotInit(squad[i]),p=s.p;if(!p){pick(i);return;}
  const t=treeOf(p.pos),used=s.skills.reduce((x,y)=>x+y,0),fit=posFit(p,s.pos,effRank(s));
