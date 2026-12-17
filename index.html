@@ -958,7 +958,12 @@ nav .logo img{width:34px;height:34px}
 }
 
 /* ===== TOP META PLAYERS Stage 3: homepage UI (lazy-loaded rankings) ===== */
-#sec-meta{margin:6px 0 4px}
+#sec-meta{margin:6px 0 4px;scroll-margin-top:84px}
+/* Meta-First Stage 1: signature-feature prominence (existing navy/gold system) */
+.chips button.chip-meta{background:linear-gradient(135deg,var(--accent),var(--accent-strong));color:var(--on-gold);border-color:var(--accent);font-weight:900;box-shadow:0 4px 16px rgba(255,196,64,.35)}
+.chips button.chip-meta:hover{color:var(--on-gold);border-color:var(--hover-text)}
+.chips button.chip-meta:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#sec-meta .meta-panel{border-color:var(--hover-border);box-shadow:0 0 0 1px rgba(255,196,64,.18),var(--shadow-card)}
 .meta-panel{border:1px solid var(--hover-border);border-radius:var(--radius-lg);padding:16px;background:linear-gradient(160deg,var(--card-surface),var(--card-surface-2) 70%);box-shadow:var(--shadow-card)}
 .meta-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
 .meta-updated{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:var(--tap-min);padding:8px 13px;border:1px solid var(--hover-border);border-radius:var(--radius-pill);color:var(--hover-text);font-size:12.5px;font-weight:800;letter-spacing:.4px;background:rgba(5,10,32,.45)}
@@ -1021,7 +1026,7 @@ nav .logo img{width:34px;height:34px}
 <div class="hero-search"><span>&#128269;</span><input id="heroQ" type="search" placeholder="Search players&hellip; e.g. Rib&eacute;ry, Mbapp&eacute;, Varane" aria-label="Search players"><button id="heroGo">Search</button></div>
 <div class="hero-actions"><button type="button" class="primary" data-hero-go="compare">Compare Players</button><button type="button" class="secondary" data-hero-go="squad">Build Your Squad</button></div>
 <div class="chips">
-<button data-chip="lw">Top LW</button><button data-chip="f2p">F2P picks</button>
+<button type="button" class="chip-meta" data-meta-jump="1" aria-label="Go to Top Meta Players weekly rankings">🔥 Top Meta Players</button><button data-chip="f2p">F2P picks</button>
 <button data-chip="ww">Winter Wonders</button><button data-chip="codes">Redeem codes</button>
 </div>
 </div>
@@ -1035,13 +1040,16 @@ nav .logo img{width:34px;height:34px}
 <button id="maxBtn">&#11088; MAX (Rank 6 + Lv30): OFF</button>
 </nav>
 <div class="wrap">
-<section id="sec-players" class="on"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Discover</p><h2>Trending Now</h2></div></div><div class="strip" id="stripTrend"></div>
-<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">New Cards</p><h2>Latest Additions — Winter Wonders & Week 2</h2></div></div><div class="strip" id="stripNew"></div>
-<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Free To Play</p><h2>Top F2P Value Picks</h2></div></div><div class="strip" id="stripValue"></div>
-<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Your Players</p><h2>My Favourites</h2></div></div><div class="strip fav-strip" id="favStrip"></div><p class="note" id="favNote">Tap ☆ Favourite on any player profile to pin them here.</p>
-
+<section id="sec-players" class="on">
+<!-- Meta-First Homepage Upgrade Stage 1: TOP META PLAYERS is the signature
+     discovery feature, directly after Hero/Search (Quick Actions are not
+     implemented yet and are intentionally not invented here).
+     Future modules (structure only, NOT implemented, no placeholder UI):
+     META PLAYER OF THE WEEK / BIGGEST META MOVERS / FIND YOUR META PLAYER.
+     They will attach inside/after this existing #sec-meta section and reuse
+     Stage 2 rankings data; do not create a second Meta section. -->
 <div id="sec-meta" aria-label="Top Meta Players weekly rankings">
-<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Top Meta Players</p><h2>Weekly Meta Rankings</h2></div></div>
+<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">🔥 Top Meta Players &middot; Signature Feature</p><h2>Weekly Meta Rankings</h2></div></div>
 <div class="meta-panel" id="metaPanel">
  <div class="meta-head"><p class="meta-note" style="margin:0">Statistical meta ratings from database data — position- and mode-specific, refreshed every Thursday. EXACT / PROVISIONAL shows data confidence, never a ranking bonus.</p><span class="meta-updated"><i></i><span id="metaUpdated">Thursday rankings</span></span></div>
  <div class="meta-controls"><div class="meta-modes" id="metaModes" role="tablist" aria-label="Meta ranking mode"></div></div>
@@ -1051,6 +1059,11 @@ nav .logo img{width:34px;height:34px}
  <div class="meta-dots" id="metaDots" aria-label="Meta ranking cards"></div>
 </div>
 </div>
+<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Discover</p><h2>Trending Now</h2></div></div><div class="strip" id="stripTrend"></div>
+<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">New Cards</p><h2>Latest Additions — Winter Wonders & Week 2</h2></div></div><div class="strip" id="stripNew"></div>
+<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Free To Play</p><h2>Top F2P Value Picks</h2></div></div><div class="strip" id="stripValue"></div>
+<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Your Players</p><h2>My Favourites</h2></div></div><div class="strip fav-strip" id="favStrip"></div><p class="note" id="favNote">Tap ☆ Favourite on any player profile to pin them here.</p>
+
 <div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Player Database</p><h2>All Players</h2></div></div>
 <div class="controls"><input id="q" placeholder="Search player… e.g. Mbappé">
 <select id="pos"><option value="">All positions</option></select>
@@ -2360,8 +2373,7 @@ document.getElementById('about').textContent='Unofficial fan database by Sohag G
  hq.addEventListener('input',function(){if(q){q.value=hq.value;q.dispatchEvent(new Event('input',{bubbles:true}))}});
  document.querySelectorAll('[data-chip]').forEach(function(b){b.onclick=function(){
   var k=b.dataset.chip,pos=document.getElementById('pos'),f=document.getElementById('f2pBtn');
-  if(k==='lw'){go('players');if(pos){pos.value='LW';pos.dispatchEvent(new Event('input',{bubbles:true}))}}
-  else if(k==='f2p'){go('players');if(f&&/OFF/.test(f.textContent))f.click()}
+  if(k==='f2p'){go('players');if(f&&/OFF/.test(f.textContent))f.click()}
   else if(k==='ww')go('events');else if(k==='codes')go('codes');else if(k==='squad')go('squad');}});
 })();
 </script>
@@ -2957,10 +2969,16 @@ renderHero();
      rail.scrollTo({left:step*(+dot.dataset.metaDot),behavior:'smooth'});}return;}
    if(e.target.id==='metaMore'){state.limit=state.limit>10?10:25;render();}
   });
-  var navMeta=document.querySelector('[data-meta-jump]');
-  if(navMeta)navMeta.addEventListener('click',function(){
-   load();
-   setTimeout(function(){var el=$('sec-meta');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},60);
+  document.querySelectorAll('[data-meta-jump]').forEach(function(btn){
+   btn.addEventListener('click',function(){
+    var playersSec=$('sec-players');
+    if(playersSec&&!playersSec.classList.contains('on')){
+     var navPlayers=document.querySelector('nav button[data-sec="players"]:not([data-meta-jump])');
+     if(navPlayers)navPlayers.click();
+    }
+    load();
+    setTimeout(function(){var el=$('sec-meta');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},60);
+   });
   });
   if('IntersectionObserver' in window){
    var io=new IntersectionObserver(function(entries){
