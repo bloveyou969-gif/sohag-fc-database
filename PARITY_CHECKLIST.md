@@ -279,3 +279,6 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 - Tests: Node VM simulation extracting real squad functions PASS — summary, MAX/RESET PLAYER with skill preservation, MAX ALL one-undo + redo, ceiling no-change message (130 -> 130), RESET ALL one-undo, v3 share + save/load roundtrip, legacy decode, formation switch preserving players/customization, clear cancel/accept one-undo with saved squads safe, Display MAX separation. All 9 inline scripts node --check OK; CSS braces balanced; .cmp6 compare lines identical to backup; data/methodology/rankings/generator hashes unchanged; local server 200 `/` and `data/players.json`; mobile width logic 360/390/430px lab buttons fit with 48px min-height, no overflow by CSS logic.
 - Files: index.html 1,088,669 -> 1,094,741 bytes (+6,072), PARITY_CHECKLIST.md updated. Backup: `sohag-fc-database-backups/2026-12-17-squad-lab-stage1-pre/`.
 - Limitations: no headless browser locally — rendering/overflow verified by simulation/CSS logic, not real rendering; on-device spot-check after push.
+
+## Squad Lab visual cleanup (17 Dec 2026)
+- Removed visible R{rank} • Lv{train} chip from pitch slot cards (e.g. R6 • Lv30). No replacement label. Rank/Training values, controls in slot panel, MAX/RESET, Team OVR, summary, undo/redo, saved/share unchanged.

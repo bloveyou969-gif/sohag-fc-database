@@ -2082,7 +2082,7 @@ function drawSquad(){const f=FORM[curForm()];_lastForm=curForm();
    `<div class="slot tier-${tierOf(s.p)}${i===swapSrc?' swap-src':''}" data-slot="${i}" style="left:${s.x}%;top:${s.y}%" onclick="slotTap(${i})" title="${esc(s.p.name)} — tap for options, drag to swap">
      <div class="slot-top"><span class="so">${slotOvr(s)}</span>${posBadge(s.pos)}</div>${avatar(s.p,'av-sm')}
      <div class="sname">${esc(s.p.name)}</div>
-     <div class="smeta">${[s.p.nat,s.p.prog].filter(Boolean).map(esc).join(' • ')||'&nbsp;'}</div>${f2pSource(s.p)?`<span class="src-chip">${f2pSource(s.p)}</span>`:''}${!MAX&&(s.rank||s.train)?`<span class="cust-chip">R${s.rank} • Lv${s.train}</span>`:''}${fitChip(s.p,s.pos,effRank(s))}</div>`
+     <div class="smeta">${[s.p.nat,s.p.prog].filter(Boolean).map(esc).join(' • ')||'&nbsp;'}</div>${f2pSource(s.p)?`<span class="src-chip">${f2pSource(s.p)}</span>`:''}${fitChip(s.p,s.pos,effRank(s))}</div>`
    :`<div class="slot empty${i===swapSrc?' swap-src':''}" data-slot="${i}" style="left:${s.x}%;top:${s.y}%" onclick="slotTap(${i})" title="Pick your ${s.pos}">
      <span class="plus">+</span>${posBadge(s.pos)}<small>PICK</small></div>`).join('');
  attachDrag();drawTeamPanel(rating);
