@@ -1032,6 +1032,36 @@ nav .logo img{width:34px;height:34px}
  .meta-category-desc{font-size:13.5px}
 }
 @media(max-width:400px){.meta-card{flex-basis:88%}.meta-score{min-width:56px}.meta-rating{font-size:27px}}
+
+/* ===== ACQUISITION C3 ===== */
+.acq-slot{display:inline-flex;vertical-align:middle}
+.acq-badge{display:inline-flex;align-items:center;gap:4px;border-radius:var(--radius-pill);padding:3px 8px;font-size:10.5px;font-weight:800;letter-spacing:.2px;line-height:1.25;border:1px solid}
+.acq-badge.verified-f2p{color:#b9ffd9;background:rgba(0,80,48,.55);border-color:rgba(80,255,170,.75)}
+.acq-badge.legacy-f2p{color:#ffe9a8;background:rgba(80,58,0,.45);border-color:rgba(255,210,90,.75);border-style:dashed}
+.acq-badge.verified-premium{color:#f3d9ff;background:linear-gradient(90deg,rgba(90,40,140,.55),rgba(120,80,0,.5));border-color:rgba(220,170,255,.85)}
+.acq-badge.reported{opacity:.92}
+.acq-badge.unavailable{color:#cfd8ea;background:rgba(40,50,80,.55);border-color:rgba(160,175,205,.55)}
+.acq-card-slot{min-height:20px;margin-top:9px;margin-right:6px}
+.acq-panel{margin:14px 0;padding:14px 16px;border:1px solid var(--hover-border);border-radius:var(--radius-lg);background:linear-gradient(160deg,var(--card-surface),var(--card-surface-2) 72%);box-shadow:var(--shadow-card);min-height:118px;text-align:left}
+.acq-panel-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.acq-eyebrow{margin:0;font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
+.acq-panel h3{margin:2px 0 0;font-size:19px}
+.acq-panel p{margin:8px 0 0;line-height:1.45}
+.acq-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.acq-meta-grid div{background:rgba(5,10,32,.4);border:1px solid var(--border-soft);border-radius:var(--radius);padding:8px 10px;min-width:0}
+.acq-meta-grid small{display:block;color:var(--text-muted);font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.acq-meta-grid b{display:block;margin-top:2px;font-size:13.5px;overflow-wrap:anywhere}
+.acq-method{margin-top:10px;padding:10px 12px;border:1px solid var(--border-soft);border-radius:var(--radius);background:rgba(5,10,32,.35)}
+.acq-method-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.acq-avail{display:inline-flex;border-radius:var(--radius-pill);padding:2px 8px;font-size:10.5px;font-weight:900;border:1px solid}
+.acq-avail.current{color:#b9ffd9;border-color:rgba(80,255,170,.7)}
+.acq-avail.expired{color:#ffd9a8;background:rgba(90,55,0,.45);border-color:rgba(255,190,90,.8)}
+.acq-avail.unknown{color:#cfd8ea;border-color:rgba(160,175,205,.55)}
+.acq-warn{margin-top:10px;padding:9px 11px;border:1px solid rgba(255,190,90,.75);border-radius:var(--radius);color:#ffe1ae;background:rgba(90,55,0,.35);font-weight:700}
+.acq-unknown{color:var(--text-secondary)}
+.acq-loading{color:var(--text-muted)}
+@media(max-width:760px){.acq-panel{padding:12px;min-height:108px}.acq-panel h3{font-size:17px}.acq-meta-grid{grid-template-columns:1fr 1fr}.acq-badge{font-size:10px;padding:3px 7px}}
+@media(max-width:400px){.acq-meta-grid{grid-template-columns:1fr}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
 <div class="hero-grid">
@@ -1193,20 +1223,124 @@ const avatar=(p,size='av-md')=>PHOTOS[p.name]?`<img class="avatar ${size} photo-
 const lineOf=pos=>pos==='GK'?'gk':['LB','CB','RB','LWB','RWB'].includes(pos)?'def':['LW','RW','ST','CF','LF','RF'].includes(pos)?'fwd':'mid';
 const posBadge=pos=>`<span class="posbadge pb-${lineOf(pos)}">${pos}</span>`;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ===== ACQUISITION C3 (lazy, cached, display-only) ===== */
+const ACQ={state:'idle',records:null,meta:null,promise:null,fetchCount:0};
+const ACQ_METHOD_LABELS={event_reward:'Event reward',exchange:'Exchange',shard_exchange:'Shard exchange',star_pass_free:'Star Pass (free track)',star_pass_paid:'Star Pass (paid track)',store_pack:'Store pack',fc_points_purchase:'FC Points purchase',market:'Market',login_reward:'Login reward',other_verified:'Other verified method'};
+function acqStatusFromRecord(rec){
+ if(!rec||!rec.classification||rec.classification==='UNKNOWN')return{kind:'unknown',label:'',cls:'unknown'};
+ const conf=rec.confidence||'';
+ if(rec.classification==='F2P'){
+  if(conf==='legacy_flag')return{kind:'legacy-f2p',label:'🆓 F2P · VERIFY PENDING',cls:'legacy-f2p'};
+  if(conf==='reported')return{kind:'reported-f2p',label:'🆓 F2P · REPORTED',cls:'verified-f2p reported'};
+  return{kind:'verified-f2p',label:'🆓 F2P VERIFIED',cls:'verified-f2p'};
+ }
+ if(rec.classification==='PREMIUM'){
+  if(conf==='legacy_flag')return{kind:'legacy-premium',label:'💎 PREMIUM · VERIFY PENDING',cls:'verified-premium reported'};
+  if(conf==='reported')return{kind:'reported-premium',label:'💎 PREMIUM · REPORTED',cls:'verified-premium reported'};
+  return{kind:'verified-premium',label:'💎 PREMIUM VERIFIED',cls:'verified-premium'};
+ }
+ return{kind:'unknown',label:'',cls:'unknown'};
+}
+function acqBadgeForRecord(rec){
+ const st=acqStatusFromRecord(rec);
+ return st.label?`<span class="acq-badge ${st.cls}">${st.label}</span>`:'';
+}
+function acqReverifyDue(rec){
+ if(!rec)return false;
+ if(rec.needs_review)return true;
+ const dates=[rec.verified_at].concat((rec.methods||[]).map(m=>m&&m.verified_at)).filter(Boolean);
+ return dates.some(d=>{const t=Date.parse(d);return !isNaN(t)&&(Date.now()-t)>60*24*60*60*1000;});
+}
+function acqMethodHtml(m){
+ if(!m)return'';
+ const avail=['current','expired','unknown'].includes(m.availability)?m.availability:'unknown';
+ const cost=m.cost_shards!=null?`🪙 ${Number(m.cost_shards).toLocaleString()} Star Shards`:(m.cost_fc_points!=null?`${Number(m.cost_fc_points).toLocaleString()} FC Points`:(m.cost!=null?esc(String(m.cost)):''));
+ const rows=[cost?`<p><b>Cost:</b> ${cost}</p>`:'',
+  m.source?`<p><b>Source:</b> ${esc(String(m.source))}</p>`:'',
+  m.evidence?`<p><b>Evidence:</b> ${esc(String(m.evidence))}</p>`:'',
+  m.verified_at?`<p><b>Verified:</b> ${esc(String(m.verified_at))}</p>`:'',
+  m.migrated_at?`<p><b>Migrated:</b> ${esc(String(m.migrated_at))}</p>`:'',
+  m.confidence?`<p><b>Method confidence:</b> ${esc(String(m.confidence))}</p>`:''].join('');
+ return `<div class="acq-method"><div class="acq-method-head"><b>${esc(ACQ_METHOD_LABELS[m.type]||String(m.type||'Acquisition method'))}</b><span class="acq-avail ${avail}">${avail==='expired'?'🕐 EXPIRED':avail.toUpperCase()}</span></div>${rows}</div>`;
+}
+function acqPanelForRecord(rec,meta){
+ const head=`<div class="acq-panel-head"><div><p class="acq-eyebrow">Acquisition</p><h3>How to obtain this card</h3></div>`;
+ if(!rec||!rec.classification||rec.classification==='UNKNOWN'){
+  return `<div class="acq-panel">${head}<span class="acq-badge unavailable">UNKNOWN</span></div><p class="acq-unknown">Acquisition not yet verified for this card. We only classify cards using documented evidence.</p></div>`;
+ }
+ const st=acqStatusFromRecord(rec);
+ const methods=Array.isArray(rec.methods)?rec.methods:[];
+ const migrated=(methods.find(m=>m&&m.migrated_at)||{}).migrated_at||(meta&&meta.updated_at)||'';
+ const availVals=[...new Set(methods.map(m=>m&&m.availability).filter(Boolean))];
+ const avail=availVals.length?availVals.join(' / '):'unknown';
+ const verifiedDates=[rec.verified_at].concat(methods.map(m=>m&&m.verified_at)).filter(Boolean);
+ const legacy=rec.confidence==='legacy_flag';
+ const warn=acqReverifyDue(rec)?`<div class="acq-warn">⚠ RE-VERIFICATION DUE — ${legacy?'this legacy record has not been independently re-verified yet.':'this acquisition evidence needs review.'}</div>`:'';
+ const methodHtml=methods.length?methods.map(acqMethodHtml).join(''):'<p class="acq-unknown">No acquisition method was recorded in the source data; none has been invented. The free route requires verification.</p>';
+ return `<div class="acq-panel">${head}${acqBadgeForRecord(rec)}</div>
+  <div class="acq-meta-grid">
+   <div><small>Classification</small><b>${esc(rec.classification)}</b></div>
+   <div><small>Confidence</small><b>${esc(rec.confidence||'unknown')}</b></div>
+   <div><small>Availability</small><b>${esc(avail)}</b></div>
+   <div><small>Verification date</small><b>${verifiedDates.length?esc(verifiedDates.join(', ')):'Not independently verified'}</b></div>
+   ${legacy&&migrated?`<div><small>Migration date</small><b>${esc(String(migrated))}</b></div>`:''}
+  </div>${warn}${methodHtml}${rec.notes?`<p class="note">${esc(String(rec.notes))}</p>`:''}</div>`;
+}
+function acqSlot(kind,stable){
+ const initial=kind==='panel'?`<div class="acq-panel acq-loading" aria-busy="true"><p class="acq-eyebrow">Acquisition</p><p>Loading acquisition information…</p></div>`:'';
+ return kind==='panel'
+  ?`<div class="acq-slot" data-acq-kind="panel" data-acq-id="${esc(stable||'')}">${initial}</div>`
+  :`<span class="acq-slot${kind==='card'?' acq-card-slot':''}" data-acq-kind="${kind}" data-acq-id="${esc(stable||'')}"></span>`;
+}
+function acqHydrate(root){
+ (root||document).querySelectorAll('[data-acq-kind]').forEach(el=>{
+  const id=el.dataset.acqId,kind=el.dataset.acqKind;
+  if(ACQ.state==='error'){
+   el.innerHTML=kind==='panel'
+    ?`<div class="acq-panel"><div class="acq-panel-head"><div><p class="acq-eyebrow">Acquisition</p><h3>How to obtain this card</h3></div><span class="acq-badge unavailable">DATA UNAVAILABLE</span></div><p class="acq-unknown">Acquisition information unavailable.</p></div>`
+    :(kind==='chip'?'<span class="acq-badge unavailable">Acquisition information unavailable</span>':'');
+   return;
+  }
+  if(ACQ.state!=='ready')return;
+  const rec=ACQ.records?ACQ.records[id]:null;
+  el.innerHTML=kind==='panel'?acqPanelForRecord(rec,ACQ.meta):acqBadgeForRecord(rec);
+ });
+}
+function acqEnsure(){
+ if(ACQ.state==='ready'||ACQ.state==='error')return Promise.resolve(ACQ);
+ if(ACQ.promise)return ACQ.promise;
+ ACQ.state='loading';ACQ.fetchCount++;
+ ACQ.promise=fetch('data/acquisition.json',{cache:'default'})
+  .then(r=>{if(!r.ok)throw new Error('acquisition '+r.status);return r.json();})
+  .then(data=>{
+   if(!data||typeof data.records!=='object'||!data.records)throw new Error('invalid acquisition data');
+   ACQ.records=data.records;ACQ.meta=data._meta||null;ACQ.state='ready';acqHydrate(document);return ACQ;
+  })
+  .catch(()=>{ACQ.state='error';ACQ.records=null;acqHydrate(document);return ACQ;});
+ return ACQ.promise;
+}
+window.__acquisition={state:ACQ,ensure:acqEnsure,hydrate:acqHydrate,statusFromRecord:acqStatusFromRecord,badgeForRecord:acqBadgeForRecord,panelForRecord:acqPanelForRecord,reverifyDue:acqReverifyDue};
+
 function card(p){const st=rankOf(p);return `<div class="card tier-${p.ovr>=124?'legend':p.ovr>=122?'elite':p.ovr>=120?'gold':'silver'}${MAX?' max':''}" onclick="detail(${p.id})"><div class="card-head">${avatar(p,'av-md')}<div><span class="ovr">${st.rank?p.ovr+'<span class="arrow"> → </span>'+(p.ovr+st.rank):p.ovr}</span> ${posBadge(p.pos)}
 <div class="name" style="margin:4px 0 0">${esc(p.name)}</div></div></div>${SIX(p).map(x=>bar(x[0],x[1])).join('')}
-<span class="tag ${p.f2p?'':'paid'}">${p.f2p?'F2P / SHARDS':'PREMIUM'}</span>${p.shard?' <span class="tag shard">🪙 '+p.shard.toLocaleString()+' shards</span>':''}${p.det?' <span class="tag det">FULL STATS</span>':''}${p.nat?' <span class="tag">🌍 '+esc(p.nat)+'</span>':''}${p.prog?' <span class="tag paid">'+esc(p.prog)+'</span>':''}${st.rank===6&&st.train===30?' <span class="rankbadge">RANK 6 • LV30</span>':''}<br><button class="maxchip" aria-label="Open player at Rank 6 plus Level 30" onclick="openMaxed(${p.id},event)" title="Open at Rank 6 + Lv30, skill points unspent">⚡ MAX</button><a class="profchip" href="#/player/${p.stable_id}" onclick="event.stopPropagation()" aria-label="Open full profile of ${esc(p.name)}">👤 Profile</a></div>`}
+${acqSlot('card',p.stable_id)}${p.shard?' <span class="tag shard">🪙 '+p.shard.toLocaleString()+' shards</span>':''}${p.det?' <span class="tag det">FULL STATS</span>':''}${p.nat?' <span class="tag">🌍 '+esc(p.nat)+'</span>':''}${p.prog?' <span class="tag paid">'+esc(p.prog)+'</span>':''}${st.rank===6&&st.train===30?' <span class="rankbadge">RANK 6 • LV30</span>':''}<br><button class="maxchip" aria-label="Open player at Rank 6 plus Level 30" onclick="openMaxed(${p.id},event)" title="Open at Rank 6 + Lv30, skill points unspent">⚡ MAX</button><a class="profchip" href="#/player/${p.stable_id}" onclick="event.stopPropagation()" aria-label="Open full profile of ${esc(p.name)}">👤 Profile</a></div>`}
 let f2p=false,shown=120;const posSel=document.getElementById('pos');
 [...new Set(P.map(p=>p.pos))].sort().forEach(p=>{let o=document.createElement('option');o.value=o.textContent=p;posSel.appendChild(o)});
 function render(reset){if(reset)shown=120;
  let q=normName(document.getElementById('q').value.trim()),pos=posSel.value,sort=document.getElementById('sort').value;
  let mo=+document.getElementById('minOvr').value,mp=+document.getElementById('minPac').value,ms=+document.getElementById('maxShards').value;let nat=document.getElementById('nationSel').value,prog=document.getElementById('progSel').value,msm=+document.getElementById('minSm').value,mwf=+document.getElementById('minWf').value;let list=P.filter(p=>(!q||p._n.includes(q)||q.split(/\s+/).every(t=>p._n.includes(t)))&&(!pos||p.pos===pos)&&(!f2p||p.f2p)&&p.ovr>=mo&&p.pac>=mp&&(!ms||(p.shard&&p.shard<=ms))&&(!nat||p.nat===nat)&&(!prog||p.prog===prog)&&(!msm||(p.sm||0)>=msm)&&(!mwf||(p.wf||0)>=mwf)).sort((a,b)=>sort==='value'?((b.shard?b.ovr*1000/b.shard:0)-(a.shard?a.ovr*1000/a.shard:0)):(b[sort]-a[sort]||b.ovr-a.ovr));
  document.getElementById('count').textContent=list.length+' players found — showing '+Math.min(shown,list.length)+' • tap a card for full stats';
- document.getElementById('grid').innerHTML=list.slice(0,shown).map(card).join('')||'<p>No players found.</p>';
+ document.getElementById('grid').innerHTML=list.slice(0,shown).map(card).join('')||'<p>No players found.</p>';acqHydrate(document.getElementById('grid'));
  document.getElementById('more').style.display=list.length>shown?'inline-block':'none';}
 ['q','pos','sort','minOvr','minPac','maxShards','nationSel','progSel','minSm','minWf'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{document.getElementById('ovrVal').textContent=document.getElementById('minOvr').value;document.getElementById('pacVal').textContent=document.getElementById('minPac').value;render(true)}));document.getElementById('clearAdv').onclick=()=>{document.getElementById('minOvr').value=100;document.getElementById('minPac').value=0;document.getElementById('maxShards').value=0;document.getElementById('ovrVal').textContent=100;document.getElementById('pacVal').textContent=0;render(true)};
 document.getElementById('f2pBtn').onclick=e=>{f2p=!f2p;e.target.textContent='F2P only: '+(f2p?'ON':'OFF');render(true)};
 document.getElementById('more').onclick=()=>{shown+=120;render(false)};
+/* Acquisition badges: lazy-load once when database grid approaches viewport */
+(function(){var g=document.getElementById('grid');if(!g)return;
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();acqEnsure();}},{rootMargin:'400px 0px'});io.observe(g);}
+ else if(window.requestIdleCallback)requestIdleCallback(function(){acqEnsure();},{timeout:2000});
+ else setTimeout(acqEnsure,1200);})();
 /* nav */
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
@@ -1396,7 +1530,7 @@ function detail(id){const p=P[id];const st=rankOf(p);if(MAX&&st.rank===0&&st.tra
     <div class="god-chips">${posBadge(p.pos)}
      ${p.nat?`<span class="god-chip">🌍 ${esc(p.nat)}</span>`:''}
      ${p.club?`<span class="god-chip">🏟️ ${esc(p.club)}</span>`:''}
-     <span class="god-chip ${p.f2p?'green':'gold'}">${p.f2p?'💎 F2P / SHARDS':'👑 PREMIUM'}</span>
+     ${acqSlot('chip',p.stable_id)}
      ${p.shard?`<span class="god-chip gold">🪙 ${p.shard.toLocaleString()} shards</span>`:''}
      ${st.rank===6&&st.train===30?'<span class="god-chip gold">⭐ RANK 6 • LV30 MAX</span>':st.rank?`<span class="god-chip gold">RANK ${st.rank} • LV${st.train}</span>`:''}
     </div></div>
@@ -1415,7 +1549,7 @@ function detail(id){const p=P[id];const st=rankOf(p);if(MAX&&st.rank===0&&st.tra
   <div class="god-btns"><a class="profchip" style="margin:0" href="#/player/${p.stable_id}" onclick="closeDetail()">👤 Open full profile</a><button class="gold" onclick="sendCompare(${p.id})">⚖️ Compare this player</button>
   <button class="ghost" onclick="closeDetail()">Close</button></div>
  </div>`;
- modal.classList.add('open');
+ modal.classList.add('open');acqEnsure().then(()=>acqHydrate(sheet));acqHydrate(sheet);
  if(wasOpen)modal.scrollTop=scrollY;
  if(!wasOpen||_lastDetailId!==id||_maxFlash===id){
   sheet.querySelectorAll('[data-cu]').forEach(el=>{const target=+el.dataset.cu,t0=performance.now();
@@ -2671,7 +2805,7 @@ function renderProfile(p,scrollTop){
       ${p.nat?`<span class="god-chip">🌍 ${esc(p.nat)}</span>`:''}
       ${p.club?`<span class="god-chip">🏟️ ${esc(p.club)}</span>`:''}
       ${p.prog?`<span class="god-chip">🎴 ${esc(p.prog)}</span>`:''}
-      <span class="god-chip ${p.f2p?'green':'gold'}">${p.f2p?'💎 F2P / SHARDS':'👑 PREMIUM'}</span>
+      ${acqSlot('chip',p.stable_id)}
       ${p.shard?`<span class="god-chip gold">🪙 ${p.shard.toLocaleString()} shards</span>`:''}
       ${st.rank===6&&st.train===30?'<span class="god-chip gold">⭐ RANK 6 • LV30 MAX</span>':st.rank?`<span class="god-chip gold">RANK ${st.rank} • LV${st.train}</span>`:''}
      </div></div>
@@ -2691,6 +2825,7 @@ function renderProfile(p,scrollTop){
    <button onclick="pfAddToSquad(${p.id})">🧩 Add to Squad Builder</button>
    <button class="ghost" onclick="pfCompare(${p.id})">⚖️ Compare with another player</button></div>
   </div></div>`;
+ acqEnsure().then(()=>acqHydrate(document.getElementById('profileOut')));acqHydrate(document.getElementById('profileOut'));
  if(scrollTop!==false)scrollTo(0,0);}
 function renderNotFound(token){
  state.active=true;state.id=null;
@@ -2942,7 +3077,7 @@ renderHero();
    +'<div class="meta-main"><h3 class="meta-name"><a href="'+esc(route)+'">'+esc(p.name)+'</a></h3>'
    +'<p class="meta-sub">'+p.ovr+' OVR · '+esc(p.position)+(p.context&&p.context.program?' · '+esc(p.context.program):'')+'</p>'
    +'<p class="meta-why">'+esc(whyLine(p,mode))+'</p>'+alt
-   +'<div class="meta-tags">'+categoryBadge(p,category||state.category)+'<span class="meta-tag '+(p.confidence==='EXACT'?'exact':'prov')+'">'+esc(p.confidence)+'</span>'+tags+'</div></div>'
+   +'<div class="meta-tags">'+categoryBadge(p,category||state.category)+'<span class="meta-tag '+(p.confidence==='EXACT'?'exact':'prov')+'">'+esc(p.confidence)+'</span>'+(window.__acquisition?'<span class="acq-slot" data-acq-kind="badge" data-acq-id="'+esc(p.id)+'"></span>':'')+tags+'</div></div>'
    +'<div class="meta-score"><span class="meta-rating">'+Number(p.meta_rating).toFixed(1)+'</span><span class="meta-tier">'+esc(p.tier)+'</span></div></article>';
  }
  function currentList(){
