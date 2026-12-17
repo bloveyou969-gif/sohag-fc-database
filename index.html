@@ -53,11 +53,90 @@ td .avatar{margin-right:8px}
 .pips{letter-spacing:3px;color:#ffc440;font-size:17px}.boost{color:#7dff9a;font-weight:900}
 .skillrow button{width:36px;height:36px;padding:0;font-size:19px;border-radius:9px}
 .skillrow button:disabled{opacity:.3;cursor:not-allowed}.locked{opacity:.55}
+
+/* ===== LEGENDARY HEADER ===== */
+:root{--gold:#ffc440;--gold2:#ff8c1a;--blue:#2e9bff;--ink:#050a20}
+.hero{position:relative;overflow:hidden;text-align:center;padding:54px 18px 40px;
+ background:
+  radial-gradient(900px 420px at 50% -120px,rgba(46,155,255,.35),transparent 60%),
+  radial-gradient(700px 380px at 85% 110%,rgba(255,140,26,.22),transparent 60%),
+  radial-gradient(600px 340px at 10% 100%,rgba(255,196,64,.16),transparent 60%),
+  linear-gradient(180deg,#02061a 0%,#071233 55%,#0a1c52 100%)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+ background:
+  radial-gradient(circle at 50% 118%,transparent 0 300px,rgba(127,208,255,.20) 301px 302px,transparent 303px),
+  linear-gradient(90deg,transparent 49.9%,rgba(127,208,255,.14) 50%,transparent 50.1%)}
+.hero:after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-50%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,215,120,.14),transparent);
+ animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%{left:-50%}55%,100%{left:115%}}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:980px;margin:auto}
+.livebadge{display:inline-flex;align-items:center;gap:8px;background:rgba(10,23,61,.65);border:1px solid rgba(255,196,64,.55);
+ color:#ffe9a8;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:800;letter-spacing:1.5px;backdrop-filter:blur(8px)}
+.livebadge i{width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 0 rgba(255,59,48,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+.shield{width:86px;height:86px;margin:20px auto 6px;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(160deg,#ffe27a,#ffc440 45%,#b8860b);color:#231600;font-weight:1000;font-size:21px;letter-spacing:.5px;
+ clip-path:polygon(50% 0,100% 14%,100% 58%,50% 100%,0 58%,0 14%);filter:drop-shadow(0 10px 24px rgba(255,180,0,.45))}
+.hero h1{margin:10px 0 4px;font-size:clamp(40px,8.5vw,84px);line-height:1.02;font-weight:1000;letter-spacing:2px;
+ background:linear-gradient(180deg,#fff6d8 0%,#ffe27a 30%,#ffc440 52%,#c98a12 72%,#ffe9a8 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 4px 18px rgba(255,170,0,.35))}
+.hero .sub{font-size:clamp(15px,2.6vw,21px);color:#d7e6ff;font-weight:600;letter-spacing:.4px;margin:8px 0 4px}
+.hero .by{display:inline-block;margin-top:10px;color:#10163a;background:linear-gradient(90deg,#ffc440,#ff8c1a);
+ font-weight:900;border-radius:999px;padding:7px 18px;letter-spacing:1px;font-size:14px;box-shadow:0 8px 22px rgba(255,150,0,.4)}
+.hero-search{margin:28px auto 0;max-width:720px;display:flex;align-items:center;gap:10px;
+ background:rgba(8,18,48,.72);border:2px solid rgba(255,196,64,.75);border-radius:999px;padding:8px 10px 8px 22px;
+ backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 4px rgba(255,196,64,.10)}
+.hero-search span{font-size:20px}
+.hero-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:18px;padding:10px 2px}
+.hero-search input::placeholder{color:#9db8e8}
+.hero-search button{border-radius:999px;padding:12px 24px;background:linear-gradient(90deg,#ffc440,#ff8c1a);color:#231600;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:16px}
+.chips button{background:rgba(18,36,92,.75);color:#d7e6ff;border:1px solid rgba(127,208,255,.45);border-radius:999px;
+ padding:9px 16px;font-size:14px;backdrop-filter:blur(6px)}
+.chips button:hover{border-color:var(--gold);color:#ffe9a8}
+.statbar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:880px;margin:30px auto 0}
+.stat{background:rgba(10,23,61,.58);border:1px solid rgba(255,196,64,.4);border-radius:16px;padding:16px 8px;backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:clamp(20px,4vw,32px);color:var(--gold);font-weight:1000}
+.stat small{color:#bcd2ff;font-weight:700;letter-spacing:.6px;font-size:12px;text-transform:uppercase}
+@media(max-width:640px){.statbar{grid-template-columns:repeat(2,1fr)}.hero{padding-top:38px}}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+ padding:10px 14px;background:rgba(4,9,30,.88);backdrop-filter:blur(14px);border-bottom:2px solid rgba(255,196,64,.55);
+ box-shadow:0 10px 30px rgba(0,0,0,.5)}
+nav .logo{display:flex;align-items:center;gap:10px;margin-right:auto;color:#fff;font-weight:1000;letter-spacing:1px}
+nav .logo i{width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#231600;
+ background:linear-gradient(160deg,#ffe27a,#ffc440 50%,#b8860b);clip-path:polygon(50% 0,100% 14%,100% 58%,50% 100%,0 58%,0 14%)}
+nav button{background:transparent;color:#d7e6ff;border:1px solid transparent;border-radius:999px;padding:10px 16px}
+nav button:hover{border-color:rgba(255,196,64,.6);color:#ffe9a8}
+nav button.on{background:linear-gradient(90deg,#ffc440,#ff8c1a);color:#231600;box-shadow:0 6px 18px rgba(255,150,0,.4)}
+#maxBtn{border:2px solid #ff8c1a;color:#ffb35c;background:rgba(60,30,0,.45)}
+@media(max-width:760px){nav .logo{width:100%;justify-content:center;margin:0 0 4px}nav button{padding:9px 12px;font-size:14px}}
 </style></head><body>
-<header><h1>⚽ SOHAG FC DATABASE</h1><p>FC Mobile players • full stats • compare • squad builder — by Sohag Gaming 360</p></header>
+<header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
+<div class="livebadge"><i></i>LIVE &bull; UPDATED 17 DEC 2026</div>
+<div class="shield">S360</div>
+<h1>SOHAG FC<br>DATABASE</h1>
+<p class="sub">Every top FC Mobile card. Full stats. Rank 6 + Lv30 simulator. Squad builder.</p>
+<span class="by">&#9733; BY SOHAG GAMING 360 &#9733;</span>
+<div class="hero-search"><span>&#128269;</span><input id="heroQ" type="search" placeholder="Search 2,371 players&hellip; e.g. Rib&eacute;ry, Mbapp&eacute;, Varane" aria-label="Search players"><button id="heroGo">Search</button></div>
+<div class="chips">
+<button data-chip="lw">Top LW</button><button data-chip="f2p">F2P picks</button>
+<button data-chip="ww">Winter Wonders</button><button data-chip="codes">Redeem codes</button>
+<button data-chip="squad">Build my squad</button>
+</div>
+<div class="statbar">
+<div class="stat"><b>2,371</b><small>Player cards</small></div>
+<div class="stat"><b>240</b><small>Per position</small></div>
+<div class="stat"><b>Rank 6</b><small>+ Lv30 simulator</small></div>
+<div class="stat"><b>F2P</b><small>Shard costs</small></div>
+</div>
+</div></header>
 <nav>
+<span class="logo"><i>S360</i>SOHAG FC DATABASE</span>
 <button data-sec="players" class="on">Players</button><button data-sec="top10">Top 10</button>
-<button data-sec="compare">Compare</button><button data-sec="squad">Squad Builder</button><button data-sec="codes">🎟️ Codes</button><button data-sec="events">📅 Events</button><button id="maxBtn">⭐ MAX (Rank 6 + Lv30): OFF</button>
+<button data-sec="compare">Compare</button><button data-sec="squad">Squad Builder</button><button data-sec="codes">&#127903;&#65039; Codes</button><button data-sec="events">&#128197; Events</button><button id="maxBtn">&#11088; MAX (Rank 6 + Lv30): OFF</button>
 </nav>
 <div class="wrap">
 <section id="sec-players" class="on">
@@ -303,4 +382,28 @@ document.getElementById('dlSquad').onclick=()=>{
  const a=document.createElement('a');a.download='sohag-fc-squad.png';a.href=c.toDataURL('image/png');a.click();};
 drawSquad();render(true);
 document.getElementById('about').textContent='Unofficial fan database by Sohag Gaming 360. '+P.length+' top cards across all positions with full stats for top cards, updated 17 Dec 2026 with Winter Wonders + Shape Shifters Week 2 cards. Shard costs checked 17 Dec and may change. MAX mode is an estimate: Rank 6 = +6 OVR, Training Lv30 stats estimated at base x1.20 (capped 199) from in-game examples; Skill Points simulator in each player detail view applies published +5 (normal) / +10 (advanced) boosts at Rank 6 — check in-game for exact numbers. Shard costs change — always check the in-game exchange before committing. Not affiliated with EA SPORTS.';
-</script></body></html>
+</script>
+<script>
+(function(){
+ var c=document.getElementById('stars');if(c){var x=c.getContext('2d'),W,H,pts=[];
+  function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
+   pts=Array.from({length:Math.min(110,W/9)},function(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.4,s:Math.random()*.35+.08,o:Math.random()*.7+.25}})}
+  rs();addEventListener('resize',rs);
+  (function loop(){x.clearRect(0,0,W,H);pts.forEach(function(p){p.y-=p.s;if(p.y<-3){p.y=H+3;p.x=Math.random()*W}
+   x.globalAlpha=p.o;x.fillStyle='#ffd97a';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
+   x.globalAlpha=1;requestAnimationFrame(loop)})();}
+ function go(sec){var b=document.querySelector('nav button[data-sec="'+sec+'"]');if(b)b.click();
+  document.querySelector('.wrap').scrollIntoView({behavior:'smooth'})}
+ var hq=document.getElementById('heroQ'),q=document.getElementById('q');
+ function search(){if(q){q.value=hq.value;q.dispatchEvent(new Event('input',{bubbles:true}))}go('players')}
+ document.getElementById('heroGo').onclick=search;
+ hq.addEventListener('keydown',function(e){if(e.key==='Enter')search()});
+ hq.addEventListener('input',function(){if(q){q.value=hq.value;q.dispatchEvent(new Event('input',{bubbles:true}))}});
+ document.querySelectorAll('[data-chip]').forEach(function(b){b.onclick=function(){
+  var k=b.dataset.chip,pos=document.getElementById('pos'),f=document.getElementById('f2pBtn');
+  if(k==='lw'){go('players');if(pos){pos.value='LW';pos.dispatchEvent(new Event('input',{bubbles:true}))}}
+  else if(k==='f2p'){go('players');if(f&&/OFF/.test(f.textContent))f.click()}
+  else if(k==='ww')go('events');else if(k==='codes')go('codes');else if(k==='squad')go('squad');}});
+})();
+</script>
+</body></html>
