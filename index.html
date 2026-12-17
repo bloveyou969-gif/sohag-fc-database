@@ -579,6 +579,56 @@ table td,table th{padding:10px 8px}
 .pf-sug a{display:flex;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid var(--border-soft);color:var(--text);text-decoration:none;min-height:44px}
 .fav-strip:empty{display:none}
 @media(max-width:640px){.prof-body{padding:12px}.prof-actions button,.prof-actions a{flex:1 1 42%;justify-content:center}.prof-disc{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
+
+/* ===== Phase 6 Stage A: multi-player comparison ===== */
+.cmp6-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0}
+.cmp6-slots.n2{grid-template-columns:repeat(2,1fr)}
+.cmp6-slots.n3{grid-template-columns:repeat(3,1fr)}
+.cmp6-slot{background:linear-gradient(160deg,#162c6e,#081638 60%);border:2px solid var(--gold-deep);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:14px;min-width:0}
+.cmp6-slot.empty{border-style:dashed}
+.cmp6-slot-head{display:flex;align-items:center;gap:10px;min-height:58px}
+.cmp6-slot-head .nm{font-size:19px;font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+.cmp6-ovr{font-size:30px;font-weight:900;color:var(--gold);line-height:1}
+.cmp6-ovr small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.cmp6-pick{position:relative;margin:10px 0}
+.cmp6-pick input{width:100%;min-width:0;min-height:44px}
+.cmp6-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--surface);border:1px solid var(--gold-deep);border-radius:var(--radius-sm);box-shadow:var(--shadow-pop);overflow:hidden;display:none;max-height:340px;overflow-y:auto}
+.cmp6-sug.open{display:block}
+.cmp6-sug button{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:8px 10px;background:transparent;color:var(--text);text-align:left;border-bottom:1px solid var(--border-soft);border-radius:0}
+.cmp6-sug button:hover{background:linear-gradient(90deg,rgba(255,196,64,.22),rgba(46,155,255,.16))}
+.cmp6-sug .sid{display:block;font-size:11px;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+.cmp6-sug .so{margin-left:auto;color:var(--gold);font-weight:900}
+.cmp6-msg{font-size:13px;color:#ffb3a7;min-height:18px;margin:4px 0}
+.cmp6-badge{display:inline-block;border-radius:var(--radius-pill);padding:2px 9px;font-size:11px;font-weight:900;letter-spacing:.04em}
+.cmp6-badge.exact{background:#0d5c3f;color:#b9ffd9}
+.cmp6-badge.est{background:#5c4a0d;color:#ffe9a8}
+.cmp6-badge.prov{background:#5c2a0d;color:#ffd9b9}
+.cmp6-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cmp6-actions button,.cmp6-actions a{min-height:44px;display:inline-flex;align-items:center;padding:10px 13px}
+.cmp6-actions a{border-radius:var(--radius-xs);background:var(--surface-2);color:var(--gold-soft);font-weight:800;text-decoration:none}
+.cmp6-slot .rankseg button{min-width:40px;min-height:44px;padding:10px 0}
+.cmp6-train{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.cmp6-train input[type=range]{flex:1;min-width:110px;min-height:44px}
+.cmp6-train button{min-width:44px;min-height:44px}
+.cmp6-skills{margin-top:10px}
+.cmp6-skills summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:900;color:var(--gold-soft)}
+.cmp6-skills .skillgrid{grid-template-columns:1fr}
+.cmp6-skills .sk-btns button{width:44px;height:44px;min-height:44px}
+.cmp6-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--border-soft);border-radius:var(--radius-sm)}
+.cmp6-table-wrap table{min-width:560px}
+.cmp6-table-wrap th,.cmp6-table-wrap td{min-width:110px;vertical-align:middle}
+.cmp6-table-wrap th:first-child,.cmp6-table-wrap td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);min-width:150px;font-weight:800}
+.cmp6-table-wrap td.win{background:rgba(13,92,63,.35)}
+.cmp6-table-wrap td.tie{background:rgba(255,196,64,.14)}
+.cmp6-val{font-size:19px;font-weight:900}
+.cmp6-delta{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.cmp6-bar{display:block;height:6px;background:#1b2f66;border-radius:99px;overflow:hidden;margin-top:5px}
+.cmp6-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold))}
+.cmp6-group-head td{background:linear-gradient(90deg,rgba(255,196,64,.20),rgba(46,155,255,.12));color:#fff;font-weight:900}
+@media(max-width:900px){.cmp6-slots,.cmp6-slots.n3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.cmp6-slots,.cmp6-slots.n2,.cmp6-slots.n3{grid-template-columns:1fr}
+ .cmp6-table-wrap table{display:table;min-width:520px}
+ .cmp6-actions button,.cmp6-actions a{flex:1 1 42%;justify-content:center}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
 <div class="livebadge"><i></i>LIVE &bull; UPDATED 17 DEC 2026</div>
@@ -626,8 +676,12 @@ table td,table th{padding:10px 8px}
 </section>
 <section id="sec-top10"><h2>🏆 Top 10</h2><div class="tabs" id="topTabs"></div><div id="topList"></div></section>
 <section id="sec-compare"><h2>⚖️ Player Compare</h2>
-<div class="controls"><input id="cmpA" placeholder="Player 1 name…" list="names"><input id="cmpB" placeholder="Player 2 name…" list="names">
-<datalist id="names"></datalist><button id="cmpGo">Compare</button></div><div id="cmpOut"></div></section>
+<p class="note">Compare up to 4 cards side by side. Each player has independent rank, training and skill points — compare settings never change your squad or profile simulator.</p>
+<div class="controls"><button id="cmpAddBtn" class="ghost" onclick="cmpAddSlot()">＋ Add player (max 4)</button>
+<button class="ghost" onclick="cmpMaxAll()">⚡ MAX all</button>
+<button class="ghost" onclick="cmpResetAll()">↺ Reset all upgrades</button>
+<button id="cmpGo" onclick="renderCompare()">Compare</button></div>
+<datalist id="names"></datalist><div id="cmpSlots" class="cmp6-slots n2"></div><div id="cmpOut"></div></section>
 <section id="sec-squad"><h2>🧩 Squad Builder</h2>
 <div class="controls"><select id="formation" aria-label="Formation"><option>4-3-3</option><option>4-2-1-3</option><option>4-2-3-1</option><option>4-1-2-1-2</option><option>3-5-2</option><option>5-3-2</option><option>4-4-2</option></select>
 <button id="autoFill" class="ghost">Auto-fill best XI</button><button id="undoSquad" class="ghost" disabled aria-label="Undo squad change">↩ Undo</button><button id="redoSquad" class="ghost" disabled aria-label="Redo squad change">↪ Redo</button><button id="clearSquad" class="ghost">Clear</button><button id="dlSquad">⬇ Download squad image</button><span class="note" id="teamOvr"></span></div>
@@ -930,7 +984,7 @@ function detail(id){const p=P[id];const st=rankOf(p);if(MAX&&st.rank===0&&st.tra
    return `<i style="--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-60}px"></i>`}).join('');
   sheet.style.position='relative';sheet.appendChild(burst);setTimeout(()=>burst.remove(),1100);
  },80);}}
-function sendCompare(id){document.getElementById('cmpA').value=P[id].name+' '+P[id].ovr+' '+P[id].pos;
+function sendCompare(id){cmpPrefill(id);
  modal.classList.remove('open');document.querySelector('[data-sec=compare]').click();}
 /* top 10 */
 const topTabs=document.getElementById('topTabs');
@@ -941,20 +995,205 @@ function showTop(t){let list=P.filter(p=>t==='F2P'?p.f2p:p.pos===t).sort((a,b)=>
  document.getElementById('topList').innerHTML='<table><tr><th>#</th><th>Player</th><th>Pos</th><th>OVR</th><th>PAC</th><th>SHO</th><th>DRI</th></tr>'+
  list.map((p,i)=>`<tr onclick="detail(${p.id})" style="cursor:pointer"><td>${i+1}</td><td>${avatar(p,'av-sm')}<b>${esc(p.name)}</b> <a class="prof-link" href="#/player/${p.stable_id}" onclick="event.stopPropagation()" aria-label="Open full profile of ${esc(p.name)}">👤</a></td><td>${posBadge(p.pos)}</td><td class="win">${MAX?p.ovr+' → '+OV(p):p.ovr}</td><td>${M(p.pac)}</td><td>${M(p.sho)}</td><td>${M(p.dri)}</td></tr>`).join('')+'</table>';}
 showTop('F2P');
-/* compare */
-document.getElementById('names').innerHTML=[...P].sort((a,b)=>b.ovr-a.ovr).slice(0,400)
- .map(p=>`<option value="${esc(p.name)} ${p.ovr} ${p.pos}">`).join('');
-function findPlayer(s){s=s.trim().toLowerCase();if(!s)return null;
- return P.find(p=>(p.name+' '+p.ovr+' '+p.pos).toLowerCase()===s)||
-        P.filter(p=>p.name.toLowerCase().includes(s)).sort((a,b)=>b.ovr-a.ovr)[0]||null;}
-document.getElementById('cmpGo').onclick=()=>{
- const a=findPlayer(document.getElementById('cmpA').value),b=findPlayer(document.getElementById('cmpB').value);
- const out=document.getElementById('cmpOut');
- if(!a||!b){out.innerHTML='<p class="note">Pick two players first.</p>';return;}
- const rows=[['OVR','ovr'],['PAC','pac'],['SHO','sho'],['PAS','pas'],['DRI','dri'],['DEF','def'],['PHY','phy']];
- out.innerHTML=`<div class="cmp">${[a,b].map(p=>card(p)).join('')}</div><table style="margin-top:14px">
- <tr><th>Stat</th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr>`+
- rows.map(r=>{const va=r[1]==='ovr'?OV(a):boostedMain(a,r[1]),vb=r[1]==='ovr'?OV(b):boostedMain(b,r[1]);return `<tr><td>${r[0]}</td><td class="${va>vb?'win':''}">${va}</td><td class="${vb>va?'win':''}">${vb}</td></tr>`}).join('')+'</table>';};
+/* compare — Phase 6 Stage A: core multi-player comparison (up to 4).
+   Independent per-entry state {stable_id,rank,train,skills[6]}; reuses
+   skillBoostsAlloc/treeOf/REC_ADV and the detail training factor. Compare
+   state never touches squad slots or profile/modal RANKST/SP. Global MAX
+   does not override compare entries. No radar/battle/share routes (later stages). */
+/*CMP6-PURE-START*/
+const cmpNewEntry=stable_id=>({stable_id:stable_id||null,rank:0,train:0,skills:[0,0,0,0,0,0]});
+const cmpCanAdd=entries=>entries.length<4;
+const cmpCanRemove=entries=>entries.length>2;
+function cmpResolve(list,raw){
+ const s=String(raw||'').trim();if(!s)return{none:true};
+ const byId=list.find(p=>p.stable_id===s);if(byId)return{player:byId};
+ const low=s.toLowerCase();
+ const legacy=s.match(/^(.+?)\s+(\d{2,3})\s+([A-Za-z]{2,3})$/);
+ let matches;
+ if(legacy){const nm=legacy[1].trim().toLowerCase(),ov=+legacy[2],pos=legacy[3].toUpperCase();
+  matches=list.filter(p=>p.name.toLowerCase()===nm&&p.ovr===ov&&p.pos===pos);}
+ else{matches=list.filter(p=>p.name.toLowerCase()===low);
+  if(!matches.length)matches=list.filter(p=>p.name.toLowerCase().includes(low));}
+ if(matches.length===1)return{player:matches[0]};
+ if(matches.length>1)return{ambiguous:matches.slice().sort((a,b)=>b.ovr-a.ovr||a.id-b.id)};
+ return{none:true};}
+function cmpWinners(values,opts){
+ opts=opts||{};const comparable=opts.comparable!==false;
+ const nums=values.filter(v=>typeof v==='number'&&isFinite(v));
+ if(!comparable||!nums.length)return{winners:[],tie:false,max:null,provisional:!!opts.provisional,comparable};
+ const max=Math.max(...nums);
+ const winners=values.map((v,i)=>v===max?i:-1).filter(i=>i>=0);
+ return{winners,tie:winners.length>1,max,provisional:!!opts.provisional,comparable};}
+const cmpMixedGK=players=>players.some(p=>p.pos==='GK')&&players.some(p=>p.pos!=='GK');
+const cmpProvisional=exactFlags=>exactFlags.some(Boolean)&&exactFlags.some(f=>!f);
+function cmpTrimSkills(e){let a=e.skills,used=a.reduce((x,y)=>x+y,0);
+ while(used>e.rank){for(let i=a.length-1;i>=0;i--){if(a[i]>0){a[i]--;used--;break;}}}
+ if(a[0]<2)e.skills=a.map((v,i)=>i===0?v:0);return e;}
+function cmpSetRankEntry(e,r){e.rank=Math.max(0,Math.min(6,+r||0));
+ if(e.train>e.rank*5&&e.rank<6)e.train=e.rank*5;return cmpTrimSkills(e);}
+function cmpSkillChange(e,idx,d,maxLv){const a=e.skills,used=a.reduce((x,y)=>x+y,0);
+ if(d>0){if(used>=e.rank||a[idx]>=maxLv||(idx>0&&a[0]<2))return false;}
+ else{if(a[idx]<=0||(idx===0&&a[0]<=2&&a.slice(1).some(x=>x>0)))return false;}
+ a[idx]+=d;return true;}
+const cmpResetEntryState=e=>{e.rank=0;e.train=0;e.skills=[0,0,0,0,0,0];return e;};
+const cmpMaxEntryState=e=>{e.rank=6;e.train=30;return e;};
+const cmpOvrValue=(ovr,rank)=>ovr+rank;
+const cmpMainValue=(base,train,boost)=>Math.min(199,Math.round(base*(1+0.2*train/30))+(boost||0));
+/*CMP6-PURE-END*/
+let cmpEntries=[cmpNewEntry(),cmpNewEntry()];
+let cmpOpenSkills=new Set();
+function cmpToggleSkills(i){cmpOpenSkills.has(i)?cmpOpenSkills.delete(i):cmpOpenSkills.add(i);}
+let _cmpByStable=null,_cmpByStableSrc=null;
+function cmpByStable(){if(_cmpByStableSrc!==P){_cmpByStable={};P.forEach(p=>{if(p.stable_id)_cmpByStable[p.stable_id]=p});_cmpByStableSrc=P;}return _cmpByStable;}
+const cmpPlayer=e=>e&&e.stable_id?cmpByStable()[e.stable_id]||null:null;
+const cmpFilled=()=>cmpEntries.map((e,i)=>({e,i,p:cmpPlayer(e)})).filter(x=>x.p);
+function findPlayer(s){const r=cmpResolve(P,s);return r.player||(r.ambiguous?r.ambiguous[0]:null);}
+function cmpPrefill(id){const p=P[id];if(!p)return;
+ if(cmpEntries.some(e=>e.stable_id===p.stable_id))return;
+ let i=cmpEntries.findIndex(e=>!e.stable_id);
+ if(i<0&&cmpCanAdd(cmpEntries)){cmpEntries.push(cmpNewEntry());i=cmpEntries.length-1;}
+ if(i<0)i=0; /* full: replace first slot (documented) */
+ cmpEntries[i]=cmpNewEntry(p.stable_id);renderCompare();}
+window.cmpPrefill=cmpPrefill;
+function cmpAddSlot(){if(!cmpCanAdd(cmpEntries))return;cmpEntries.push(cmpNewEntry());cmpOpenSkills.clear();renderCompare();}
+function cmpRemoveSlot(i){if(!cmpCanRemove(cmpEntries))return;cmpEntries.splice(i,1);cmpOpenSkills.clear();renderCompare();}
+function cmpClearEntry(i){cmpEntries[i]=cmpNewEntry();renderCompare();}
+function cmpChoose(i,stable_id){cmpEntries[i]=cmpNewEntry(stable_id);renderCompare();}
+function cmpPickInput(i,el){const box=document.getElementById('cmpSug'+i);if(!box)return;
+ const q=el.value.trim();if(!q){box.className='cmp6-sug';box.innerHTML='';return;}
+ let rows=[];try{rows=suggestMatches(q,12).rows;}catch(e){rows=[];}
+ if(!rows.length){const r=cmpResolve(P,q);rows=r.ambiguous?r.ambiguous.slice(0,12):(r.player?[r.player]:[]);}
+ box.innerHTML=rows.length?rows.map(p=>`<button type="button" onmousedown="event.preventDefault();cmpChoose(${i},'${p.stable_id}')" onclick="cmpChoose(${i},'${p.stable_id}')">${avatar(p,'av-xs')}<span><b>${esc(p.name)}</b> ${posBadge(p.pos)}<span class="sid">${esc(p.stable_id)}</span></span><span class="so">${p.ovr}</span></button>`).join('')
+  :'<div class="note" style="padding:12px">No players match — try another spelling</div>';
+ box.className='cmp6-sug open';}
+function cmpInputCommit(i,el){const r=cmpResolve(P,el.value);const msg=document.getElementById('cmpMsg'+i);
+ if(r.player){cmpChoose(i,r.player.stable_id);return;}
+ if(msg)msg.textContent=r.ambiguous?'Multiple cards match — pick the exact card from the suggestions below.':'Player not found — pick from the suggestions.';
+ cmpPickInput(i,el);}
+function cmpSetRank(i,r){cmpSetRankEntry(cmpEntries[i],r);renderCompare();}
+function cmpSetTrain(i,v){cmpEntries[i].train=Math.max(0,Math.min(30,+v||0));renderCompare();}
+function cmpTrainStep(i,d){cmpSetTrain(i,cmpEntries[i].train+d);}
+function cmpSkill(i,idx,d){const p=cmpPlayer(cmpEntries[i]);if(!p)return;
+ if(cmpSkillChange(cmpEntries[i],idx,d,treeOf(p.pos).skills[idx][2]))renderCompare();}
+function cmpRecommend(i){const e=cmpEntries[i],p=cmpPlayer(e);if(!p)return;
+ const a=[0,0,0,0,0,0];if(e.rank>=1)a[0]=1;if(e.rank>=2)a[0]=2;let left=e.rank-a[0];
+ (REC_ADV[p.pos]||REC_ADV.ST).forEach(ai=>{if(left>0&&a[1+ai]!==undefined){a[1+ai]=1;left--;}});
+ e.skills=a;renderCompare();}
+function cmpResetEntry(i){cmpResetEntryState(cmpEntries[i]);renderCompare();}
+function cmpMaxEntry(i){cmpMaxEntryState(cmpEntries[i]);renderCompare();}
+function cmpMaxAll(){cmpEntries.forEach(e=>{if(e.stable_id)cmpMaxEntryState(e)});renderCompare();}
+function cmpResetAll(){cmpEntries.forEach(e=>cmpResetEntryState(e));renderCompare();}
+const CMP_KEYS=['pac','sho','pas','dri','def','phy'];
+const CMP_LBL_OUT=['PAC','SHO','PAS','DRI','DEF','PHY'];
+const CMP_LBL_GK=['DIV','HAN','KIC','REF','SPD','POS'];
+function cmpMainVals(x){const sb=skillBoostsAlloc(x.p,x.e.skills);
+ return CMP_KEYS.map(k=>cmpMainValue(x.p[k],x.e.train,sb.main[k]||0));}
+function cmpDetVals(x){const sb=skillBoostsAlloc(x.p,x.e.skills);
+ const arr=x.p.det||estDet(x.p);
+ return arr.map((v,idx)=>v?cmpMainValue(v,x.e.train,sb.det[idx]||0):null);}
+function cmpSlotHtml(e,i){const p=cmpPlayer(e);
+ const inputId=i===0?' id="cmpA"':i===1?' id="cmpB"':'';
+ const pick=`<div class="cmp6-pick"><input${inputId} placeholder="Player ${i+1} name…" aria-label="Compare player ${i+1}" autocomplete="off"
+   value="${p?esc(p.name+' '+p.ovr+' '+p.pos):''}" oninput="cmpPickInput(${i},this)" onchange="cmpInputCommit(${i},this)"
+   onkeydown="if(event.key==='Enter'){event.preventDefault();cmpInputCommit(${i},this)}">
+  <div class="cmp6-sug" id="cmpSug${i}"></div></div><div class="cmp6-msg" id="cmpMsg${i}"></div>`;
+ if(!p)return `<div class="cmp6-slot empty"><div class="cmp6-slot-head"><div><div class="nm">Player ${i+1}</div>
+  <div class="note">Search and pick a card — duplicate cards are listed by stable ID.</div></div></div>${pick}
+  <div class="cmp6-actions">${cmpCanRemove(cmpEntries)?`<button class="ghost" onclick="cmpRemoveSlot(${i})">Remove slot</button>`:''}</div></div>`;
+ const t=treeOf(p.pos),used=e.skills.reduce((x,y)=>x+y,0);
+ const rankBtns=[0,1,2,3,4,5,6].map(r=>`<button class="${e.rank===r?'on':''}" onclick="cmpSetRank(${i},${r})" aria-label="Player ${i+1} rank ${r}">${r}</button>`).join('');
+ const cards=t.skills.map((sk,idx)=>{const un=idx===0||e.skills[0]>=2,adv=idx>0;
+  const canPlus=un&&used<e.rank&&e.skills[idx]<sk[2];
+  const canMinus=e.skills[idx]>0&&!(idx===0&&e.skills[0]<=2&&e.skills.slice(1).some(x=>x>0));
+  const attrs=sk[1].map(c=>ATTR[c]!==undefined?LABELS[ATTR[c]]:c.toUpperCase()).join(' • ');
+  return `<div class="skillcard${adv?' adv':''}${e.skills[idx]>0?' active':''}${un?'':' locked'}">
+   <div class="sk-name">${adv?'⭐ ':''}${sk[0]} <span class="note">LVL ${e.skills[idx]}/${sk[2]}</span></div>
+   <div class="sk-attrs">${un?attrs:'🔒 Unlocks after '+t.skills[0][0]+' reaches LVL 2'}<br><b style="color:#7dff9a">${adv?'+20 to each attribute':'+10 at LVL1 • +20 total at LVL2'}</b></div>
+   <div class="sk-foot"><span class="pips">${'●'.repeat(e.skills[idx])+'○'.repeat(sk[2]-e.skills[idx])}</span><span class="sk-btns">
+   <button ${canMinus?'':'disabled'} onclick="cmpSkill(${i},${idx},-1)" aria-label="Remove skill point">−</button>
+   <button ${canPlus?'':'disabled'} onclick="cmpSkill(${i},${idx},1)" aria-label="Add skill point">+</button></span></div></div>`;}).join('');
+ return `<div class="cmp6-slot"><div class="cmp6-slot-head">${avatar(p,'av-md')}
+  <div style="min-width:0"><div class="nm">${esc(p.name)}</div>
+  <div>${posBadge(p.pos)} <span class="cmp6-badge ${p.det?'exact':'est'}">${p.det?'EXACT STATS':'EST STATS'}</span></div>
+  <div class="note">${[p.nat,p.club,p.prog].filter(Boolean).map(esc).join(' • ')||esc(p.stable_id)}</div></div>
+  <div class="cmp6-ovr" style="margin-left:auto;text-align:right">${cmpOvrValue(p.ovr,e.rank)}<small>base ${p.ovr} • Rank ${e.rank}</small></div></div>
+  ${pick}
+  <p style="margin:8px 0 0"><b>Rank</b> <span class="note">Skill points ${used}/${e.rank} spent</span></p>
+  <div class="rankseg">${rankBtns}</div>
+  <div class="cmp6-train"><b>Training</b>
+   <button class="ghost" onclick="cmpTrainStep(${i},-1)" aria-label="Decrease training">−</button>
+   <input type="range" min="0" max="30" value="${e.train}" aria-label="Player ${i+1} training level"
+    oninput="document.getElementById('cmpTrainLbl${i}').textContent='Lv '+this.value"
+    onchange="cmpSetTrain(${i},this.value)">
+   <button class="ghost" onclick="cmpTrainStep(${i},1)" aria-label="Increase training">+</button>
+   <span class="trainlv" id="cmpTrainLbl${i}">Lv ${e.train}</span>
+   <span class="note">stats ×${(1+0.2*e.train/30).toFixed(2)} EST</span></div>
+  <details class="cmp6-skills"${cmpOpenSkills.has(i)?' open':''}><summary onclick="cmpToggleSkills(${i})">🎯 Skill points (${used}/${e.rank})</summary>
+   <div class="skillgrid">${cards}</div>
+   <div class="cmp6-actions"><button class="ghost" onclick="cmpRecommend(${i})">🎯 Recommended skills</button></div></details>
+  <div class="cmp6-actions">
+   <a href="#/player/${p.stable_id}">👤 Full profile</a>
+   <button class="ghost" onclick="cmpMaxEntry(${i})">⚡ MAX</button>
+   <button class="ghost" onclick="cmpResetEntry(${i})">↺ Reset</button>
+   <button class="ghost" onclick="cmpClearEntry(${i})">Clear</button>
+   ${cmpCanRemove(cmpEntries)?`<button class="ghost" onclick="cmpRemoveSlot(${i})">Remove slot</button>`:''}
+  </div></div>`;}
+function cmpHeadRow(filled){return '<tr><th>Stat</th>'+filled.map(x=>`<th>${avatar(x.p,'av-xs')} <a class="prof-link" href="#/player/${x.p.stable_id}">${esc(x.p.name)}</a><br>
+ ${posBadge(x.p.pos)} <span class="cmp6-badge ${x.p.det?'exact':'est'}">${x.p.det?'EXACT':'EST'}</span>
+ <span class="cmp6-delta">Rank ${x.e.rank} • Lv${x.e.train}</span></th>`).join('')+'</tr>';}
+function cmpRowHtml(label,values,win,fmt){const f=fmt||(v=>v===null||v===undefined?'—':v);
+ return `<tr><td>${label}${win.provisional?' <span class="cmp6-badge prov">PROVISIONAL</span>':''}</td>`+
+  values.map((v,idx)=>{const isWin=win.winners.includes(idx);
+   const cls=isWin?(win.tie?'tie':'win'):'';
+   const delta=(typeof v==='number'&&win.max!==null&&v<win.max)?`<span class="cmp6-delta">−${Math.round((win.max-v)*10)/10} vs best</span>`:'';
+   const bar=(typeof v==='number')?`<span class="cmp6-bar"><i style="width:${Math.min(100,v/1.7)}%"></i></span>`:'';
+   return `<td class="${cls}"><span class="cmp6-val">${f(v)}</span>${isWin?(win.tie?' 🤝':' 🏆'):''}${delta}${bar}</td>`;}).join('')+'</tr>';}
+function cmpTablesHtml(filled){
+ const players=filled.map(x=>x.p),mixed=cmpMixedGK(players),allGK=players.every(p=>p.pos==='GK');
+ const exactFlags=players.map(p=>!!p.det),provSub=cmpProvisional(exactFlags);
+ const comparable=!mixed;
+ let h='';
+ if(mixed)h+='<p class="note">⚠️ GK vs outfield: categories are not like-for-like (PAC/DIV, SHO/HAN, PAS/KIC, DRI/REF, DEF/SPD, PHY/POS), so no winners are declared.</p>';
+ if(provSub)h+='<p class="note">⚠️ Exact and estimated (EST) sub-stats are mixed — affected winners are marked PROVISIONAL.</p>';
+ const labels=mixed?CMP_LBL_OUT.map((l,i)=>l+' / '+CMP_LBL_GK[i]):(allGK?CMP_LBL_GK:CMP_LBL_OUT);
+ const mains=filled.map(cmpMainVals);
+ const trainProv=filled.some(x=>x.e.train>0);
+ let rows=cmpRowHtml('OVR',filled.map(x=>cmpOvrValue(x.p.ovr,x.e.rank)),
+  cmpWinners(filled.map(x=>cmpOvrValue(x.p.ovr,x.e.rank)),{comparable}));
+ labels.forEach((l,ci)=>{const vals=mains.map(m=>m[ci]);
+  rows+=cmpRowHtml(l,vals,cmpWinners(vals,{comparable,provisional:trainProv}));});
+ h+='<h3>📊 Six-category comparison</h3>'+(trainProv?'<p class="note">Training boosts use the estimated ×(1+0.2·Lv/30) factor — category winners are provisional while training is applied.</p>':'')
+  +`<div class="cmp6-table-wrap"><table>${cmpHeadRow(filled)}${rows}</table></div>`;
+ const dets=filled.map(cmpDetVals);
+ const cats=allGK?GKCATS:(mixed?[...SUBCATS,['🧤 GK attributes',[28,29,30,31,32]]]:SUBCATS);
+ let sub='';
+ cats.forEach(cat=>{const idxs=cat[1].filter(idx=>dets.some(d=>d[idx]!==null&&d[idx]!==undefined));
+  if(!idxs.length)return;
+  const avgs=dets.map(d=>{const vs=idxs.map(idx=>d[idx]).filter(v=>typeof v==='number');
+   return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null;});
+  const gWin=cmpWinners(avgs,{comparable,provisional:provSub});
+  sub+=`<tr class="cmp6-group-head"><td>${cat[0]} — group avg${gWin.provisional?' <span class="cmp6-badge prov">PROVISIONAL</span>':''}</td>`+
+   avgs.map((v,idx)=>`<td class="${gWin.winners.includes(idx)?(gWin.tie?'tie':'win'):''}"><span class="cmp6-val">${v===null?'—':Math.round(v)}</span>${gWin.winners.includes(idx)?(gWin.tie?' 🤝':' 🏆'):''}</td>`).join('')+'</tr>';
+  idxs.forEach(idx=>{const vals=dets.map(d=>d[idx]===undefined?null:d[idx]);
+   sub+=cmpRowHtml(LABELS[idx]+(provSub?'':'') ,vals,cmpWinners(vals,{comparable,provisional:provSub}),
+    v=>v===null?'—':v);});});
+ h+='<h3>🔬 Detailed sub-attributes</h3><p class="note">EXACT = full detailed stats in database; EST = estimated from main stats (~). Skill boosts and training estimate applied per player.</p>'
+  +`<div class="cmp6-table-wrap"><table>${cmpHeadRow(filled)}${sub}</table></div>`;
+ return h;}
+function renderCompare(){const slots=document.getElementById('cmpSlots'),out=document.getElementById('cmpOut');
+ if(!slots||!out)return;
+ slots.className='cmp6-slots n'+cmpEntries.length;
+ slots.innerHTML=cmpEntries.map((e,i)=>cmpSlotHtml(e,i)).join('');
+ const add=document.getElementById('cmpAddBtn');if(add)add.disabled=!cmpCanAdd(cmpEntries);
+ const filled=cmpFilled();
+ out.innerHTML=filled.length>=2?cmpTablesHtml(filled)
+  :'<p class="note">Pick at least two players above to compare up to four cards side by side. Each player has independent rank, training and skill points.</p>';}
+window.__compareRefresh=function(){_cmpByStableSrc=null;renderCompare();};
+window.__phase6a={cmpNewEntry,cmpCanAdd,cmpCanRemove,cmpResolve,cmpWinners,cmpMixedGK,cmpProvisional,
+ cmpTrimSkills,cmpSetRankEntry,cmpSkillChange,cmpResetEntryState,cmpMaxEntryState,cmpOvrValue,cmpMainValue,
+ getEntries:()=>cmpEntries};
+renderCompare();
+
 /* squad builder — godly: cinematic pitch, real Team OVR (no chemistry), smart picker, drag swap, poster */
 const FORM={
 '4-3-3':[['LW',18,15],['ST',50,9],['RW',82,15],['CM',28,41],['CM',50,47],['CM',72,41],['LB',14,70],['CB',38,77],['CB',62,77],['RB',86,70],['GK',50,92]],
@@ -1713,7 +1952,7 @@ window.pfAddToSquad=function(id){const p=P[id];if(!p)return;
  if(choice.index<0){goSection('squad');alert('Your squad is full — remove or replace a player first, then add '+p.name+'.');return;}
  pushHistory();squad[choice.index].p=p;applyCust(squad[choice.index],null);
  clearPresetSummary();drawSquad();goSection('squad');};
-window.pfCompare=function(id){document.getElementById('cmpA').value=P[id].name+' '+P[id].ovr+' '+P[id].pos;
+window.pfCompare=function(id){if(window.cmpPrefill)cmpPrefill(id);
  goSection('compare');};
 function copyText(text,btn,done){(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject())
  .then(()=>{if(btn){const old=btn.textContent;btn.textContent=done;setTimeout(()=>btn.textContent=old,1800);}})
@@ -1893,6 +2132,7 @@ route();
   const modal=document.getElementById('modal');
   if(modal&&modal.classList.contains('open')&&_lastDetailId!==null&&P[_lastDetailId])detail(_lastDetailId);
   if(window.__profileRefresh)window.__profileRefresh();
+   if(window.__compareRefresh)window.__compareRefresh();
  }
  async function load(){
   try{
