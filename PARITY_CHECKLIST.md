@@ -292,3 +292,9 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 - Preservation: data/IDs/rank/training/fit/Team OVR/MAX/RESET/undo/saved/share/other sections untouched; all data JSON hashes unchanged.
 - Tests: 9 inline scripts node --check OK; drawSquad/slotActions segments contain no `.nat`; picker/profile nation preserved; chip simulation Bale=WW Winter Wonders, Cafu=SS Shape Shifters, Ballon d'Or=BDO, Numero 8=N8, UCL=UCL, no-prog fallback empty; CSS braces balanced; mobile logic 360/390/430 slot 86px chip max-width 100% ellipsis. No headless browser — on-device spot-check after push.
 - Files: index.html 1,094,695 -> 1,096,294 bytes (+1,599). Backup: `sohag-fc-database-backups/2026-12-17-squad-lab-visual-identity-pre/`.
+
+## Squad Lab correction — skip icon/photo part (17 Dec 2026)
+- User correction supersedes program-badge part above: program chip/monogram/icon element removed from pitch cards and customization panel; no program artwork/photo element added. Existing normal player avatar/face behaviour (incl. EA promo avatar where already present) unchanged.
+- Country removal from Squad Lab pitch cards and customization panel KEPT; database `nat` fields and country display elsewhere unchanged. Pitch card now flows name -> source/fit chips with no replacement label; panel shows club/shard note only.
+- Preservation: data/IDs/rank/training/fit/Team OVR/MAX/RESET/undo/saved/share/other sections untouched.
+- Files: index.html 1,096,294 -> 1,094,545 bytes (-1,749). Backup: `sohag-fc-database-backups/2026-12-17-squad-lab-skip-icon-photo-pre/`. Local only at time of note, not pushed.
