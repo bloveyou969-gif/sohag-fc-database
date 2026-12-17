@@ -610,10 +610,43 @@ table td,table th{padding:10px 8px}
 .cmp6-train{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
 .cmp6-train input[type=range]{flex:1;min-width:110px;min-height:44px}
 .cmp6-train button{min-width:44px;min-height:44px}
-.cmp6-skills{margin-top:10px}
-.cmp6-skills summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:900;color:var(--gold-soft)}
+.cmp6-skills{margin-top:12px}
+.cmp6-skill-toggle{width:100%;min-height:56px;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;
+ background:linear-gradient(135deg,rgba(255,196,64,.16),rgba(18,36,92,.92));color:var(--text);
+ border:2px solid var(--gold);border-radius:var(--radius-sm);padding:12px 14px;box-shadow:0 0 0 1px rgba(255,196,64,.18),var(--shadow-card)}
+.cmp6-skill-toggle:hover{border-color:var(--gold-soft);background:linear-gradient(135deg,rgba(255,196,64,.24),rgba(18,36,92,.96))}
+.cmp6-skill-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cmp6-skill-title{font-weight:900;color:var(--gold-soft);font-size:16px}
+.cmp6-skill-hint{margin-left:auto;color:var(--text-soft);font-size:13px;font-weight:800;text-align:right}
+.cmp6-chevron{flex:none;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);
+ border-radius:50%;color:var(--gold);font-size:22px;line-height:1;transition:transform .2s ease}
+.cmp6-skill-toggle[aria-expanded="true"] .cmp6-chevron{transform:rotate(180deg)}
+.cmp6-skill-body{border:1px solid var(--border-soft);border-top:0;border-radius:0 0 var(--radius-sm) var(--radius-sm);padding:10px;background:rgba(7,18,51,.45)}
 .cmp6-skills .skillgrid{grid-template-columns:1fr}
 .cmp6-skills .sk-btns button{width:44px;height:44px;min-height:44px}
+.cmp6-panel{margin:14px 0;padding:14px;border:1px solid var(--border-soft);border-radius:var(--radius-sm);
+ background:linear-gradient(160deg,rgba(38,66,150,.34),rgba(8,22,56,.88));box-shadow:var(--shadow-card)}
+.cmp6-panel h3{margin:0 0 8px;color:var(--gold-soft)}
+.cmp6-radar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.cmp6-radar-card{min-width:0;text-align:center}
+.cmp6-radar-card h4{margin:4px 0 0;color:var(--text-soft)}
+.cmp6-radar{width:min(100%,360px);height:auto;display:block;margin:auto}
+.cmp6-radar .ring{fill:none;stroke:rgba(169,198,255,.22)}
+.cmp6-radar .axis{stroke:rgba(169,198,255,.28)}
+.cmp6-radar text{fill:var(--text-soft);font-size:13px;font-weight:900;text-anchor:middle}
+.cmp6-legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.cmp6-legend button{min-height:44px;display:inline-flex;align-items:center;gap:8px;background:var(--surface-2);color:var(--text);
+ border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 13px}
+.cmp6-legend button[aria-pressed="false"]{opacity:.48;text-decoration:line-through}
+.cmp6-legend .dot{width:13px;height:13px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.75)}
+.cmp6-pos-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cmp6-pos-head label{font-weight:900;color:var(--gold-soft)}
+.cmp6-pos-head select{min-height:44px}
+.cmp6-pos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px;margin-top:12px}
+.cmp6-pos-card{border:1px solid var(--border-soft);border-radius:var(--radius-sm);padding:12px;background:rgba(7,18,51,.58);min-width:0}
+.cmp6-pos-card .nm{font-weight:900;overflow-wrap:anywhere}
+.cmp6-pos-eff{font-size:28px;font-weight:900;color:var(--gold);line-height:1.1}
+@media(max-width:640px){.cmp6-skill-hint{font-size:12px}.cmp6-panel{padding:11px}.cmp6-legend button{flex:1 1 42%;justify-content:center}}
 .cmp6-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--border-soft);border-radius:var(--radius-sm)}
 .cmp6-table-wrap table{min-width:560px}
 .cmp6-table-wrap th,.cmp6-table-wrap td{min-width:110px;vertical-align:middle}
@@ -1013,7 +1046,8 @@ showTop('F2P');
    Independent per-entry state {stable_id,rank,train,skills[6]}; reuses
    skillBoostsAlloc/treeOf/REC_ADV and the detail training factor. Compare
    state never touches squad slots or profile/modal RANKST/SP. Global MAX
-   does not override compare entries. No radar/battle/share routes (later stages). */
+   does not override compare entries. Stage B1 adds skill-control visibility,
+   multi-player radar and position compatibility. No Advisor/battle/share routes. */
 /*CMP6-PURE-START*/
 const cmpNewEntry=stable_id=>({stable_id:stable_id||null,rank:0,train:0,skills:[0,0,0,0,0,0]});
 const cmpCanAdd=entries=>entries.length<4;
@@ -1053,10 +1087,46 @@ const cmpResetEntryState=e=>{e.rank=0;e.train=0;e.skills=[0,0,0,0,0,0];return e;
 const cmpMaxEntryState=e=>{e.rank=6;e.train=30;return e;};
 const cmpOvrValue=(ovr,rank)=>ovr+rank;
 const cmpMainValue=(base,train,boost)=>finalStatValue(base,train,boost||0);
+const cmpSkillUsed=e=>(e.skills||[]).reduce((x,y)=>x+y,0);
+function cmpSkillHint(rank,used,open){
+ if(open)return 'Tap to collapse';
+ if(!rank)return 'Raise Rank to earn skill points';
+ if(used<rank)return 'Tap to allocate • '+(rank-used)+' unspent';
+ return 'All points allocated • Tap to adjust';}
+const cmpShouldAutoExpandSkills=(prevRank,newRank,used,manualClosed)=>
+ !manualClosed&&newRank>prevRank&&newRank>0&&used<newRank;
+const CMP_RADAR_COLORS=['var(--gold)','var(--blue)','var(--live)','var(--green)'];
+const CMP_RADAR_MAX=260;
+const cmpRadarScale=values=>Math.min(CMP_RADAR_MAX,Math.max(190,...(values||[]).filter(v=>typeof v==='number'&&isFinite(v))));
+function cmpRadarPoints(values,scale,cx,cy,r){
+ const cX=cx===undefined?150:cx,cY=cy===undefined?140:cy,R=r===undefined?96:r,sc=scale||cmpRadarScale(values);
+ return values.map((v,i)=>{const a=-Math.PI/2+i*Math.PI/3,f=Math.max(0,Math.min(1,(+v||0)/sc));
+  return (cX+Math.cos(a)*R*f).toFixed(1)+','+(cY+Math.sin(a)*R*f).toFixed(1);}).join(' ');}
+function cmpRadarToggleHidden(hidden,i){const next=new Set(hidden||[]);
+ next.has(i)?next.delete(i):next.add(i);return next;}
+const CMP_TARGET_POSITIONS=['GK','LB','CB','RB','LWB','RWB','CDM','CM','LM','RM','CAM','LW','RW','CF','ST'];
+function cmpPositionFit(p,target,rank){ /* mirrors squad posFit exactly + effective OVR */
+ if(!p)return{kind:'none',label:'',pen:0,effectiveOvr:null};
+ const r=rank||0;let f;
+ if((p.pos==='GK')!==(target==='GK'))f={kind:'oop',label:'⚠ GK MISMATCH',pen:4};
+ else if(p.pos===target)f={kind:'ok',label:'✓ IN POS',pen:0};
+ else if(p.alt&&p.alt.includes(target))f=r>=6?{kind:'alt',label:'ALT • RANK 6 ✓',pen:0}:{kind:'alt',label:'ALT −2 EST',pen:2};
+ else f={kind:'oop',label:'⚠ OOP −4 EST',pen:4};
+ return{...f,effectiveOvr:p.ovr+r-f.pen};}
 /*CMP6-PURE-END*/
 let cmpEntries=[cmpNewEntry(),cmpNewEntry()];
-let cmpOpenSkills=new Set();
-function cmpToggleSkills(i){cmpOpenSkills.has(i)?cmpOpenSkills.delete(i):cmpOpenSkills.add(i);}
+let cmpOpenSkills=new Set(),cmpManualClosedSkills=new Set(),cmpRadarHidden=new Set(),cmpTargetPos=null;
+function cmpToggleSkills(i){
+ if(cmpOpenSkills.has(i)){cmpOpenSkills.delete(i);cmpManualClosedSkills.add(i);}
+ else{cmpOpenSkills.add(i);cmpManualClosedSkills.delete(i);}
+ renderCompare();}
+function cmpMaybeAutoExpandSkills(i,prevRank){const e=cmpEntries[i];if(!e)return;
+ if(cmpShouldAutoExpandSkills(prevRank,e.rank,cmpSkillUsed(e),cmpManualClosedSkills.has(i)))cmpOpenSkills.add(i);}
+function cmpResetSlotUiState(i){cmpOpenSkills.delete(i);cmpManualClosedSkills.delete(i);cmpRadarHidden.delete(i);}
+function cmpClearCompareUiState(){cmpOpenSkills.clear();cmpManualClosedSkills.clear();cmpRadarHidden.clear();}
+function cmpToggleRadar(i){cmpRadarHidden=cmpRadarToggleHidden(cmpRadarHidden,i);renderCompare();}
+function cmpRadarShowAll(){cmpRadarHidden.clear();renderCompare();}
+function cmpSetTargetPos(pos){cmpTargetPos=CMP_TARGET_POSITIONS.includes(pos)?pos:null;renderCompare();}
 let _cmpByStable=null,_cmpByStableSrc=null;
 function cmpByStable(){if(_cmpByStableSrc!==P){_cmpByStable={};P.forEach(p=>{if(p.stable_id)_cmpByStable[p.stable_id]=p});_cmpByStableSrc=P;}return _cmpByStable;}
 const cmpPlayer=e=>e&&e.stable_id?cmpByStable()[e.stable_id]||null:null;
@@ -1067,12 +1137,12 @@ function cmpPrefill(id){const p=P[id];if(!p)return;
  let i=cmpEntries.findIndex(e=>!e.stable_id);
  if(i<0&&cmpCanAdd(cmpEntries)){cmpEntries.push(cmpNewEntry());i=cmpEntries.length-1;}
  if(i<0)i=0; /* full: replace first slot (documented) */
- cmpEntries[i]=cmpNewEntry(p.stable_id);renderCompare();}
+  cmpEntries[i]=cmpNewEntry(p.stable_id);cmpResetSlotUiState(i);renderCompare();}
 window.cmpPrefill=cmpPrefill;
-function cmpAddSlot(){if(!cmpCanAdd(cmpEntries))return;cmpEntries.push(cmpNewEntry());cmpOpenSkills.clear();renderCompare();}
-function cmpRemoveSlot(i){if(!cmpCanRemove(cmpEntries))return;cmpEntries.splice(i,1);cmpOpenSkills.clear();renderCompare();}
-function cmpClearEntry(i){cmpEntries[i]=cmpNewEntry();renderCompare();}
-function cmpChoose(i,stable_id){cmpEntries[i]=cmpNewEntry(stable_id);renderCompare();}
+function cmpAddSlot(){if(!cmpCanAdd(cmpEntries))return;cmpEntries.push(cmpNewEntry());cmpClearCompareUiState();renderCompare();}
+function cmpRemoveSlot(i){if(!cmpCanRemove(cmpEntries))return;cmpEntries.splice(i,1);cmpClearCompareUiState();renderCompare();}
+function cmpClearEntry(i){cmpEntries[i]=cmpNewEntry();cmpResetSlotUiState(i);renderCompare();}
+function cmpChoose(i,stable_id){cmpEntries[i]=cmpNewEntry(stable_id);cmpResetSlotUiState(i);renderCompare();}
 function cmpPickInput(i,el){const box=document.getElementById('cmpSug'+i);if(!box)return;
  const q=el.value.trim();if(!q){box.className='cmp6-sug';box.innerHTML='';return;}
  let rows=[];try{rows=suggestMatches(q,12).rows;}catch(e){rows=[];}
@@ -1084,7 +1154,7 @@ function cmpInputCommit(i,el){const r=cmpResolve(P,el.value);const msg=document.
  if(r.player){cmpChoose(i,r.player.stable_id);return;}
  if(msg)msg.textContent=r.ambiguous?'Multiple cards match — pick the exact card from the suggestions below.':'Player not found — pick from the suggestions.';
  cmpPickInput(i,el);}
-function cmpSetRank(i,r){cmpSetRankEntry(cmpEntries[i],r);renderCompare();}
+function cmpSetRank(i,r){const prev=cmpEntries[i].rank;cmpSetRankEntry(cmpEntries[i],r);cmpMaybeAutoExpandSkills(i,prev);renderCompare();}
 function cmpSetTrain(i,v){cmpEntries[i].train=Math.max(0,Math.min(30,+v||0));renderCompare();}
 function cmpTrainStep(i,d){cmpSetTrain(i,cmpEntries[i].train+d);}
 function cmpSkill(i,idx,d){const p=cmpPlayer(cmpEntries[i]);if(!p)return;
@@ -1094,8 +1164,8 @@ function cmpRecommend(i){const e=cmpEntries[i],p=cmpPlayer(e);if(!p)return;
  (REC_ADV[p.pos]||REC_ADV.ST).forEach(ai=>{if(left>0&&a[1+ai]!==undefined){a[1+ai]=1;left--;}});
  e.skills=a;renderCompare();}
 function cmpResetEntry(i){cmpResetEntryState(cmpEntries[i]);renderCompare();}
-function cmpMaxEntry(i){cmpMaxEntryState(cmpEntries[i]);renderCompare();}
-function cmpMaxAll(){cmpEntries.forEach(e=>{if(e.stable_id)cmpMaxEntryState(e)});renderCompare();}
+function cmpMaxEntry(i){const prev=cmpEntries[i].rank;cmpMaxEntryState(cmpEntries[i]);cmpMaybeAutoExpandSkills(i,prev);renderCompare();}
+function cmpMaxAll(){cmpEntries.forEach((e,i)=>{if(e.stable_id){const prev=e.rank;cmpMaxEntryState(e);cmpMaybeAutoExpandSkills(i,prev);}});renderCompare();}
 function cmpResetAll(){cmpEntries.forEach(e=>cmpResetEntryState(e));renderCompare();}
 const CMP_KEYS=['pac','sho','pas','dri','def','phy'];
 const CMP_LBL_OUT=['PAC','SHO','PAS','DRI','DEF','PHY'];
@@ -1114,7 +1184,7 @@ function cmpSlotHtml(e,i){const p=cmpPlayer(e);
  if(!p)return `<div class="cmp6-slot empty"><div class="cmp6-slot-head"><div><div class="nm">Player ${i+1}</div>
   <div class="note">Search and pick a card — duplicate cards are listed by stable ID.</div></div></div>${pick}
   <div class="cmp6-actions">${cmpCanRemove(cmpEntries)?`<button class="ghost" onclick="cmpRemoveSlot(${i})">Remove slot</button>`:''}</div></div>`;
- const t=treeOf(p.pos),used=e.skills.reduce((x,y)=>x+y,0);
+  const t=treeOf(p.pos),used=cmpSkillUsed(e),skillsOpen=cmpOpenSkills.has(i);
  const rankBtns=[0,1,2,3,4,5,6].map(r=>`<button class="${e.rank===r?'on':''}" onclick="cmpSetRank(${i},${r})" aria-label="Player ${i+1} rank ${r}">${r}</button>`).join('');
  const cards=t.skills.map((sk,idx)=>{const un=idx===0||e.skills[0]>=2,adv=idx>0;
   const canPlus=un&&used<e.rank&&e.skills[idx]<sk[2];
@@ -1142,9 +1212,15 @@ function cmpSlotHtml(e,i){const p=cmpPlayer(e);
    <button class="ghost" onclick="cmpTrainStep(${i},1)" aria-label="Increase training">+</button>
    <span class="trainlv" id="cmpTrainLbl${i}">Lv ${e.train}</span>
    <span class="note">stats ×${(1+0.2*e.train/30).toFixed(2)} EST</span></div>
-  <details class="cmp6-skills"${cmpOpenSkills.has(i)?' open':''}><summary onclick="cmpToggleSkills(${i})">🎯 Skill points (${used}/${e.rank})</summary>
-   <div class="skillgrid">${cards}</div>
-   <div class="cmp6-actions"><button class="ghost" onclick="cmpRecommend(${i})">🎯 Recommended skills</button></div></details>
+  <div class="cmp6-skills">
+   <button type="button" class="cmp6-skill-toggle" aria-expanded="${skillsOpen}" aria-controls="cmpSkills${i}" onclick="cmpToggleSkills(${i})">
+    <span class="cmp6-skill-title">🎯 Skill points (${used}/${e.rank})</span>
+    <span class="cmp6-skill-hint">${cmpSkillHint(e.rank,used,skillsOpen)}</span>
+    <span class="cmp6-chevron" aria-hidden="true">⌄</span></button>
+   <div id="cmpSkills${i}" class="cmp6-skill-body"${skillsOpen?'':' hidden'}>
+    <div class="skillgrid">${cards}</div>
+    <div class="cmp6-actions"><button class="ghost" onclick="cmpRecommend(${i})">🎯 Recommended skills</button></div>
+   </div></div>
   <div class="cmp6-actions">
    <a href="#/player/${p.stable_id}">👤 Full profile</a>
    <button class="ghost" onclick="cmpMaxEntry(${i})">⚡ MAX</button>
@@ -1162,6 +1238,52 @@ function cmpRowHtml(label,values,win,fmt){const f=fmt||(v=>v===null||v===undefin
    const delta=(typeof v==='number'&&win.max!==null&&v<win.max)?`<span class="cmp6-delta">−${Math.round((win.max-v)*10)/10} vs best</span>`:'';
    const bar=(typeof v==='number')?`<span class="cmp6-bar"><i style="width:${statBarPct(v)}%"></i></span>`:'';
    return `<td class="${cls}"><span class="cmp6-val">${f(v)}</span>${isWin?(win.tie?' 🤝':' 🏆'):''}${delta}${bar}</td>`;}).join('')+'</tr>';}
+function cmpRadarSvg(labels,series){
+ const cx=150,cy=140,R=96,visible=series.filter(x=>x.visible);
+ const scale=cmpRadarScale(visible.flatMap(x=>x.vals));
+ const pt=(i,f)=>{const a=-Math.PI/2+i*Math.PI/3;return (cx+Math.cos(a)*R*f).toFixed(1)+','+(cy+Math.sin(a)*R*f).toFixed(1);};
+ const ring=f=>'<polygon class="ring" points="'+labels.map((_,i)=>pt(i,f)).join(' ')+'"/>';
+ const axes=labels.map((_,i)=>{const q=pt(i,1).split(',');return `<line class="axis" x1="${cx}" y1="${cy}" x2="${q[0]}" y2="${q[1]}"/>`;}).join('');
+ const polys=visible.map(x=>`<polygon points="${cmpRadarPoints(x.vals,scale,cx,cy,R)}" fill="${x.color}" fill-opacity="0.16" stroke="${x.color}" stroke-width="3" stroke-linejoin="round"/>`).join('');
+ const texts=labels.map((l,i)=>{const a=-Math.PI/2+i*Math.PI/3;
+  return `<text x="${(cx+Math.cos(a)*(R+24)).toFixed(0)}" y="${(cy+Math.sin(a)*(R+24)+4).toFixed(0)}">${l}</text>`;}).join('');
+ return `<svg class="cmp6-radar" viewBox="0 0 300 285" role="img" aria-label="Multi-player comparison radar, scale ${scale}">${[0.25,0.5,0.75,1].map(ring).join('')}${axes}${polys}${texts}</svg>`;}
+function cmpRadarLegendHtml(items){
+ const anyHidden=items.some(x=>!x.visible);
+ return '<div class="cmp6-legend" aria-label="Radar player visibility">'+items.map(x=>
+  `<button type="button" aria-pressed="${x.visible}" onclick="cmpToggleRadar(${x.i})" title="${x.visible?'Hide':'Show'} ${esc(x.p.name)} on radar"><span class="dot" style="background:${x.color}"></span>${esc(x.p.name)} ${posBadge(x.p.pos)}</button>`).join('')
+  +(anyHidden?'<button type="button" onclick="cmpRadarShowAll()">Show all</button>':'')+'</div>';}
+function cmpRadarPanelHtml(title,labels,items){
+ const visible=items.filter(x=>x.visible);
+ return `<div class="cmp6-radar-card"><h4>${title}</h4>${cmpRadarSvg(labels,items)}
+  ${visible.length?'':'<p class="note">All players in this radar are hidden — tap a legend chip or Show all.</p>'}
+  ${cmpRadarLegendHtml(items)}</div>`;}
+function cmpRadarHtml(filled,mains,mixed,allGK){
+ const items=filled.map((x,idx)=>({...x,vals:mains[idx],color:CMP_RADAR_COLORS[x.i%4],visible:!cmpRadarHidden.has(x.i)}));
+ if(mixed){
+  const gk=items.filter(x=>x.p.pos==='GK'),out=items.filter(x=>x.p.pos!=='GK');
+  return `<div class="cmp6-panel"><h3>🕸️ Comparison radar</h3>
+   <p class="note">⚠️ GK and outfield categories are not like-for-like, so they are shown on separate radars — never overlaid or ranked against each other.</p>
+   <div class="cmp6-radar-grid">${cmpRadarPanelHtml('🧤 Goalkeepers',CMP_LBL_GK,gk)}${cmpRadarPanelHtml('⚽ Outfield players',CMP_LBL_OUT,out)}</div></div>`;}
+ return `<div class="cmp6-panel"><h3>🕸️ Comparison radar</h3>
+  <p class="note">Final attributes from each player's rank, training and skill allocation. Tap a legend chip to hide or show a player.</p>
+  <div class="cmp6-radar-grid">${cmpRadarPanelHtml(allGK?'🧤 Goalkeepers':'⚽ Six-category radar',allGK?CMP_LBL_GK:CMP_LBL_OUT,items)}</div></div>`;}
+function cmpPositionHtml(filled){
+ const target=cmpTargetPos||filled[0].p.pos;
+ const opts=CMP_TARGET_POSITIONS.map(pos=>`<option value="${pos}"${pos===target?' selected':''}>${pos}</option>`).join('');
+ const cards=filled.map(x=>{const f=cmpPositionFit(x.p,target,x.e.rank);
+  const kind=f.kind==='ok'?'Natural position':f.kind==='alt'?'Alternate position':'Out of position';
+  const pen=f.pen?'−'+f.pen+' EST penalty':(f.kind==='alt'?'No penalty at Rank 6':'No penalty');
+  return `<div class="cmp6-pos-card"><div class="nm">${esc(x.p.name)}</div>
+   <div>${posBadge(x.p.pos)} <span class="note">→ ${target}</span></div>
+   <div class="cmp6-pos-eff">${f.effectiveOvr}</div>
+   <div><b>${f.label}</b></div><div class="note">${kind} • ${pen}</div>
+   <div class="note">Base ${x.p.ovr} + Rank ${x.e.rank}${f.pen?' − '+f.pen+' EST':''}</div></div>`;}).join('');
+ return `<div class="cmp6-panel"><div class="cmp6-pos-head"><h3>🧭 Position compatibility</h3>
+  <label for="cmpTargetPos">Target position</label>
+  <select id="cmpTargetPos" onchange="cmpSetTargetPos(this.value)">${opts}</select></div>
+  <p class="note">Effective OVR at ${target} using existing position-fit estimates only (alt −2 EST, out of position −4 EST; Rank 6 removes the alt penalty). No chemistry or extra bonuses.</p>
+  <div class="cmp6-pos-grid">${cards}</div></div>`;}
 function cmpTablesHtml(filled){
  const players=filled.map(x=>x.p),mixed=cmpMixedGK(players),allGK=players.every(p=>p.pos==='GK');
  const exactFlags=players.map(p=>!!p.det),provSub=cmpProvisional(exactFlags);
@@ -1176,6 +1298,7 @@ function cmpTablesHtml(filled){
   cmpWinners(filled.map(x=>cmpOvrValue(x.p.ovr,x.e.rank)),{comparable}));
  labels.forEach((l,ci)=>{const vals=mains.map(m=>m[ci]);
   rows+=cmpRowHtml(l,vals,cmpWinners(vals,{comparable,provisional:trainProv}));});
+ h+=cmpPositionHtml(filled)+cmpRadarHtml(filled,mains,mixed,allGK);
  h+='<h3>📊 Six-category comparison</h3>'+(trainProv?'<p class="note">Training boosts use the estimated ×(1+0.2·Lv/30) factor — category winners are provisional while training is applied.</p>':'')
   +`<div class="cmp6-table-wrap"><table>${cmpHeadRow(filled)}${rows}</table></div>`;
  const dets=filled.map(cmpDetVals);
@@ -1206,6 +1329,10 @@ window.__compareRefresh=function(){_cmpByStableSrc=null;renderCompare();};
 window.__phase6a={cmpNewEntry,cmpCanAdd,cmpCanRemove,cmpResolve,cmpWinners,cmpMixedGK,cmpProvisional,
  cmpTrimSkills,cmpSetRankEntry,cmpSkillChange,cmpResetEntryState,cmpMaxEntryState,cmpOvrValue,cmpMainValue,
  getEntries:()=>cmpEntries};
+window.__phase6b1={cmpSkillUsed,cmpSkillHint,cmpShouldAutoExpandSkills,cmpRadarScale,cmpRadarPoints,
+ cmpRadarToggleHidden,cmpPositionFit,CMP_RADAR_COLORS,CMP_TARGET_POSITIONS,
+ getUiState:()=>({open:[...cmpOpenSkills],manualClosed:[...cmpManualClosedSkills],
+  radarHidden:[...cmpRadarHidden],targetPos:cmpTargetPos})};
 renderCompare();
 
 /* squad builder — godly: cinematic pitch, real Team OVR (no chemistry), smart picker, drag swap, poster */
