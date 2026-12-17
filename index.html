@@ -460,6 +460,11 @@ footer{padding:0!important;margin-top:44px}
 .slot .avatar{margin:3px auto 2px}
 .slot .sname{font-weight:900;font-size:12px;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px #000}
 .slot .smeta{color:#bfe0ff;font-size:9px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.prog-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;height:16px;margin-top:2px;padding:1px 5px 1px 1px;border:1px solid rgba(255,215,94,.65);border-radius:99px;background:linear-gradient(135deg,rgba(22,44,110,.92),rgba(6,14,44,.94));color:#ffe9a8;font-size:8.5px;font-weight:800;line-height:1;vertical-align:middle}
+.prog-mono{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:13px;padding:0 3px;border-radius:99px;background:linear-gradient(135deg,var(--gold-2,#ffd75e),var(--gold,#c9971c));color:#241a00;font-size:8px;font-weight:1000;letter-spacing:.2px}
+.prog-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog-chip-lg{height:22px;font-size:11px;padding-right:9px}.prog-chip-lg .prog-mono{min-width:27px;height:17px;font-size:9.5px}
+.cust-prog{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:3px}
 .src-chip{display:block;margin-top:2px;color:#8ff5c8;font-size:8.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .preset-summary{margin:12px auto;max-width:980px;background:linear-gradient(165deg,rgba(22,44,110,.82),rgba(6,14,44,.92));border:1px solid rgba(255,215,94,.55);border-radius:var(--radius-lg);padding:14px 16px;color:#dbe8ff}
 .preset-summary h3{margin:0 0 6px;color:#ffd75e}
@@ -1237,6 +1242,12 @@ const _avatarBase=(p,size='av-md')=>{const g=GRADS[hashName(p.name)%GRADS.length
 const avatar=(p,size='av-md')=>PHOTOS[p.name]?`<img class="avatar ${size} photo-av" src="${PHOTOS[p.name]}" alt="${esc(p.name)} — EA official promo" title="${esc(p.name)} (EA official promo)">`:_avatarBase(p,size);
 const lineOf=pos=>pos==='GK'?'gk':['LB','CB','RB','LWB','RWB'].includes(pos)?'def':['LW','RW','ST','CF','LF','RF'].includes(pos)?'fwd':'mid';
 const posBadge=pos=>`<span class="posbadge pb-${lineOf(pos)}">${pos}</span>`;
+/* Squad Lab program badge: text/monogram derived only from verified prog mapping.
+   No official program icon asset set exists, so none is claimed or substituted. */
+const progMono=name=>{const w=String(name).replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(Boolean);
+ if(w.length===1)return w[0].slice(0,4).toUpperCase();
+ return w.slice(0,3).map(x=>/^\d+$/.test(x)?x:x[0].toUpperCase()).join('');};
+const progChip=(p,cls='')=>p&&p.prog?`<span class="prog-chip ${cls}" title="Program: ${esc(p.prog)}" aria-label="Program: ${esc(p.prog)}"><span class="prog-mono" aria-hidden="true">${esc(progMono(p.prog))}</span><span class="prog-name">${esc(p.prog)}</span></span>`:'';
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ===== ACQUISITION C3 (lazy, cached, display-only) ===== */
@@ -2082,7 +2093,7 @@ function drawSquad(){const f=FORM[curForm()];_lastForm=curForm();
    `<div class="slot tier-${tierOf(s.p)}${i===swapSrc?' swap-src':''}" data-slot="${i}" style="left:${s.x}%;top:${s.y}%" onclick="slotTap(${i})" title="${esc(s.p.name)} — tap for options, drag to swap">
      <div class="slot-top"><span class="so">${slotOvr(s)}</span>${posBadge(s.pos)}</div>${avatar(s.p,'av-sm')}
      <div class="sname">${esc(s.p.name)}</div>
-     <div class="smeta">${[s.p.nat,s.p.prog].filter(Boolean).map(esc).join(' • ')||'&nbsp;'}</div>${f2pSource(s.p)?`<span class="src-chip">${f2pSource(s.p)}</span>`:''}${posFit(s.p,s.pos,effRank(s)).kind==='ok'?'':fitChip(s.p,s.pos,effRank(s))}</div>`
+     ${progChip(s.p)||'<div class="smeta">&nbsp;</div>'}${f2pSource(s.p)?`<span class="src-chip">${f2pSource(s.p)}</span>`:''}${posFit(s.p,s.pos,effRank(s)).kind==='ok'?'':fitChip(s.p,s.pos,effRank(s))}</div>`
    :`<div class="slot empty${i===swapSrc?' swap-src':''}" data-slot="${i}" style="left:${s.x}%;top:${s.y}%" onclick="slotTap(${i})" title="Pick your ${s.pos}">
      <span class="plus">+</span>${posBadge(s.pos)}<small>PICK</small></div>`).join('');
  attachDrag();drawTeamPanel(rating);
@@ -2111,7 +2122,7 @@ function drawTeamPanel(rating){rating=rating||teamRating();
  <div class="note" style="margin:4px 0 8px">Averages: outfield players, per-slot rank/training/skills applied${MAX?' (global MAX display: Rank 6 + Lv30, stored values unchanged)':''}. Training stats are estimates (EST).</div>
  <div class="tp-row"><span>🪙 Total shard cost</span><b>${knownShard.length?shardSum.toLocaleString()+' shards':'—'}${picked.length&&knownShard.length<picked.length?' <span class="note">(known '+knownShard.length+'/'+picked.length+')</span>':''}</b></div>
  <div class="tp-row"><span>💎 F2P / shard players</span><b>${picked.length?f2pN+'/'+picked.length+' ('+Math.round(f2pN/picked.length*100)+'%)':'—'}</b></div>
- <div class="ovr-note">ℹ️ <b>No chemistry in FC Mobile anymore.</b> EA: Team OVR is the average of ranks, boosts &amp; player OVR. Community formula used here: <b>ceil(avg base OVR) + ceil(avg rank) + Team Badges</b>. Training &amp; Skill Points boost stats only — they don't raise Team OVR. Alt-position −2 / out-of-position −4 are community estimates (EA hasn't published exact numbers); Rank 6 removes the alt penalty. Nation/program shown as info only.</div>`;}
+ <div class="ovr-note">ℹ️ <b>No chemistry in FC Mobile anymore.</b> EA: Team OVR is the average of ranks, boosts &amp; player OVR. Community formula used here: <b>ceil(avg base OVR) + ceil(avg rank) + Team Badges</b>. Training &amp; Skill Points boost stats only — they don't raise Team OVR. Alt-position −2 / out-of-position −4 are community estimates (EA hasn't published exact numbers); Rank 6 removes the alt penalty. Program badge shown as info only.</div>`;}
 function setBadges(d){const n=Math.max(0,Math.min(3,teamBadges+d));if(n===teamBadges)return;pushHistory();teamBadges=n;drawSquad();}
 
 function cancelSwap(){swapSrc=-1;drawSquad();}
@@ -2201,7 +2212,7 @@ function slotActions(i){const s=slotInit(squad[i]),p=s.p;if(!p){pick(i);return;}
    <button ${canPlus?'':'disabled'} onclick="sqSkill(${i},${idx},1)" aria-label="Add skill point">+</button></span></div></div>`}).join('');
  sheet.innerHTML=`<button class="small ghost" onclick="modal.classList.remove('open')">✕ Close</button>
  <div class="cust-head">${avatar(p,'av-sm')}<div><h3 style="margin:4px 0">${esc(p.name)} ${posBadge(s.pos)}</h3>
- <div class="note">${[p.nat,p.prog,p.club].filter(Boolean).map(esc).join(' • ')}${p.shard?' • 🪙 '+p.shard.toLocaleString()+' shards':''}</div>
+ <div class="cust-prog">${progChip(p,'prog-chip-lg')}${[p.club,p.shard?'🪙 '+p.shard.toLocaleString()+' shards':''].filter(Boolean).map(x=>`<span class="note">${esc(x)}</span>`).join('<span class="note">•</span>')}</div>
  <div class="note">${p.pos!==s.pos?p.pos+' → '+s.pos+' ('+fit.label+')':'✓ In position'}</div></div>
  <div style="margin-left:auto;text-align:right"><div class="cust-ovr">${p.ovr} → ${slotOvr(s)}</div>
  <div class="note">Base OVR → Upgraded (Rank ${effRank(s)})</div></div></div>

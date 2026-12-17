@@ -284,3 +284,11 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 - Removed visible R{rank} • Lv{train} chip from pitch slot cards (e.g. R6 • Lv30). No replacement label. Rank/Training values, controls in slot panel, MAX/RESET, Team OVR, summary, undo/redo, saved/share unchanged.
 
 - Squad Lab visual cleanup (17 Dec 2026): green IN POS chip removed from pitch slot cards only; ALT/OOP chips, picker fit chips, compatibility/penalties and all calculations unchanged.
+
+## Squad Lab visual identity — program badge (17 Dec 2026)
+- Country name/flag removed from Squad Lab pitch cards and player customization panel only; database `nat` fields and country display in picker/profiles/detail/filters unchanged.
+- Program badge: compact navy/gold chip with monogram + verified program-name text from `data/meta.json` `prog` mapping. Coverage: 437/2,371 cards across 38 programs; 1,934 cards have no verified prog mapping and use clean fallback (pitch spacer / no chip, no unrelated image).
+- No verified official program icon/artwork asset set exists in repo, so no icon is claimed, invented or substituted; monogram is derived text only. Existing EA promo photos reused via avatar for 9 featured players (De Bruyne, Bale, Bergkamp, Pulisic, Dorgu, Gerrard, Cafu, Fellaini, Akinfenwa); face/name/OVR remain primary.
+- Preservation: data/IDs/rank/training/fit/Team OVR/MAX/RESET/undo/saved/share/other sections untouched; all data JSON hashes unchanged.
+- Tests: 9 inline scripts node --check OK; drawSquad/slotActions segments contain no `.nat`; picker/profile nation preserved; chip simulation Bale=WW Winter Wonders, Cafu=SS Shape Shifters, Ballon d'Or=BDO, Numero 8=N8, UCL=UCL, no-prog fallback empty; CSS braces balanced; mobile logic 360/390/430 slot 86px chip max-width 100% ellipsis. No headless browser — on-device spot-check after push.
+- Files: index.html 1,094,695 -> 1,096,294 bytes (+1,599). Backup: `sohag-fc-database-backups/2026-12-17-squad-lab-visual-identity-pre/`.
