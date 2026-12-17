@@ -1157,6 +1157,15 @@ nav .logo img{width:34px;height:34px}
 .iq-flag-head{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.iq-sev{font-size:10px;font-weight:900;letter-spacing:.1em;border:1px solid currentColor;border-radius:999px;padding:2px 8px}
 .iq-flag.high .iq-sev{color:#ffb3a8}.iq-flag.medium .iq-sev{color:#ffd9a8}.iq-flag.low .iq-sev{color:#ffe9a8}.iq-flag.info .iq-sev{color:#a8d8ff}
 .iq-flag p{margin:6px 0 0;font-size:13px;line-height:1.5;color:#dbe4ff}
+.iq-priorities{margin:14px 0}.iq-priorities h3{margin:0 0 8px;color:#ffd97a;letter-spacing:.06em}
+.iq-priority-list{display:grid;gap:10px}.iq-priority{border:1px solid rgba(255,201,71,.45);border-radius:14px;padding:12px;background:linear-gradient(145deg,rgba(255,201,71,.08),rgba(255,255,255,.03));color:#e8eeff;min-width:0;overflow-wrap:anywhere}
+.iq-priority-head{display:flex;gap:10px;align-items:flex-start;min-width:0}.iq-priority-num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ffe9a8,#f5b921);color:#231a00;font-weight:1000}
+.iq-priority-head>div{min-width:0;flex:1}.iq-benefit{flex:0 1 auto;font-size:10px;font-weight:900;letter-spacing:.08em;border:1px solid;border-radius:999px;padding:4px 8px;text-align:center}
+.iq-benefit.team-ovr{color:#231a00;background:#ffd97a;border-color:#ffe9a8}.iq-benefit.attribute{color:#b9ffd9;border-color:rgba(80,255,170,.7)}
+.iq-benefit.position-fit{color:#a8d8ff;border-color:rgba(90,170,255,.7)}.iq-benefit.squad-balance{color:#f3d9ff;border-color:rgba(220,170,255,.75)}
+.iq-priority p{margin:8px 0 0;font-size:13px;line-height:1.5;color:#dbe4ff}
+.iq-priority-action{min-height:48px;width:100%;margin-top:10px;font-weight:900;background:linear-gradient(180deg,#ffe9a8,#f5b921);color:#231a00;border:1px solid #ffd97a;border-radius:12px}
+@media(max-width:760px){.iq-priority{padding:11px}.iq-priority-head{gap:8px}.iq-benefit{max-width:104px}}
 @media(max-width:760px){.iq-grid{grid-template-columns:1fr}.iq-controls button{flex:1 1 auto}.iq-controls .iq-sep{display:none}.iq-score b{font-size:30px}}
 @media(max-width:760px){.squad-lab{padding:10px}.lab-actions{flex-basis:100%}.lab-actions button{flex:1;min-height:48px}.lab-stat{flex:1;padding:7px 6px}.lab-stat b{font-size:18px}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
@@ -1245,7 +1254,7 @@ nav .logo img{width:34px;height:34px}
 <section id="sec-squad"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Sohag Squad Lab</p><h2>Squad Builder</h2></div></div>
 <div class="controls"><select id="formation" aria-label="Formation"><option>4-3-3</option><option>4-2-1-3</option><option>4-2-3-1</option><option>4-1-2-1-2</option><option>3-5-2</option><option>5-3-2</option><option>4-4-2</option></select>
 <button id="autoFill" class="ghost">Auto-fill best XI</button><button id="undoSquad" class="ghost" disabled aria-label="Undo squad change">↩ Undo</button><button id="redoSquad" class="ghost" disabled aria-label="Redo squad change">↪ Redo</button><button id="clearSquad" class="ghost">🗑 Clear Squad</button><button id="dlSquad">⬇ Download squad image</button><span class="note" id="teamOvr"></span></div>
-<div class="squad-lab" aria-label="Sohag Squad Lab upgrade controls"><div class="lab-summary" id="upgradeSummary" aria-live="polite"></div><div class="lab-actions"><button id="maxAllSquad">⚡ MAX ALL</button><button id="resetAllSquad" class="ghost">↺ RESET ALL</button></div><div class="lab-msg note" id="squadLabMsg" role="status"></div><div class="lab-note note">Stored upgrades change saved Rank/Training. The ⭐ Display MAX toggle only previews Rank 6 + Lv30 and never overwrites stored values. Skill Points are never auto-spent.</div><div class="ovr-lab" aria-label="Sohag OVR Lab and Upgrade Path Finder">
+<div class="squad-lab" aria-label="Sohag Squad Lab upgrade controls"><div class="lab-summary" id="upgradeSummary" aria-live="polite"></div><div class="lab-actions"><button id="maxAllSquad">⚡ MAX ALL</button><button id="resetAllSquad" class="ghost">↺ RESET ALL</button></div><div class="lab-msg note" id="squadLabMsg" role="status"></div><div class="lab-note note">Stored upgrades change saved Rank/Training. The ⭐ Display MAX toggle only previews Rank 6 + Lv30 and never overwrites stored values. Skill Points are never auto-spent.</div><div class="ovr-lab" id="ovrLabPanel" aria-label="Sohag OVR Lab and Upgrade Path Finder">
 <h3>🎯 OVR LAB + Upgrade Path Finder</h3>
 <div class="note">Stored Rank/Training only — Display MAX preview is ignored here. Position penalties are EST (community estimates). No coin/market prices are estimated; verified shard costs are context only and never rank paths.</div>
 <div class="ovr-lab-stats" id="ovrLabStats" aria-live="polite"></div>
@@ -1257,11 +1266,11 @@ nav .logo img{width:34px;height:34px}
 <div class="lab-msg note" id="ovrLabMsg" role="status"></div>
 <details class="ovr-formula"><summary>How Team OVR is calculated</summary>
 <div class="note">Team OVR = ceil(average effective base OVR) + ceil(average Rank) + max-level Team Badges (0–3). Effective base = card OVR minus position penalty EST (alt −2, removed at Rank 6; out-of-position/GK mismatch −4). Training and Skill Points boost stats only and do not raise Team OVR. Incomplete squads average over picked players and are labelled Projected. Paths prioritise fewest rank increments, then fewest replacements, then least overshoot, and are simulated with the production formula. <b>Replacement assumption:</b> a replacement player starts Rank 0, Training 0, with no Skill Points — upgrades do not transfer, matching the player picker. Rank upgrades preserve Training/Skills; unspent Skill Points are never auto-spent.</div></details>
-<div id="ovrLabResults" aria-live="polite"></div></div><div class="player-fit" aria-label="Sohag Player Fit replacement finder">
+<div id="ovrLabResults" aria-live="polite"></div></div><div class="player-fit" id="playerFitPanel" aria-label="Sohag Player Fit replacement finder">
 <h3>🧭 PLAYER FIT — Intelligent Replacement Finder</h3>
 <div class="note">Stored Rank/Training only — Display MAX preview is ignored. Ranked by actual projected Team OVR improvement first; Meta Rating is only a secondary signal. Verified alternative positions only; out-of-position candidates are hidden unless you enable them. Position penalties are EST. Acquisition uses the acquisition database: legacy F2P shows VERIFY PENDING, unknown is never labelled F2P or Premium, and shard costs show only where verified. A replacement starts Rank 0, Training 0, with no Skill Points — upgrades do not transfer.</div>
 <div id="playerFitBody" aria-live="polite"></div></div>
-<details class="squad-iq" aria-label="Sohag Squad IQ balance and strength analysis"><summary>🧠 SQUAD IQ — Balance &amp; Strength Analysis<span class="iq-stage">STAGE 4B-1</span></summary><div id="squadIqBody" aria-live="polite"></div></details>
+<details class="squad-iq" aria-label="Sohag Squad IQ balance and strength analysis"><summary>🧠 SQUAD IQ — Balance &amp; Strength Analysis<span class="iq-stage">STAGE 4B-2</span></summary><div id="squadIqBody" aria-live="polite"></div></details>
 </div>
 <div id="swapBanner" class="swap-banner" hidden></div>
 <div class="squad-wrap"><div class="pitch" id="pitch"></div><aside class="team-panel" id="teamPanel" aria-label="Team stats"></aside></div>
@@ -2854,23 +2863,23 @@ function iqSlotRelevantScore(slot,mode,view){
 function iqVulnerabilities(sq,mode,view,calc){
  sq=sq||squad;mode=mode||iqMode;view=view||iqView;calc=calc||iqCalcAll(sq,mode,view);
  const flags=[],conf=view==='est'?'EST':'EXACT';
- const add=(type,severity,title,detail,evidence,confidence)=>flags.push({type,severity,title,detail,evidence,confidence:confidence||conf});
+ const add=(type,severity,title,detail,evidence,confidence,extra)=>flags.push({type,severity,title,detail,evidence,confidence:confidence||conf,...(extra||{})});
  const empty=sq.filter(s=>!s.p),picked=sq.filter(s=>s.p);
  if(empty.length)add('empty',empty.length>=3?'high':'medium','Empty / incomplete slots',
   `${empty.length} empty slot${empty.length>1?'s':''}: ${empty.map(s=>s.pos).join(', ')}. Assessments are projected over ${picked.length}/11 occupied slots.`,
-  `Empty slots are unknown, not poor players. Coverage ${picked.length}/11 (${iqPct(picked.length/11)}); category coverage below 70% remains qualitative.`,'PROVISIONAL');
+  `Empty slots are unknown, not poor players. Coverage ${picked.length}/11 (${iqPct(picked.length/11)}); category coverage below 70% remains qualitative.`,'PROVISIONAL',{slots:sq.map((s,i)=>s.p?-1:i).filter(i=>i>=0)});
  // Weakest slots: position-aware relevant score and effective base vs line medians; ties all retained.
  Object.entries(IQ_LINES).forEach(([line,positions])=>{
-  const slots=sq.filter(s=>s.p&&positions.includes(s.pos)).map(s=>{
+  const slots=sq.map((s,i)=>({s,i})).filter(x=>x.s.p&&positions.includes(x.s.pos)).map(({s,i})=>{
    const rel=iqSlotRelevantScore(s,mode,view),fit=posFit(s.p,s.pos,slotInit(s).rank||0);
-   return{slot:s,rel,fit,eff:s.p.ovr-fit.pen};});
+   return{slot:s,index:i,rel,fit,eff:s.p.ovr-fit.pen};});
   if(slots.length<2)return;
   const medScore=iqMedian(slots.map(x=>x.rel.score)),medEff=iqMedian(slots.map(x=>x.eff));
   slots.forEach(x=>{const gap=medScore-x.rel.score,effGap=medEff-x.eff;
    if(gap>=10||effGap>=3)add('weakest-slot',gap>=15||effGap>=5?'high':'medium',
     `Weakest-slot risk — ${x.slot.pos} ${x.slot.p.name}`,
     `${x.slot.p.name} is below the ${line} line median on position-relevant attributes, not raw OVR alone.`,
-    `${line} relevant score ${iqFmt(x.rel.score)} vs line median ${iqFmt(medScore)} (gap ${iqFmt(gap)}, threshold 10). Effective base ${x.eff} vs line median ${iqFmt(medEff)} (gap ${iqFmt(effGap)}, threshold 3; fit penalty ${x.fit.pen} EST). All equally weak slots are shown.`);});});
+    `${line} relevant score ${iqFmt(x.rel.score)} vs line median ${iqFmt(medScore)} (gap ${iqFmt(gap)}, threshold 10). Effective base ${x.eff} vs line median ${iqFmt(medEff)} (gap ${iqFmt(effGap)}, threshold 3; fit penalty ${x.fit.pen} EST). All equally weak slots are shown.`,undefined,{slot:x.index,line});});});
  // Weakest category from Stage 4A
  const cats=['balance','attack','defence','midfield'].map(k=>calc[k]);
  const numeric=cats.filter(r=>!r.qualitative);
@@ -2878,43 +2887,44 @@ function iqVulnerabilities(sq,mode,view,calc){
   numeric.filter(r=>r.score===min).forEach(r=>add('weakest-category',r.band==='Weak'?'high':r.band==='Developing'?'medium':'low',
    `Weakest category — ${IQ_TITLES[r.cat]}`,
    `${IQ_TITLES[r.cat]} is the lowest Stage 4A assessment at ${iqFmt(r.score)} (${r.band}).`,
-   `Stage 4A ${mode==='manager'?'Manager Mode':mode.toUpperCase()} score ${iqFmt(r.score)}, coverage ${r.occupied}/${r.relevant}. Ties are all shown.`,r.confidence));}
+   `Stage 4A ${mode==='manager'?'Manager Mode':mode.toUpperCase()} score ${iqFmt(r.score)}, coverage ${r.occupied}/${r.relevant}. Ties are all shown.`,r.confidence,{cat:r.cat}));}
  cats.filter(r=>r.qualitative).forEach(r=>add('coverage','info',`Limited data — ${IQ_TITLES[r.cat]}`,
   `No numerical ${IQ_TITLES[r.cat]} assessment: coverage ${r.occupied}/${r.relevant} (${iqPct(r.coverage)}).`,
-  'Below the 70% coverage threshold this is qualitative only. Missing players are unknown, not poor.','PROVISIONAL'));
+  'Below the 70% coverage threshold this is qualitative only. Missing players are unknown, not poor.','PROVISIONAL',{cat:r.cat}));
  // Fit flags
- sq.filter(s=>s.p).forEach(s=>{const rank=slotInit(s).rank||0,f=posFit(s.p,s.pos,rank);
+ sq.forEach((s,slotIndex)=>{if(!s.p)return;const rank=slotInit(s).rank||0,f=posFit(s.p,s.pos,rank);
   if(f.kind==='alt')add('fit',rank>=6?'low':'medium',`Alternative position — ${s.pos} ${s.p.name}`,
    rank>=6?'Verified alternative position; Rank 6 removes the estimated penalty.':'Verified alternative position with an estimated penalty below Rank 6.',
-   `Natural position ${s.p.pos}; slot ${s.pos}; penalty −${f.pen} EST; current Rank ${rank}.`,'EST');
+   `Natural position ${s.p.pos}; slot ${s.pos}; penalty −${f.pen} EST; current Rank ${rank}.`,'EST',{slot:slotIndex});
   else if(f.kind==='oop')add('fit','high',`Out of position — ${s.pos} ${s.p.name}`,
    'No verified natural/alternative fit for this slot in available data.',
-   `Natural position ${s.p.pos}; slot ${s.pos}; penalty −${f.pen} EST. Missing alt data is not proof the player cannot play there.`,'EST');});
+   `Natural position ${s.p.pos}; slot ${s.pos}; penalty −${f.pen} EST. Missing alt data is not proof the player cannot play there.`,'EST',{slot:slotIndex});});
  // Line imbalance
  const bal=calc.balance,lineVals=Object.entries(bal.lines).filter(([,l])=>l.value!==null);
  if(lineVals.length===3){const vals=lineVals.map(([,l])=>l.value),spread=Math.max(...vals)-Math.min(...vals);
   if(spread>=10)add('line-imbalance',spread>=20?'high':'medium','Line imbalance',
    `Attack/midfield/defence line indices differ by ${iqFmt(spread)} points.`,
-   lineVals.map(([k,l])=>`${k} ${iqFmt(l.value)}`).join(' · ')+`. Spread score ${iqFmt(bal.spreadScore)} from Stage 4A Balance.`);}
+   lineVals.map(([k,l])=>`${k} ${iqFmt(l.value)}`).join(' · ')+`. Spread score ${iqFmt(bal.spreadScore)} from Stage 4A Balance.`,
+   undefined,{line:[...lineVals].sort((a,b)=>a[1].value-b[1].value)[0][0]});}
  // Dependency: share of line key-attribute total; threshold max(25%,1.25x equal share)
  const keyByLine={defence:'def',midfield:'pas',attack:'sho'};
  Object.entries(IQ_LINES).forEach(([line,positions])=>{
-  const slots=sq.filter(s=>s.p&&positions.includes(s.pos));if(slots.length<2)return;
+  const slotEntries=sq.map((s,i)=>({s,i})).filter(x=>x.s.p&&positions.includes(x.s.pos));const slots=slotEntries.map(x=>x.s);if(slots.length<2)return;
   const key=keyByLine[line],total=slots.reduce((t,s)=>t+iqAttr(s,key,view),0);if(!total)return;
   const threshold=Math.max(25,125/slots.length);
-  slots.forEach(s=>{const share=iqAttr(s,key,view)/total*100;
+  slotEntries.forEach(({s,i})=>{const share=iqAttr(s,key,view)/total*100;
    if(share>threshold)add('dependency','info',`Single-player dependency risk — ${line}`,
     `${s.p.name} (${s.pos}) contributes ${share.toFixed(1)}% of the ${line} line's ${key.toUpperCase()} total. This is a risk indicator, not automatically a weakness.`,
-    `${key.toUpperCase()} ${iqFmt(iqAttr(s,key,view))} of line total ${iqFmt(total)} = ${share.toFixed(1)}%. Flag threshold ${threshold.toFixed(1)}% (above 25% and 1.25× equal share for ${slots.length} players).`);});});
+    `${key.toUpperCase()} ${iqFmt(iqAttr(s,key,view))} of line total ${iqFmt(total)} = ${share.toFixed(1)}%. Flag threshold ${threshold.toFixed(1)}% (above 25% and 1.25× equal share for ${slots.length} players).`,undefined,{slot:i,line});});});
  // Formation coverage
  Object.entries(IQ_LINES).forEach(([line,positions])=>{
   const slots=sq.filter(s=>positions.includes(s.pos)),occ=slots.filter(s=>s.p);
   if(slots.length&&!occ.length)add('formation','high',`Formation coverage — ${line}`,
-   `No occupied ${line} slots in the current formation selection.`,`${line} slots: ${slots.map(s=>s.pos).join(', ')}.`,'PROVISIONAL');
+   `No occupied ${line} slots in the current formation selection.`,`${line} slots: ${slots.map(s=>s.pos).join(', ')}.`,'PROVISIONAL',{line});
   else if(occ.length&&!occ.some(s=>posFit(s.p,s.pos,slotInit(s).rank||0).kind==='ok'))
    add('formation','medium',`Formation coverage — ${line}`,
     `No natural-position player currently covers the ${line} line.`,
-    occ.map(s=>`${s.pos}: ${s.p.name} (natural ${s.p.pos})`).join('; ')+'. Penalties are EST.','EST');});
+    occ.map(s=>`${s.pos}: ${s.p.name} (natural ${s.p.pos})`).join('; ')+'. Penalties are EST.','EST',{line});});
  if(bal.left!==null&&bal.right!==null&&Math.abs(bal.left-bal.right)>=3)
   add('formation','medium','Formation coverage — left/right imbalance',
    `Left mean base OVR ${iqFmt(bal.left)} vs right ${iqFmt(bal.right)}.`,
@@ -2933,6 +2943,340 @@ function iqVulnHtml(v){
   `<div class="iq-flag ${f.severity}"><div class="iq-flag-head"><span class="iq-sev">${f.severity.toUpperCase()}</span><b>${esc(f.title)}</b><span class="note">${esc(f.confidence)}</span></div>
    <p>${esc(f.detail)}</p><details class="iq-evidence"><summary>Evidence</summary><div class="iq-ev-body">${esc(f.evidence)}</div></details></div>`).join('')+'</div></div>';}
 
+/* Stage 4B-2: TOP PRIORITIES & SMART RECOMMENDATIONS.
+   Transparent tiers only: Squad Weaknesses always before Upgrade
+   Opportunities; benefits are never blended into one score. Team OVR is
+   not presented as a tactical/attribute improvement. All projections use
+   production teamRating() via Player Fit / OVR Lab simulations on clones;
+   actual changes still go through their preview/apply flows (one Undo). */
+let iqPriorityState={sig:'',items:[]},iqPriorityMsg='',iqPriorityMsgSig='',iqPriorityCache={key:'',items:null};
+let iqPriorityAsyncHooked=false;
+const iqPriorityModeLabel=()=>iqMode==='manager'?'Manager':iqMode.toUpperCase();
+function iqPrioritySignature(){
+ return [squadSignature(),iqMode,iqView,ACQ.state,fitMeta.state].join('|');}
+function iqFitPointsFor(p,pos,rank){
+ if(!p)return 0;const f=posFit(p,pos,rank||0);
+ return f.kind==='ok'?100:f.kind==='alt'?((rank||0)>=6?85:70):25;}
+function iqPriorityCandidateScore(c,cat){
+ if(cat==='balance'||!IQ_GROUPS[cat]||!IQ_GROUPS[cat].includes(squad[c.slot].pos))return null;
+ const slot={pos:squad[c.slot].pos,p:c.p,rank:0,train:0,skills:[0,0,0,0,0,0]};
+ return Object.entries(IQ_WEIGHTS[cat][iqMode])
+  .reduce((t,[k,w])=>t+iqNorm(iqAttr(slot,k,iqView))*w,0);}
+function iqPriorityCurrentScore(i,cat){
+ if(cat==='balance'||!squad[i].p||!IQ_GROUPS[cat].includes(squad[i].pos))return null;
+ return Object.entries(IQ_WEIGHTS[cat][iqMode])
+  .reduce((t,[k,w])=>t+iqNorm(iqAttr(squad[i],k,iqView))*w,0);}
+function iqPriorities(calc,vuln){
+ calc=calc||iqCalcAll(squad,iqMode,iqView);
+ vuln=vuln||iqVulnerabilities(squad,iqMode,iqView,calc);
+ const sig=iqPrioritySignature();
+ if(iqPriorityCache.key===sig&&iqPriorityCache.items){
+  iqPriorityState={sig,items:iqPriorityCache.items};return iqPriorityCache.items;}
+ const picked=squad.filter(s=>s.p).length;
+ const rating=storedTeamRating(),curTeamOvr=rating.teamOvr;
+ const candCache=new Map();
+ const candidates=i=>{
+  if(candCache.has(i))return candCache.get(i);
+  const res=fitCandidates(i,{oop:false});
+  res.list.forEach(c=>{
+   c.meta=fitMetaFor(c.p,res.pos,iqPriorityModeLabel());
+   const cur=squad[i];
+   c._fitPointGain=cur.p?iqFitPointsFor(c.p,cur.pos,0)-iqFitPointsFor(cur.p,cur.pos,cur.rank||0):null;
+   c._penGain=cur.p?posFit(cur.p,cur.pos,cur.rank||0).pen-c.pen0:null;
+   c._catDelta={};c._balanceDelta=undefined;});
+  candCache.set(i,res);return res;};
+ const catDelta=(i,c,cat)=>{
+  if(c._catDelta[cat]!==undefined)return c._catDelta[cat];
+  let d=null;
+  if(squad[i].p&&calc[cat]&&calc[cat].occupied){
+   const candScore=iqPriorityCandidateScore(c,cat),curScore=iqPriorityCurrentScore(i,cat);
+   if(candScore!==null&&curScore!==null)d=(candScore-curScore)/calc[cat].occupied;}
+  c._catDelta[cat]=d;return d;};
+ const balanceDelta=(i,c)=>{
+  if(c._balanceDelta!==undefined)return c._balanceDelta;
+  let d=null;
+  if(calc.balance.score!==null){
+   const clone=squad.map(x=>({...x}));
+   clone[i]={...clone[i],p:c.p,rank:0,train:0,skills:[0,0,0,0,0,0]};
+   const b=iqCalcBalance(clone,iqView);
+   if(b.score!==null)d=b.score-calc.balance.score;}
+  c._balanceDelta=d;return d;};
+ const stableCmp=(a,b)=>a.p.stable_id<b.p.stable_id?-1:a.p.stable_id>b.p.stable_id?1:0;
+ const metaVal=c=>c.meta?c.meta.rating:-1;
+ const bestCandidate=(i,predicate,sorter)=>{
+  const res=candidates(i);
+  const pool=res.list.filter(c=>predicate(c,res));
+  pool.sort(sorter);
+  return pool.length?{res,cand:pool[0]}:null;};
+ const confidenceFor=(benefit,i,cand)=>{
+  if(picked<11)return'PROVISIONAL';
+  if(benefit==='POSITION FIT')return'EST';
+  if(iqView==='est'&&benefit!=='TEAM OVR')return'EST';
+  const cur=i===null||i===undefined?null:squad[i];
+  if(cur&&cur.p&&posFit(cur.p,cur.pos,cur.rank||0).kind!=='ok')return'EST';
+  if(cand&&cand.kind!=='ok')return'EST';
+  return'EXACT';};
+ const teamText=cand=>curTeamOvr===null
+  ?`Projected Team OVR ${cand.proj}`
+  :`Projected Team OVR ${curTeamOvr} → ${cand.proj} (${cand.delta>0?'+':''}${cand.delta})`;
+ const tradeOffText=(cand,benefit)=>{
+  if(!cand||cand.delta===null)return'';
+  if(cand.delta<0&&benefit!=='TEAM OVR')
+   return ` Trade-off: the ${benefit.toLowerCase()} benefit improves, but Team OVR decreases by ${Math.abs(cand.delta)}.`;
+  if(cand.delta===0&&benefit!=='TEAM OVR')
+   return' Team OVR is unchanged — this is not an OVR improvement.';
+  if(cand.delta>0&&benefit!=='TEAM OVR')
+   return' Team OVR also rises; that is shown separately and is not used as evidence of the attribute/fit benefit.';
+  return'';};
+ const resetText=cand=>cand
+  ?` ${cand.p.name} would start Rank 0, Training 0, with no Skill Points — upgrades do not transfer.`:'';
+ const items=[];
+ const add=item=>{items.push(item);return item;};
+ const fitAction=(slot,cand,cat)=>({type:'fit',slot,candidateId:cand?cand.p.id:null,cat:cat||'overall',
+  label:cand?'🧭 Open Player Fit — preview candidate':'🧭 Open Player Fit'});
+ const severityRank=s=>({high:0,medium:1,low:2,info:3}[s]??2);
+
+ /* ---- A. Squad Weaknesses (always before Upgrade Opportunities) ---- */
+ const emptyIdx=squad.map((s,i)=>s.p?-1:i).filter(i=>i>=0);
+ if(emptyIdx.length){
+  const i=emptyIdx[0],res=candidates(i);
+  const cand=fitRankList(res.list,'overall')[0]||null;
+  add({group:'weakness',tier:0,severity:emptyIdx.length>=3?'high':'medium',slot:i,
+   benefit:'SQUAD BALANCE',title:`Complete the squad — ${squad[i].pos} is empty`,
+   affected:`${squad[i].pos} — Empty slot`,
+   why:`${emptyIdx.length} slot${emptyIdx.length>1?'s are':' is'} empty (${emptyIdx.map(x=>squad[x].pos).join(', ')}), so assessments are projected over ${picked}/11 players.`,
+   expected:cand?`Filling ${squad[i].pos} with ${cand.p.name} gives ${teamText(cand)} and complete-slot coverage for analysis.${resetText(cand)}`
+    :'Open Player Fit to choose a player for this slot; no candidate was found in the natural/verified-alt pool.',
+   evidence:`Empty slots are unknown, not poor players. All empty positions: ${emptyIdx.map(x=>squad[x].pos).join(', ')}. Candidate pool is natural + verified alternative positions only (out-of-position hidden).`,
+   confidence:'PROVISIONAL',action:fitAction(i,cand),magnitude:emptyIdx.length});}
+
+ const numericCats=['balance','attack','defence','midfield']
+  .map(k=>calc[k]).filter(r=>!r.qualitative);
+ if(numericCats.length){
+  const minScore=Math.min(...numericCats.map(r=>r.score));
+  const tied=numericCats.filter(r=>r.score===minScore);
+  if(minScore<75)tied.forEach(r=>{
+   let slot=null,cand=null,benefit='ATTRIBUTE',gain=null;
+   if(r.cat==='balance'){
+    benefit='SQUAD BALANCE';
+    const occupied=squad.map((s,i)=>({s,i})).filter(x=>x.s.p);
+    if(occupied.length){
+     slot=occupied.sort((a,b)=>
+      iqFitPointsFor(a.s.p,a.s.pos,a.s.rank||0)-iqFitPointsFor(b.s.p,b.s.pos,b.s.rank||0)||a.i-b.i)[0].i;
+     const found=bestCandidate(slot,c=>{const d=balanceDelta(slot,c);return d!==null&&d>=0.5;},
+      (a,b)=>balanceDelta(slot,b)-balanceDelta(slot,a)||fitDeltaSort(b)-fitDeltaSort(a)
+       ||b.eff0-a.eff0||metaVal(b)-metaVal(a)||stableCmp(a,b));
+     if(found){cand=found.cand;gain=balanceDelta(slot,cand);}}
+   }else{
+    const relevant=squad.map((s,i)=>({s,i,score:iqPriorityCurrentScore(i,r.cat)}))
+     .filter(x=>x.s.p&&x.score!==null).sort((a,b)=>a.score-b.score||a.i-b.i);
+    if(relevant.length){slot=relevant[0].i;
+     const found=bestCandidate(slot,c=>{const d=catDelta(slot,c,r.cat);return d!==null&&d>=0.5;},
+      (a,b)=>catDelta(slot,b,r.cat)-catDelta(slot,a,r.cat)||fitDeltaSort(b)-fitDeltaSort(a)
+       ||b.eff0-a.eff0||metaVal(b)-metaVal(a)||stableCmp(a,b));
+     if(found){cand=found.cand;gain=catDelta(slot,cand,r.cat);}}}
+   if(slot===null||!cand)return;
+   const s=squad[slot];
+   add({group:'weakness',tier:1,severity:r.band==='Weak'?'high':'medium',slot,benefit,
+    title:`Improve weakest category — ${IQ_TITLES[r.cat]}`,
+    affected:`${s.pos} — ${s.p.name}`,
+    why:`${IQ_TITLES[r.cat]} is the lowest Stage 4A assessment in ${iqMode==='manager'?'Manager Mode':iqMode.toUpperCase()} at ${iqFmt(r.score)} (${r.band}).`,
+    expected:`${cand.p.name} is projected to raise ${IQ_TITLES[r.cat]} by ${iqFmt(gain)} points. ${teamText(cand)}.${tradeOffText(cand,benefit)}${resetText(cand)}`,
+    evidence:`Stage 4A score ${iqFmt(r.score)}, coverage ${r.occupied}/${r.relevant}, confidence ${r.confidence}.`
+     +(tied.length>1?` Equally weak categories preserved: ${tied.map(x=>IQ_TITLES[x.cat]).join(', ')}.`:'')
+     +` Candidate ${cand.p.name} (${cand.p.ovr} OVR, ${cand.kind==='ok'?'natural position':cand.fitLabel+(cand.kind!=='ok'?' EST':'')}); benefit threshold is at least +0.50 category points.`,
+    confidence:confidenceFor(benefit,slot,cand),action:fitAction(slot,cand),
+    magnitude:75-r.score});});}
+
+ const weakFlags=vuln.flags.filter(f=>f.type==='weakest-slot'&&f.slot!==undefined);
+ const weakEqualText=weakFlags.length>1
+  ?` Equally flagged weakest slots preserved: ${weakFlags.map(f=>squad[f.slot].pos+' '+squad[f.slot].p.name).join('; ')}.`:'';
+ weakFlags.forEach(f=>{
+  const i=f.slot,s=squad[i];if(!s.p)return;
+  const rel=iqSlotRelevantScore(s,iqMode,iqView),cat=rel.cat;
+  const found=bestCandidate(i,c=>{const d=catDelta(i,c,cat);return d!==null&&d>=0.5;},
+   (a,b)=>catDelta(i,b,cat)-catDelta(i,a,cat)||fitDeltaSort(b)-fitDeltaSort(a)
+    ||b.eff0-a.eff0||metaVal(b)-metaVal(a)||stableCmp(a,b));
+  if(!found)return;const cand=found.cand,gain=catDelta(i,cand,cat);
+  add({group:'weakness',tier:2,severity:f.severity,slot:i,benefit:'ATTRIBUTE',
+   title:`Strengthen weakest slot — ${s.pos}`,
+   affected:`${s.pos} — ${s.p.name}`,
+   why:f.detail,
+   expected:`${cand.p.name} is projected to raise ${IQ_TITLES[cat]} by ${iqFmt(gain)} points. ${teamText(cand)}.${tradeOffText(cand,'ATTRIBUTE')}${resetText(cand)}`,
+   evidence:f.evidence+weakEqualText+` Candidate ${cand.p.name} (${cand.p.ovr} OVR, ${cand.kind==='ok'?'natural position':cand.fitLabel+' EST'}).`,
+   confidence:confidenceFor('ATTRIBUTE',i,cand),action:fitAction(i,cand),
+   magnitude:severityRank(f.severity)*-10+gain});});
+
+ vuln.flags.filter(f=>f.type==='fit'&&f.slot!==undefined).forEach(f=>{
+  const i=f.slot,s=squad[i];if(!s.p)return;
+  const found=bestCandidate(i,c=>c.kind==='ok'&&c._fitPointGain>0,
+   (a,b)=>b._fitPointGain-a._fitPointGain
+    ||((catDelta(i,b,iqSlotRelevantScore(s,iqMode,iqView).cat)??-999)
+      -(catDelta(i,a,iqSlotRelevantScore(s,iqMode,iqView).cat)??-999))
+    ||fitDeltaSort(b)-fitDeltaSort(a)||b.eff0-a.eff0||metaVal(b)-metaVal(a)||stableCmp(a,b));
+  if(!found)return;const cand=found.cand;
+  add({group:'weakness',tier:3,severity:f.severity,slot:i,benefit:'POSITION FIT',
+   title:`Fix position fit — ${s.pos}`,
+   affected:`${s.pos} — ${s.p.name} (natural ${s.p.pos})`,
+   why:f.detail,
+   expected:`${cand.p.name} is a natural ${s.pos}, removing the current fit penalty EST. ${teamText(cand)}.${tradeOffText(cand,'POSITION FIT')}${resetText(cand)}`,
+   evidence:f.evidence+` Candidate fit points ${iqFitPointsFor(cand.p,s.pos,0)} vs current ${iqFitPointsFor(s.p,s.pos,s.rank||0)} in Stage 4A Balance.`,
+   confidence:confidenceFor('POSITION FIT',i,cand),action:fitAction(i,cand),
+   magnitude:cand._fitPointGain});});
+
+ vuln.flags.filter(f=>f.type==='line-imbalance'||f.type==='formation').forEach(f=>{
+  let slot=null;
+  if(f.line&&IQ_LINES[f.line]){
+   const slots=squad.map((s,i)=>({s,i})).filter(x=>x.s.p&&IQ_LINES[f.line].includes(x.s.pos));
+   if(slots.length)slot=slots.sort((a,b)=>
+    iqSlotRelevantScore(a.s,iqMode,iqView).score-iqSlotRelevantScore(b.s,iqMode,iqView).score||a.i-b.i)[0].i;
+  }else if(calc.balance.left!==null&&calc.balance.right!==null
+    &&Math.abs(calc.balance.left-calc.balance.right)>=3){
+   const side=calc.balance.left<calc.balance.right?['LB','LM','LW']:['RB','RM','RW'];
+   const slots=squad.map((s,i)=>({s,i})).filter(x=>x.s.p&&side.includes(x.s.pos));
+   if(slots.length)slot=slots.sort((a,b)=>a.s.p.ovr-b.s.p.ovr||a.i-b.i)[0].i;
+  }else if(calc.balance.wide!==null&&calc.balance.centre!==null
+    &&Math.abs(calc.balance.wide-calc.balance.centre)>=3){
+   const group=calc.balance.wide<calc.balance.centre
+    ?['LB','RB','LM','RM','LW','RW']:['CB','CDM','CM','CAM','ST','CF'];
+   const slots=squad.map((s,i)=>({s,i})).filter(x=>x.s.p&&group.includes(x.s.pos));
+   if(slots.length)slot=slots.sort((a,b)=>a.s.p.ovr-b.s.p.ovr||a.i-b.i)[0].i;
+  }
+  if(slot===null||!squad[slot].p)return;
+  const found=bestCandidate(slot,c=>{const d=balanceDelta(slot,c);return d!==null&&d>=0.5;},
+   (a,b)=>balanceDelta(slot,b)-balanceDelta(slot,a)||fitDeltaSort(b)-fitDeltaSort(a)
+    ||b.eff0-a.eff0||metaVal(b)-metaVal(a)||stableCmp(a,b));
+  if(!found)return;const cand=found.cand,s=squad[slot],gain=balanceDelta(slot,cand);
+  add({group:'weakness',tier:4,severity:f.severity,slot,benefit:'SQUAD BALANCE',
+   title:`Improve squad balance — ${s.pos}`,
+   affected:`${s.pos} — ${s.p.name}`,
+   why:f.detail,
+   expected:`${cand.p.name} is projected to raise Squad Balance by ${iqFmt(gain)} points. ${teamText(cand)}.${tradeOffText(cand,'SQUAD BALANCE')}${resetText(cand)}`,
+   evidence:f.evidence+` Balance benefit is distribution/fit evidence only; it is not inferred from Team OVR.`,
+   confidence:confidenceFor('SQUAD BALANCE',slot,cand),action:fitAction(slot,cand),
+   magnitude:gain});});
+
+ /* ---- B. Upgrade Opportunities ---- */
+ if(picked&&curTeamOvr!==null){
+  const target=curTeamOvr+1;
+  const search=ovrSearch(target,0);
+  if(search.best&&search.best.inc>0){
+   const path=enrichOvrPath(search.best,'Minimum rank-only path',target);
+   const moveSlots=[...new Set(path.moves.map(m=>m.slot))];
+   const allBelowRank6=path.moves.every(m=>(squad[m.slot].rank||0)<6);
+   if(allBelowRank6){
+    const affected=path.moves.map(m=>`${squad[m.slot].pos} ${squad[m.slot].p.name} Rank ${m.fromRank} → ${m.toRank}`).join('; ');
+    const penaltyInvolved=path.moves.some(m=>posFit(squad[m.slot].p,squad[m.slot].pos,m.fromRank).kind!=='ok'
+      ||posFit(squad[m.slot].p,squad[m.slot].pos,m.toRank).kind!=='ok');
+    add({group:'upgrade',tier:20,severity:'info',slot:moveSlots.length===1?moveSlots[0]:null,
+     slots:moveSlots,benefit:'TEAM OVR',title:`Reach Team OVR ${target} by rank upgrades`,
+     affected,
+     why:`This is the minimum rank-only path found by OVR Lab: ${path.inc} rank increment${path.inc===1?'':'s'}, no replacements, players already at Rank 6 excluded.`,
+     expected:`Team OVR ${curTeamOvr} → ${path.finalOvr}. This is a TEAM OVR benefit only; it does not by itself improve attributes or squad balance${penaltyInvolved?' (any alternative-position penalty change is EST and shown separately in OVR Lab)':''}.`,
+     evidence:path.steps.map(st=>`${st.text} Team OVR ${st.teamBefore} → ${st.teamAfter}.`).join(' ')
+      +` Badges held at ${teamBadges}; Training/Skills preserved by rank upgrades.`,
+     confidence:picked<11?'PROVISIONAL':penaltyInvolved?'EST':'EXACT',
+     action:{type:'ovr',target,label:`🎯 Open OVR Lab — target ${target}`},
+     magnitude:-path.inc});}}}
+
+ squad.forEach((s,i)=>{
+  if(!s.p)return;
+  const res=candidates(i);
+  const best=fitRankList(res.list,'overall')[0]||null;
+  if(best&&best.delta!==null&&best.delta>0){
+   add({group:'upgrade',tier:21,severity:'info',slot:i,benefit:'TEAM OVR',
+    title:`Replacement raises Team OVR — ${s.pos}`,
+    affected:`${s.pos} — ${s.p.name} → ${best.p.name}`,
+    why:`${best.p.name} is the best Player Fit replacement for ${s.pos} by projected Team OVR improvement, then effective base and ${iqPriorityModeLabel()} Meta Rating.`,
+    expected:`${teamText(best)} at Rank 0. This TEAM OVR gain is not claimed as a tactical or attribute improvement.${resetText(best)}`,
+    evidence:`Current effective base ${res.current.eff}; candidate effective base ${best.eff0} (${best.kind==='ok'?'natural position':best.fitLabel+' EST'}). Rank 6 potential Team OVR ${best.proj6??'—'}. Duplicate names already in the squad are excluded.`,
+    confidence:confidenceFor('TEAM OVR',i,best),action:fitAction(i,best),
+    magnitude:best.delta*100+(best.eff0-res.current.eff)});}
+  if(s.pos==='GK')return;
+  const relCat=iqSlotRelevantScore(s,iqMode,iqView).cat;
+  const found=bestCandidate(i,c=>{
+    if(c.delta===null||c.delta>0)return false;
+    const d=catDelta(i,c,relCat);
+    return(d!==null&&d>=1)||(c.kind==='ok'&&c._fitPointGain>0);},
+   (a,b)=>{
+    const da=catDelta(i,a,relCat)??-999,db=catDelta(i,b,relCat)??-999;
+    return db-da||b._fitPointGain-a._fitPointGain||fitDeltaSort(b)-fitDeltaSort(a)
+     ||b.eff0-a.eff0||metaVal(b)-metaVal(a)||stableCmp(a,b);});
+  if(found){
+   const cand=found.cand,gain=catDelta(i,cand,relCat);
+   const benefit=gain!==null&&gain>=1?'ATTRIBUTE':'POSITION FIT';
+   add({group:'upgrade',tier:22,severity:'info',slot:i,benefit,
+    title:benefit==='ATTRIBUTE'?`Replacement improves attributes — ${s.pos}`:`Replacement improves position fit — ${s.pos}`,
+    affected:`${s.pos} — ${s.p.name} → ${cand.p.name}`,
+    why:benefit==='ATTRIBUTE'
+     ?`${cand.p.name} improves the position-relevant ${IQ_TITLES[relCat]} assessment without raising Team OVR.`
+     :`${cand.p.name} is a natural ${s.pos} and improves position fit without raising Team OVR.`,
+    expected:(benefit==='ATTRIBUTE'
+      ?`${IQ_TITLES[relCat]} is projected to rise by ${iqFmt(gain)} points. `:'')
+     +`${teamText(cand)}.${tradeOffText(cand,benefit)}${resetText(cand)}`,
+    evidence:`Candidate ${cand.p.name} (${cand.p.ovr} OVR, ${cand.kind==='ok'?'natural position':cand.fitLabel+' EST'}); current effective base ${res.current.eff}, candidate effective base ${cand.eff0}. Benefit threshold: at least +1.00 category points or a natural-fit gain.`,
+    confidence:confidenceFor(benefit,i,cand),action:fitAction(i,cand),
+    magnitude:(gain||0)+cand._fitPointGain/100});}});
+
+ items.sort((a,b)=>(a.group===b.group?0:a.group==='weakness'?-1:1)
+  ||a.tier-b.tier||severityRank(a.severity)-severityRank(b.severity)
+  ||(b.magnitude||0)-(a.magnitude||0)
+  ||((a.slot??99)-(b.slot??99))||a.title.localeCompare(b.title));
+ const used=new Map(),selected=[];
+ items.forEach(item=>{
+  const slots=item.slots&&item.slots.length?item.slots:(item.slot===null||item.slot===undefined?[]:[item.slot]);
+  const keys=slots.length?slots.map(slot=>slot+'|'+item.benefit):['squad|'+item.benefit+'|'+item.title];
+  const clash=keys.map(k=>used.get(k)).find(Boolean);
+  if(clash){
+   if(clash.group==='weakness'&&item.group==='weakness'
+     &&!clash.evidence.includes(item.title))
+    clash.evidence+=` Also preserved: ${item.title} — ${item.why}`;
+   return;}
+  if(selected.length>=3)return;
+  keys.forEach(k=>used.set(k,item));
+  selected.push(item);});
+ iqPriorityCache={key:sig,items:selected};
+ iqPriorityState={sig,items:selected};
+ return selected;}
+function iqPrioritiesHtml(items){
+ const head='<div class="iq-priorities"><h3>🏆 TOP PRIORITIES</h3>'
+  +'<p class="note">Up to three meaningful actions from your actual squad. Squad Weaknesses rank before Upgrade Opportunities. TEAM OVR, ATTRIBUTE, POSITION FIT and SQUAD BALANCE benefits are shown separately — an OVR gain is not presented as a tactical improvement.</p>'
+  +(iqPriorityMsg&&iqPriorityMsgSig===iqPrioritySignature()?`<div class="lab-slot-msg" role="status">${esc(iqPriorityMsg)}</div>`:'');
+ if(!items.length)return head
+  +'<p class="note">No meaningful priority improvements found at the current thresholds. This is an honest empty state: no generic recommendation has been generated.</p></div>';
+ const benefitCls=b=>b.toLowerCase().replace(/ /g,'-');
+ return head+'<div class="iq-priority-list">'+items.map((p,idx)=>
+  `<article class="iq-priority ${p.group}">
+    <div class="iq-priority-head"><span class="iq-priority-num" aria-label="Priority ${idx+1}">${idx+1}</span>
+     <div><b>${esc(p.title)}</b><div class="note">${p.group==='weakness'?'Squad Weakness':'Upgrade Opportunity'} · ${esc(p.affected)}</div></div>
+     <span class="iq-benefit ${benefitCls(p.benefit)}">${esc(p.benefit)}</span></div>
+    <p><b>Why:</b> ${esc(p.why)}</p>
+    <p><b>Expected benefit:</b> ${esc(p.expected)}</p>
+    <p class="note">Confidence: <b>${esc(p.confidence)}</b></p>
+    <details class="iq-evidence"><summary>Supporting evidence</summary>
+     <div class="iq-ev-body">${esc(p.evidence)}</div></details>
+    <button class="iq-priority-action" onclick="iqPriorityAction(${idx})">${esc(p.action.label)}</button>
+   </article>`).join('')+'</div></div>';}
+function iqPriorityScroll(id){
+ const el=document.getElementById(id);
+ if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function iqPriorityAction(idx){
+ if(!iqPriorityState||iqPriorityState.sig!==iqPrioritySignature()){
+  iqPriorityMsg='⚠ Squad changed since these priorities were generated — priorities recalculated. Review the refreshed cards before acting.';
+  iqPriorityCache={key:'',items:null};drawSquadIq();
+  iqPriorityMsgSig=iqPriorityState.sig;drawSquadIq();return;}
+ const item=iqPriorityState.items[idx];if(!item)return;
+ iqPriorityMsg='';iqPriorityMsgSig='';
+ if(item.action.type==='fit'){
+  fitMode=iqPriorityModeLabel();fitCat=item.action.cat||'overall';fitShowOop=false;
+  fitSelectSlot(item.action.slot);
+  if(item.action.candidateId!==null&&item.action.candidateId!==undefined)
+   fitPreviewCand(item.action.candidateId);
+  iqPriorityScroll('playerFitPanel');return;}
+ if(item.action.type==='ovr'){
+  setOvrTarget(item.action.target);findUpgradePaths();
+  iqPriorityScroll('ovrLabPanel');}}
+
 function drawSquadIq(){
  const body=document.getElementById('squadIqBody');if(!body)return;
  const r=iqCalcAll(squad,iqMode,iqView);
@@ -2949,13 +3293,18 @@ function drawSquadIq(){
   +iqCard(r.defence,iqCategoryEvidence(r.defence,iqMode,iqView))
   +iqCard(r.midfield,iqCategoryEvidence(r.midfield,iqMode,iqView))
   +'</div>';
- html+=iqVulnHtml(iqVulnerabilities(squad,iqMode,iqView,r));
+ const vuln=iqVulnerabilities(squad,iqMode,iqView,r);
+ html+=iqVulnHtml(vuln);
+ html+=iqPrioritiesHtml(iqPriorities(r,vuln));
+ if(!iqPriorityAsyncHooked&&(['idle','loading'].includes(fitMeta.state)||['idle','loading'].includes(ACQ.state))){iqPriorityAsyncHooked=true;
+  Promise.allSettled([fitEnsureMeta(),acqEnsure()]).then(()=>{iqPriorityAsyncHooked=false;drawSquadIq();});}
  html+=`<p class="note">🧤 Goalkeeper is excluded from outfield means and assessed separately${r.gk?`: ${esc(r.gk.name)} ${r.gk.ovr} OVR in the GK slot`:' — GK slot is currently empty'}.</p>`;
  body.innerHTML=html;}
 window.__squadIq={calcAll:iqCalcAll,category:iqCalcCategory,balance:iqCalcBalance,
  norm:iqNorm,band:iqBand,weights:IQ_WEIGHTS,groups:IQ_GROUPS,
  setMode:iqSetMode,setView:iqSetView,draw:drawSquadIq,vulnerabilities:iqVulnerabilities,lines:IQ_LINES,median:iqMedian,
- getState:()=>({mode:iqMode,view:iqView})};
+ priorities:iqPriorities,priorityAction:iqPriorityAction,prioritySignature:iqPrioritySignature,
+ getPriorities:()=>iqPriorityState.items,getState:()=>({mode:iqMode,view:iqView})};
 
 
 function slotActions(i){const s=slotInit(squad[i]),p=s.p;if(!p){pick(i);return;}
