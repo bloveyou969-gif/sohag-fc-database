@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TOP META PLAYERS Stage 2 — offline deterministic rankings generator.
+"""TOP META PLAYERS Stage 2 + Two-Category Stage A — offline deterministic rankings generator.
 
 Reads data/players.json, data/meta.json, data/info.json and
 data/methodology.json; writes data/meta-rankings.json (top 25 per
@@ -14,8 +14,15 @@ score or order. Ties: unrounded CoreScore -> OVR -> stable ID.
 CF is architecture-only: no natural CF ranking is published until
 natural CF cards exist.
 
-No-churn: if data_hash and methodology_hash match the existing output,
-the file (including generated_at) is left untouched unless --force.
+Stage A categories: OPEN META (all eligible) and F2P META (only
+f2p:true verified). Identical methodology for both; F2P status is an
+eligibility filter only and never affects rating or order. f2p:false
+means unclassified acquisition status, OPEN only, never Premium.
+Existing top-level "rankings" (OPEN) kept for Stage 3 UI compatibility.
+
+No-churn: if data_hash, methodology_hash and generator_version match
+the existing output, the file (including generated_at) is left
+untouched unless --force. A generator change regenerates once.
 """
 import argparse
 import hashlib
@@ -29,6 +36,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CATS = ["pac", "sho", "pas", "dri", "def", "phy"]
+GENERATOR_VERSION = "stageA-1"
+CATEGORIES = ("OPEN", "F2P")
 
 
 def sha256_bytes(b):
@@ -118,6 +127,7 @@ def build(players, meta, info, meth, generated_at, data_hash, meth_hash):
     tiers = meth["tiers"]
     top_n = meth["published_ranking_size"]
     rankings = {}
+    categories = {c: {} for c in CATEGORIES}
     distribution = {}
     for mode in meth["modes"]:
         weights = meth["weights"][mode]
@@ -137,16 +147,27 @@ def build(players, meta, info, meth, generated_at, data_hash, meth_hash):
             "tiers": {t["label"]: tier_counts.get(t["label"], 0) for t in tiers},
         }
         rankings[mode] = {}
+        for c in CATEGORIES:
+            categories[c][mode] = {}
         for pos in meth["positions"]:
             natural = [p for p in players if p["pos"] == pos]
             if pos in meth.get("unpublished_positions", {}) or not natural:
+                reason = meth.get("unpublished_positions", {}).get(
+                    pos, "No natural-position cards in database.")
                 rankings[mode][pos] = {
                     "published": False,
-                    "reason": meth.get("unpublished_positions", {}).get(
-                        pos, "No natural-position cards in database."),
+                    "reason": reason,
                     "natural_card_count": len(natural),
                     "players": [],
                 }
+                for c in CATEGORIES:
+                    categories[c][mode][pos] = {
+                        "published": False,
+                        "reason": reason,
+                        "natural_card_count": len(natural),
+                        "eligible_count": 0,
+                        "players": [],
+                    }
                 continue
             entries = []
             for p in natural:
@@ -155,6 +176,7 @@ def build(players, meta, info, meth, generated_at, data_hash, meth_hash):
                 ctx = context_for(p, meta, info)
                 entries.append({
                     "_core_unrounded": core,
+                    "_f2p": bool(p.get("f2p")),
                     "id": p["id"],
                     "name": p["name"],
                     "position": pos,
@@ -169,21 +191,67 @@ def build(players, meta, info, meth, generated_at, data_hash, meth_hash):
                     "profile_route": f"#/player/{p['id']}",
                 })
             entries.sort(key=sort_key)
-            published = []
-            for idx, e in enumerate(entries[:top_n], start=1):
-                e = dict(e)
-                del e["_core_unrounded"]
-                published.append({"rank": idx, **e})
+
+            def publish(pool):
+                out = []
+                for idx, e in enumerate(pool[:top_n], start=1):
+                    e = dict(e)
+                    del e["_core_unrounded"]
+                    del e["_f2p"]
+                    out.append({"rank": idx, **e})
+                return out
+
+            # OPEN = all eligible; identical to legacy "rankings".
+            published = publish(entries)
             rankings[mode][pos] = {
                 "published": True,
                 "natural_card_count": len(natural),
                 "published_count": len(published),
                 "players": published,
             }
+            categories["OPEN"][mode][pos] = {
+                "published": True,
+                "natural_card_count": len(natural),
+                "eligible_count": len(entries),
+                "published_count": len(published),
+                "players": published,
+            }
+            # F2P = verified f2p:true only; same sorted entries, filtered.
+            f2p_entries = [e for e in entries if e["_f2p"]]
+            f2p_published = publish(f2p_entries)
+            categories["F2P"][mode][pos] = {
+                "published": bool(f2p_entries),
+                **({} if f2p_entries else {
+                    "reason": "No verified F2P natural-position cards in database."}),
+                "natural_card_count": len(natural),
+                "eligible_count": len(f2p_entries),
+                "published_count": len(f2p_published),
+                "players": f2p_published,
+            }
+    verified_f2p = sum(1 for p in players if p.get("f2p"))
+    per_position_counts = {}
+    for pos in meth["positions"]:
+        natural = [p for p in players if p["pos"] == pos]
+        per_position_counts[pos] = {
+            "natural_card_count": len(natural),
+            "OPEN_eligible_count": len(natural),
+            "F2P_eligible_count": sum(1 for p in natural if p.get("f2p")),
+            "unclassified_count": sum(1 for p in natural if not p.get("f2p")),
+        }
     return {
         "_meta": {
             "feature": "TOP META PLAYERS",
             "stage": 2,
+            "generator_version": GENERATOR_VERSION,
+            "categories": {
+                "OPEN": "OPEN META — all eligible players.",
+                "F2P": "F2P META — only players explicitly verified F2P (f2p:true).",
+            },
+            "verified_f2p_count": verified_f2p,
+            "unclassified_count": len(players) - verified_f2p,
+            "open_eligible_count": len(players),
+            "f2p_eligible_count": verified_f2p,
+            "per_position_category_counts": per_position_counts,
             "generated_at": generated_at,
             "methodology_version": meth["version"],
             "data_hash": data_hash,
@@ -199,6 +267,7 @@ def build(players, meta, info, meth, generated_at, data_hash, meth_hash):
         },
         "distribution": distribution,
         "rankings": rankings,
+        "categories": categories,
     }
 
 
@@ -224,7 +293,9 @@ def generate(generated_at, force=False):
     if out_path.exists() and not force:
         existing = load_json(out_path)
         em = existing.get("_meta", {})
-        if em.get("data_hash") == data_hash and em.get("methodology_hash") == meth_hash:
+        if (em.get("data_hash") == data_hash
+                and em.get("methodology_hash") == meth_hash
+                and em.get("generator_version") == GENERATOR_VERSION):
             print(f"no-churn: hashes unchanged, keeping {out_path} "
                   f"(generated_at={em.get('generated_at')})")
             return existing, False
@@ -308,7 +379,53 @@ def validate():
                 ok = False
     check("published lists shape/order/natural-only", ok)
 
-    # 6. Hashes in output match current inputs.
+    # 6. Stage A categories: OPEN identical to legacy rankings; F2P only
+    #    verified f2p:true; CF unpublished both; counts; no Premium label.
+    cats = out.get("categories", {})
+    check("categories present", set(cats) == {"OPEN", "F2P"})
+    open_identical = all(
+        cats["OPEN"][mode][pos]["players"] == out["rankings"][mode][pos]["players"]
+        for mode in meth["modes"] for pos in meth["positions"])
+    check("OPEN players identical to legacy rankings", open_identical)
+    f2p_ok = True
+    for mode in meth["modes"]:
+        for pos in meth["positions"]:
+            block = cats["F2P"][mode][pos]
+            if any(not by_id[pl["id"]].get("f2p") for pl in block["players"]):
+                f2p_ok = False
+            if any(pl["position"] != pos for pl in block["players"]):
+                f2p_ok = False
+            cores = [pl["core_score"] for pl in block["players"]]
+            if cores != sorted(cores, reverse=True):
+                f2p_ok = False
+            if [pl["rank"] for pl in block["players"]] != list(range(1, len(block["players"]) + 1)):
+                f2p_ok = False
+            # F2P order must be the OPEN order filtered to verified F2P
+            # (within published OPEN top-25 overlap) and ratings unchanged.
+            open_by_id = {pl["id"]: pl for pl in cats["OPEN"][mode][pos]["players"]}
+            for pl in block["players"]:
+                if pl["id"] in open_by_id and (
+                        pl["core_score"] != open_by_id[pl["id"]]["core_score"]
+                        or pl["meta_rating"] != open_by_id[pl["id"]]["meta_rating"]):
+                    f2p_ok = False
+    check("F2P only verified, natural-only, sorted, ratings unchanged", f2p_ok)
+    for mode in meth["modes"]:
+        for c in ("OPEN", "F2P"):
+            cf = cats[c][mode]["CF"]
+            check(f"CF unpublished {c} {mode}",
+                  cf["published"] is False and cf["players"] == [] and cf["eligible_count"] == 0)
+    m = out["_meta"]
+    check("category counts metadata",
+          m["total_cards"] == 2371 and m["verified_f2p_count"] == 189
+          and m["unclassified_count"] == 2182 and m["open_eligible_count"] == 2371
+          and m["f2p_eligible_count"] == 189
+          and sum(v["F2P_eligible_count"] for v in m["per_position_category_counts"].values()) == 189
+          and sum(v["OPEN_eligible_count"] for v in m["per_position_category_counts"].values()) == 2371)
+    raw = (DATA / "meta-rankings.json").read_text(encoding="utf-8")
+    check("no Premium label in output", "Premium" not in raw and "PREMIUM" not in raw)
+    check("generator version", m.get("generator_version") == GENERATOR_VERSION)
+
+    # 7. Hashes in output match current inputs.
     data_hash, meth_hash = hashes()
     check("hashes current", out["_meta"]["data_hash"] == data_hash
           and out["_meta"]["methodology_hash"] == meth_hash)
