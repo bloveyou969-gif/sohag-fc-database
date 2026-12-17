@@ -1293,6 +1293,49 @@ td .p3-portrait,.pick .p3-portrait{margin-right:8px}.simcard .p3-portrait{margin
 .ecc-check label.done{opacity:.62;text-decoration:line-through}
 .ecc-fine{font-size:12px;color:#9fb6dd;line-height:1.5;margin-top:12px}
 @media(max-width:640px){.ecc-grid{grid-template-columns:1fr}.ecc-media img,.ecc-media .ecc-fallback{height:142px}.ecc-title{font-size:20px}.ecc-tabs button{padding:9px 13px}}
+
+/* ===== COMMAND CENTRE HOME + STICKY BOTTOM NAV 17 DEC ===== */
+.live-ticker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;max-width:620px;margin-top:16px;padding:10px 14px;border:1px solid rgba(217,169,47,.5);border-radius:14px;background:rgba(7,18,46,.82);color:#dbe7ff;font-size:13.5px;font-weight:800;letter-spacing:.2px}
+.live-ticker .lt-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#35d07f;box-shadow:0 0 0 3px rgba(53,208,127,.16)}
+.live-ticker .lt-live{color:#8dffc7;letter-spacing:1.2px}
+.live-ticker .lt-sep{color:#f0c44c}
+.live-ticker button{margin-left:auto;min-height:36px;padding:6px 12px;border:1px solid rgba(240,196,76,.55);border-radius:999px;background:transparent;color:#f3d98b;font-size:12.5px;font-weight:900;cursor:pointer}
+.live-ticker button:hover{border-color:#f0c44c;color:#fff}
+#liveTickerReset{color:#f3d98b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.god-actions{display:grid;gap:10px;max-width:620px;margin-top:14px}
+.god-card{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:13px 16px;text-align:left;border:1px solid rgba(217,169,47,.42);border-radius:18px;background:linear-gradient(160deg,rgba(13,28,66,.92),rgba(5,14,40,.92));color:#fff;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.32);transition:border-color .18s,transform .18s}
+.god-card:hover{border-color:rgba(240,196,76,.85);transform:translateY(-1px)}
+.god-card:focus-visible{outline:2px solid #f0c44c;outline-offset:2px}
+.god-ico{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f0c44c;color:#171106}
+.god-ico svg{width:22px;height:22px}
+.god-txt{min-width:0;flex:1}
+.god-txt b{display:block;font-size:19px;font-weight:950;letter-spacing:.6px;line-height:1.15}
+.god-txt small{display:block;margin-top:2px;color:#a9bde4;font-size:13.5px;font-weight:650}
+.god-arrow{flex:none;color:#f0c44c;font-size:24px;font-weight:900;line-height:1}
+.hero .chips{margin-top:12px}
+.hero .chips button{min-height:36px;font-size:12.5px;opacity:.92}
+.trust-strip{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:20px;padding:13px 16px;border:1px solid rgba(148,178,232,.28);border-radius:16px;background:rgba(5,13,34,.66);color:#c7d4f2;font-size:13.5px;font-weight:750}
+.trust-strip b{color:#f3d98b}
+.trust-strip .ts-sep{color:#f0c44c}
+.spotlight{border-color:rgba(240,196,76,.72);background:radial-gradient(420px 240px at 88% -12%,rgba(240,196,76,.22),transparent 62%),linear-gradient(160deg,#10245c,#040c26 72%)}
+.spot-photo{width:148px;height:148px;border-color:#f0c44c}
+.bottom-nav{display:none}
+@media(max-width:760px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ .bottom-nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px 6px;border:1px solid rgba(217,169,47,.5);border-radius:20px;background:rgba(5,13,34,.96);box-shadow:0 16px 42px rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+ .bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:6px 2px;border:0;border-radius:14px;background:transparent;color:#a9bde4;font-size:11.5px;font-weight:850;cursor:pointer}
+ .bottom-nav button svg{width:21px;height:21px}
+ .bottom-nav button.on{color:#f0c44c;background:rgba(240,196,76,.12)}
+ .bottom-nav button:focus-visible{outline:2px solid #f0c44c;outline-offset:1px}
+ #toTop{bottom:calc(96px + env(safe-area-inset-bottom,0px));right:14px}
+ .live-ticker{font-size:12.5px;padding:9px 12px}
+ .live-ticker button{margin-left:0}
+ .god-card{min-height:64px;padding:12px 14px;border-radius:16px}
+ .god-txt b{font-size:17px}
+ .spot-photo{width:104px;height:104px}
+ .trust-strip{font-size:12.5px;gap:6px 12px}
+}
+@media(min-width:761px){.god-actions{grid-template-columns:1fr}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
 <div class="hero-grid">
@@ -1301,15 +1344,21 @@ td .p3-portrait,.pick .p3-portrait{margin-right:8px}.simcard .p3-portrait{margin
 <div class="livebadge"><i></i>Updated 17 Dec 2026</div></div></div>
 <h1>SOHAG FC<br><span class="hero-title-gold">DATABASE</span></h1>
 <p class="sub" style="font-size:19px;font-weight:600;letter-spacing:.2px">Find the best card. Build the best squad.</p>
+<div class="live-ticker" aria-label="Live now"><span class="lt-dot" aria-hidden="true"></span><span class="lt-live">LIVE</span><span>Winter Wonders</span><span class="lt-sep" aria-hidden="true">&bull;</span><span>TOTY Voting</span><span class="lt-sep" aria-hidden="true">&bull;</span><span>Reset 07:00 Dhaka <span id="liveTickerReset">--:--:--</span></span><button type="button" data-ecc-goto="events">Events &rsaquo;</button></div>
 <div class="hero-search"><span>&#128269;</span><input id="heroQ" type="search" placeholder="Search players&hellip; e.g. Rib&eacute;ry, Mbapp&eacute;, Varane" aria-label="Search players"><button id="heroGo">Search</button></div>
-<div class="hero-actions"><button type="button" class="primary" data-hero-go="compare">Compare Players</button><button type="button" class="secondary" data-hero-go="squad">Build Your Squad</button></div>
+<div class="god-actions" aria-label="Main tools">
+<button type="button" class="god-card" data-meta-jump="1" aria-label="Go to Top Meta Players weekly rankings"><span class="god-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="god-txt"><b>TOP META</b><small>Best cards now &middot; OPEN &amp; F2P</small></span><span class="god-arrow" aria-hidden="true">&rsaquo;</span></button>
+<button type="button" class="god-card" data-hero-go="compare"><span class="god-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg></span><span class="god-txt"><b>COMPARE</b><small>Up to 4 players, side by side</small></span><span class="god-arrow" aria-hidden="true">&rsaquo;</span></button>
+<button type="button" class="god-card" data-hero-go="squad"><span class="god-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18"/><circle cx="12" cy="12" r="2.6"/></svg></span><span class="god-txt"><b>SQUAD LAB</b><small>Player Fit + Squad IQ</small></span><span class="god-arrow" aria-hidden="true">&rsaquo;</span></button>
+</div>
 <div class="chips">
-<button type="button" class="chip-meta" data-meta-jump="1" aria-label="Go to Top Meta Players weekly rankings">🔥 Top Meta Players</button><button data-chip="f2p">F2P picks</button>
+<button data-chip="f2p">F2P picks</button>
 <button data-chip="ww">Winter Wonders</button><button data-chip="codes">Redeem codes</button>
 </div>
 </div>
 <aside class="spotlight" id="spotlight" aria-label="Sohag Player Spotlight"><div class="spot-in"><p class="spot-eyebrow">Sohag Player Spotlight</p><p class="spot-note">Loading featured player from the database&hellip;</p></div></aside>
 </div>
+<div class="trust-strip" aria-label="Why trust this database"><span><b>Exact</b> sub-stats</span><span class="ts-sep" aria-hidden="true">&bull;</span><span><b>115</b> licensed portraits</span><span class="ts-sep" aria-hidden="true">&bull;</span><span>Rank 6 simulator</span><span class="ts-sep" aria-hidden="true">&bull;</span><span><b>F2P</b> verified picks</span><span class="ts-sep" aria-hidden="true">&bull;</span><span>By <b>Sohag Gaming 360</b></span></div>
 <div class="db-intel" id="dbIntel" aria-label="Database intelligence"><div class="db-intel-head"><p class="db-intel-title">Database Intelligence</p><span class="db-intel-updated">Counting live database records&hellip;</span></div></div>
 </div></header>
 <nav aria-label="Primary">
@@ -1701,6 +1750,7 @@ function showSection(sec,opts={}){
  const targetSec=sec==='meta'?'players':sec;
  document.querySelectorAll('nav button[data-sec]').forEach(x=>x.classList.toggle('on',
   sec==='meta'?x.hasAttribute('data-meta-jump'):x.dataset.sec===sec&&!x.hasAttribute('data-meta-jump')));
+ document.querySelectorAll('.bottom-nav button[data-bottom-sec]').forEach(x=>{const on=x.dataset.bottomSec===sec;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});
  document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='sec-'+targetSec));
  if(opts.scroll){
   if(sec==='players')scrollTo({top:0,behavior:opts.behavior||'auto'});
@@ -3962,6 +4012,7 @@ const html=`<div class="god-sec">👥 Similar ${p.pos} Players</div><div class="
 if(body)body.insertAdjacentHTML('beforeend',html);else sheet.insertAdjacentHTML('beforeend',html);};
 })();
 </script>
+<nav class="bottom-nav" aria-label="Mobile primary"><button type="button" data-bottom-sec="players" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Players</span></button><button type="button" data-bottom-sec="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Meta</span></button><button type="button" data-bottom-sec="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg><span>Compare</span></button><button type="button" data-bottom-sec="squad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18"/><circle cx="12" cy="12" r="2.6"/></svg><span>Squad</span></button><button type="button" data-bottom-sec="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Events</span></button></nav>
 <button id="toTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">⬆</button><script>(function(){var b=document.getElementById("toTop");function t(){b.classList.toggle("show",window.scrollY>640)}window.addEventListener("scroll",t,{passive:true});t()})();</script>
 <script>document.querySelectorAll('[data-photo-stable]').forEach(i=>{const r=resolveImage(i.dataset.photoStable,'portrait');i.onerror=function(){this.remove();};if(r.url)i.src=r.url;else i.remove();});</script>
 <script>
@@ -4732,6 +4783,45 @@ renderHero();
  });
  tick();setInterval(tick,1000);
  window.__eventCommandCentre={tick:tick,nextReset:nextReset,status:status};
+})();
+</script>
+
+<script>
+/* ===== Command Centre home: live ticker reset countdown + bottom nav ===== */
+(function(){
+ function nextDhakaReset(now){
+  var dhaka=new Date(now+6*3600000);
+  var reset=Date.UTC(dhaka.getUTCFullYear(),dhaka.getUTCMonth(),dhaka.getUTCDate(),7,0,0)-6*3600000;
+  if(reset<=now)reset+=86400000;
+  return reset;
+ }
+ function fmt(ms){
+  var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');
+ }
+ function tick(){
+  var el=document.getElementById('liveTickerReset');
+  if(el)el.textContent='in '+fmt(nextDhakaReset(Date.now())-Date.now());
+ }
+ tick();setInterval(tick,1000);
+ document.querySelectorAll('.bottom-nav button[data-bottom-sec]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var sec=btn.getAttribute('data-bottom-sec');
+   if(window.__sectionNav&&__sectionNav.show){
+    __sectionNav.show(sec,{scroll:true,behavior:'smooth'});
+    if(__sectionNav.setHash)__sectionNav.setHash(sec);
+   }
+  });
+ });
+ /* Initial active state from hash (players default; profile/share keep Players) */
+ var initial=(window.__sectionNav&&__sectionNav.fromHash)?__sectionNav.fromHash():'players';
+ if(!initial)initial='players';
+ document.querySelectorAll('.bottom-nav button[data-bottom-sec]').forEach(function(x){
+  var on=x.getAttribute('data-bottom-sec')===initial;
+  x.classList.toggle('on',on);
+  if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');
+ });
+ window.__commandCentreHome={nextDhakaReset:nextDhakaReset};
 })();
 </script>
 </body></html>
