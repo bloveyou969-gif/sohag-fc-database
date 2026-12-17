@@ -657,11 +657,36 @@ table td,table th{padding:10px 8px}
 .cmp6-delta{display:block;font-size:11px;color:var(--muted);font-weight:700}
 .cmp6-bar{display:block;height:6px;background:#1b2f66;border-radius:99px;overflow:hidden;margin-top:5px}
 .cmp6-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold))}
+.cmp6-nav,.cmp6-add-card{display:none}
 .cmp6-group-head td{background:linear-gradient(90deg,rgba(255,196,64,.20),rgba(46,155,255,.12));color:#fff;font-weight:900}
 @media(max-width:900px){.cmp6-slots,.cmp6-slots.n3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.cmp6-slots,.cmp6-slots.n2,.cmp6-slots.n3{grid-template-columns:1fr}
  .cmp6-table-wrap table{display:table;min-width:520px}
  .cmp6-actions button,.cmp6-actions a{flex:1 1 42%;justify-content:center}}
+/* ===== Compare Mobile Stage M1: compact horizontal player selector (mobile only) ===== */
+@media(max-width:760px){
+ #sec-compare{overflow-x:clip;max-width:100%;box-sizing:border-box}
+ .cmp6-slots,.cmp6-slots.n2,.cmp6-slots.n3{display:flex;grid-template-columns:none;gap:12px;
+  overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y;
+  max-width:100%;box-sizing:border-box;margin:12px 0 4px;padding:4px 2px 12px}
+ .cmp6-slots::-webkit-scrollbar{display:none}
+ .cmp6-slot{flex:0 0 86%;max-width:86%;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}
+ .cmp6-add-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  min-height:220px;border-style:dashed;color:var(--gold-soft);font:inherit;font-weight:900;cursor:pointer;
+  background:linear-gradient(160deg,rgba(255,196,64,.10),rgba(8,22,56,.9))}
+ .cmp6-add-card .cmp6-add-plus{font-size:44px;line-height:1;color:var(--gold)}
+ .cmp6-add-card small{color:var(--muted);font-weight:700}
+ .cmp6-nav{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 10px;min-height:32px}
+ .cmp6-nav .cmp6-dot{width:32px;height:32px;min-height:32px;padding:0;border:0;background:transparent;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+ .cmp6-nav .cmp6-dot i{width:9px;height:9px;border-radius:50%;background:var(--border);display:block;transition:all .2s ease}
+ .cmp6-nav .cmp6-dot.on i{width:24px;border-radius:99px;background:var(--gold)}
+ .cmp6-nav .cmp6-counter{font-size:13px;font-weight:800;color:var(--text-soft);margin-left:6px;white-space:nowrap}
+ .cmp6-sug{position:static;margin-top:6px;max-height:300px}
+ .cmp6-train input[type=range]{touch-action:pan-y}
+ .cmp6-slot .rankseg button{min-width:34px}
+}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
 <div class="livebadge"><i></i>LIVE &bull; UPDATED 17 DEC 2026</div>
@@ -714,7 +739,7 @@ table td,table th{padding:10px 8px}
 <button class="ghost" onclick="cmpMaxAll()">⚡ MAX all</button>
 <button class="ghost" onclick="cmpResetAll()">↺ Reset all upgrades</button>
 <button id="cmpGo" onclick="renderCompare()">Compare</button></div>
-<datalist id="names"></datalist><div id="cmpSlots" class="cmp6-slots n2"></div><div id="cmpOut"></div></section>
+<datalist id="names"></datalist><div id="cmpSlots" class="cmp6-slots n2"></div><div id="cmpNav" class="cmp6-nav" aria-label="Comparison player navigation"></div><div id="cmpOut"></div></section>
 <section id="sec-squad"><h2>🧩 Squad Builder</h2>
 <div class="controls"><select id="formation" aria-label="Formation"><option>4-3-3</option><option>4-2-1-3</option><option>4-2-3-1</option><option>4-1-2-1-2</option><option>3-5-2</option><option>5-3-2</option><option>4-4-2</option></select>
 <button id="autoFill" class="ghost">Auto-fill best XI</button><button id="undoSquad" class="ghost" disabled aria-label="Undo squad change">↩ Undo</button><button id="redoSquad" class="ghost" disabled aria-label="Redo squad change">↪ Redo</button><button id="clearSquad" class="ghost">Clear</button><button id="dlSquad">⬇ Download squad image</button><span class="note" id="teamOvr"></span></div>
@@ -1113,9 +1138,52 @@ function cmpPositionFit(p,target,rank){ /* mirrors squad posFit exactly + effect
  else if(p.alt&&p.alt.includes(target))f=r>=6?{kind:'alt',label:'ALT • RANK 6 ✓',pen:0}:{kind:'alt',label:'ALT −2 EST',pen:2};
  else f={kind:'oop',label:'⚠ OOP −4 EST',pen:4};
  return{...f,effectiveOvr:p.ovr+r-f.pen};}
+const cmpTotalCards=count=>count+(count<4?1:0); /* entries + Add Player snap card */
+const cmpShowAddCard=count=>count<4;
+const cmpClampActiveSlot=(active,count)=>Math.max(0,Math.min(cmpTotalCards(count)-1,+active||0));
+function cmpActiveSlotFromScroll(scrollLeft,step,count,maxScroll){
+ const total=cmpTotalCards(count);
+ if(total<=1||!(step>0))return 0;
+ if(typeof maxScroll==='number'&&maxScroll>0&&scrollLeft>=maxScroll-2)return total-1;
+ return Math.max(0,Math.min(total-1,Math.round((+scrollLeft||0)/step)));}
+const cmpScrollLeftForSlot=(i,step,maxScroll)=>{
+ const target=Math.max(0,(+i||0)*(+step||0));
+ return typeof maxScroll==='number'&&maxScroll>=0?Math.min(target,maxScroll):target;};
 /*CMP6-PURE-END*/
 let cmpEntries=[cmpNewEntry(),cmpNewEntry()];
 let cmpOpenSkills=new Set(),cmpManualClosedSkills=new Set(),cmpRadarHidden=new Set(),cmpTargetPos=null;
+let cmpActiveSlot=0,cmpRestoringScroll=false;
+const cmpIsMobile=()=>typeof matchMedia==='function'&&matchMedia('(max-width:760px)').matches;
+function cmpCardStep(slots){const card=slots&&slots.querySelector('.cmp6-slot');
+ return card?card.offsetWidth+12:Math.round((slots?slots.clientWidth:360)*0.86)+12;}
+function cmpUpdateNav(){const nav=document.getElementById('cmpNav');if(!nav)return;
+ const total=cmpTotalCards(cmpEntries.length);
+ cmpActiveSlot=cmpClampActiveSlot(cmpActiveSlot,cmpEntries.length);
+ const dots=Array.from({length:total},(_,i)=>{
+  const isAdd=i>=cmpEntries.length;
+  return `<button type="button" class="cmp6-dot${i===cmpActiveSlot?' on':''}" aria-label="${isAdd?'Add player':'Go to player '+(i+1)}" aria-current="${i===cmpActiveSlot}" onclick="cmpGoToSlot(${i})"><i></i></button>`;}).join('');
+ const counter=cmpActiveSlot<cmpEntries.length?`Player ${cmpActiveSlot+1} of ${cmpEntries.length}`:'Add player';
+ nav.innerHTML=dots+`<span class="cmp6-counter">${counter}</span>`;}
+function cmpGoToSlot(i,smooth){const slots=document.getElementById('cmpSlots');if(!slots)return;
+ cmpActiveSlot=cmpClampActiveSlot(i,cmpEntries.length);cmpUpdateNav();
+ if(!cmpIsMobile())return;
+ const maxScroll=Math.max(0,slots.scrollWidth-slots.clientWidth);
+ slots.scrollTo({left:cmpScrollLeftForSlot(cmpActiveSlot,cmpCardStep(slots),maxScroll),
+  behavior:smooth===false?'auto':'smooth'});}
+function cmpRestoreSlotScroll(deferred){const slots=document.getElementById('cmpSlots');if(!slots)return;
+ if(cmpIsMobile()&&!slots.clientWidth&&!deferred){requestAnimationFrame(()=>cmpRestoreSlotScroll(true));}
+ cmpActiveSlot=cmpClampActiveSlot(cmpActiveSlot,cmpEntries.length);cmpUpdateNav();
+ slots.onscroll=function(){if(cmpRestoringScroll||!cmpIsMobile())return;
+  const maxScroll=Math.max(0,slots.scrollWidth-slots.clientWidth);
+  const idx=cmpActiveSlotFromScroll(slots.scrollLeft,cmpCardStep(slots),cmpEntries.length,maxScroll);
+  if(idx!==cmpActiveSlot){cmpActiveSlot=idx;cmpUpdateNav();}};
+ if(!cmpIsMobile())return;
+ const maxScroll=Math.max(0,slots.scrollWidth-slots.clientWidth);
+ cmpRestoringScroll=true;
+ slots.scrollTo({left:cmpScrollLeftForSlot(cmpActiveSlot,cmpCardStep(slots),maxScroll),behavior:'auto'});
+ requestAnimationFrame(()=>{cmpRestoringScroll=false;});}
+function cmpAddCardHtml(){if(!cmpShowAddCard(cmpEntries.length))return '';
+ return `<button type="button" class="cmp6-slot cmp6-add-card" onclick="cmpAddSlot(true)" aria-label="Add player to comparison"><span class="cmp6-add-plus">＋</span><span>Add player</span><small>${cmpEntries.length} of 4 selected • tap to add</small></button>`;}
 function cmpToggleSkills(i){
  if(cmpOpenSkills.has(i)){cmpOpenSkills.delete(i);cmpManualClosedSkills.add(i);}
  else{cmpOpenSkills.add(i);cmpManualClosedSkills.delete(i);}
@@ -1137,12 +1205,13 @@ function cmpPrefill(id){const p=P[id];if(!p)return;
  let i=cmpEntries.findIndex(e=>!e.stable_id);
  if(i<0&&cmpCanAdd(cmpEntries)){cmpEntries.push(cmpNewEntry());i=cmpEntries.length-1;}
  if(i<0)i=0; /* full: replace first slot (documented) */
-  cmpEntries[i]=cmpNewEntry(p.stable_id);cmpResetSlotUiState(i);renderCompare();}
+  cmpEntries[i]=cmpNewEntry(p.stable_id);cmpResetSlotUiState(i);cmpActiveSlot=i;renderCompare();}
 window.cmpPrefill=cmpPrefill;
-function cmpAddSlot(){if(!cmpCanAdd(cmpEntries))return;cmpEntries.push(cmpNewEntry());cmpClearCompareUiState();renderCompare();}
-function cmpRemoveSlot(i){if(!cmpCanRemove(cmpEntries))return;cmpEntries.splice(i,1);cmpClearCompareUiState();renderCompare();}
+function cmpAddSlot(){if(!cmpCanAdd(cmpEntries))return;cmpEntries.push(cmpNewEntry());cmpClearCompareUiState();cmpActiveSlot=cmpEntries.length-1;renderCompare();}
+function cmpRemoveSlot(i){if(!cmpCanRemove(cmpEntries))return;cmpEntries.splice(i,1);cmpClearCompareUiState();
+ if(i<cmpActiveSlot)cmpActiveSlot--;cmpActiveSlot=cmpClampActiveSlot(cmpActiveSlot,cmpEntries.length);renderCompare();}
 function cmpClearEntry(i){cmpEntries[i]=cmpNewEntry();cmpResetSlotUiState(i);renderCompare();}
-function cmpChoose(i,stable_id){cmpEntries[i]=cmpNewEntry(stable_id);cmpResetSlotUiState(i);renderCompare();}
+function cmpChoose(i,stable_id){cmpEntries[i]=cmpNewEntry(stable_id);cmpResetSlotUiState(i);cmpActiveSlot=i;renderCompare();}
 function cmpPickInput(i,el){const box=document.getElementById('cmpSug'+i);if(!box)return;
  const q=el.value.trim();if(!q){box.className='cmp6-sug';box.innerHTML='';return;}
  let rows=[];try{rows=suggestMatches(q,12).rows;}catch(e){rows=[];}
@@ -1320,7 +1389,8 @@ function cmpTablesHtml(filled){
 function renderCompare(){const slots=document.getElementById('cmpSlots'),out=document.getElementById('cmpOut');
  if(!slots||!out)return;
  slots.className='cmp6-slots n'+cmpEntries.length;
- slots.innerHTML=cmpEntries.map((e,i)=>cmpSlotHtml(e,i)).join('');
+ slots.innerHTML=cmpEntries.map((e,i)=>cmpSlotHtml(e,i)).join('')+cmpAddCardHtml();
+ cmpRestoreSlotScroll();
  const add=document.getElementById('cmpAddBtn');if(add)add.disabled=!cmpCanAdd(cmpEntries);
  const filled=cmpFilled();
  out.innerHTML=filled.length>=2?cmpTablesHtml(filled)
@@ -1333,6 +1403,8 @@ window.__phase6b1={cmpSkillUsed,cmpSkillHint,cmpShouldAutoExpandSkills,cmpRadarS
  cmpRadarToggleHidden,cmpPositionFit,CMP_RADAR_COLORS,CMP_TARGET_POSITIONS,
  getUiState:()=>({open:[...cmpOpenSkills],manualClosed:[...cmpManualClosedSkills],
   radarHidden:[...cmpRadarHidden],targetPos:cmpTargetPos})};
+window.__compareMobileM1={cmpTotalCards,cmpShowAddCard,cmpClampActiveSlot,cmpActiveSlotFromScroll,
+ cmpScrollLeftForSlot,getActiveSlot:()=>cmpActiveSlot};
 renderCompare();
 
 /* squad builder — godly: cinematic pitch, real Team OVR (no chemistry), smart picker, drag swap, poster */
