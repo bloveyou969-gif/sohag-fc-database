@@ -1,0 +1,3116 @@
+{
+ "_meta": {
+  "feature": "SOHAG ACQUISITION DATABASE",
+  "stage": "C1",
+  "version": 1,
+  "policy_version": "1.0",
+  "updated_at": "2026-12-17",
+  "counts": {
+   "total_cards": 2371,
+   "classified_records": 189,
+   "f2p": 189,
+   "premium": 0,
+   "unknown": 2182
+  },
+  "policy": {
+   "classifications": [
+    "F2P",
+    "PREMIUM",
+    "UNKNOWN"
+   ],
+   "confidences": [
+    "verified",
+    "reported",
+    "legacy_flag"
+   ],
+   "availability_values": [
+    "current",
+    "expired",
+    "unknown"
+   ],
+   "method_types": [
+    "event_reward",
+    "exchange",
+    "shard_exchange",
+    "star_pass_free",
+    "star_pass_paid",
+    "store_pack",
+    "fc_points_purchase",
+    "market",
+    "login_reward",
+    "other_verified"
+   ],
+   "free_method_priority": "A documented free acquisition method takes F2P eligibility priority over paid methods; all documented methods are retained.",
+   "market_only": "Market-only availability remains UNKNOWN.",
+   "f2p_false_meaning": "f2p:false in players.json means acquisition status is unclassified; it is never interpreted as verified PREMIUM.",
+   "unknown_representation": "Cards without a record in this file are UNKNOWN. Absence is intentional and must not be silently classified.",
+   "legacy_flag_meaning": "Migrated from the existing f2p:true flag captured 2026-12-17. Not independently re-verified; needs_review is true and availability is unknown.",
+   "evidence_rule": "Every verified or reported method requires a source, dated evidence and verified_at date.",
+   "shard_zero_meaning": "shard=0 in players.json means no verified shard cost was recorded; it is not a free shard exchange.",
+   "scoring_rule": "Acquisition classification determines eligibility only and must never add or subtract Meta Rating points."
+  }
+ },
+ "records": {
+  "beckenbauer-cb-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 43355,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "bergkamp-cam-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 49820,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "cafu-cdm-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 55150,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "campbell-cb-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 50385,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "cannavaro-cb-124-6": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 58500,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "courtois-st-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 53450,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "cruyff-cam-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 67850,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "essien-cdm-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 42000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "eto-o-st-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 56000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "garrincha-rw-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 57270,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "gerrard-rw-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 50105,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "gullit-cm-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 69250,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "iniesta-cm-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 57000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "kahn-gk-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 62100,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "kane-st-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 55775,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "kempes-st-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 50000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "lamine-yamal-rw-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 68195,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "marcelo-cam-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 51255,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "milinkovic-savic-cm-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 54910,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "pele-cam-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 62445,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "raphinha-rw-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 61410,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "ronaldo-st-124-41": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 67505,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "rooney-st-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 53360,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "rummenigge-st-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 41515,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "schweinsteiger-cm-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 54000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "thuram-rb-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 63710,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "totti-st-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 60000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "vidic-cb-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 63135,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "van-persie-st-124": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 56695,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "akinfenwa-cb-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 22055,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "baggio-st-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 22655,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "barnes-lb-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 21965,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "buffon-gk-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 30705,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "camara-cm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 20815,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "cambiasso-cm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 21275,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "carles-puyol-cb-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 28405,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "david-luiz-cb-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 21000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "doku-lw-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 26655,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "elia-lw-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 21160,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "fellaini-lw-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 21620,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "frimpong-rb-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 31050,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "guarin-cm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 24000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "hakimi-rb-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 31050,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "huerta-lw-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 20470,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "jose-sa-gk-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 21160,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "koller-gk-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 24500,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "kroos-cm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 31050,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "kuyt-cm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 19205,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "lampard-cm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 27830,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "mbappe-st-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 33120,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "oblak-gk-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 27370,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "olise-rm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 28980,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "owen-st-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 24265,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "pedri-rw-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 22655,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "pepe-cm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 23000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "petit-cb-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 23225,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "pulisic-rw-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 22195,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "ribery-lm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 22195,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "rivellino-lw-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 21160,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "rodri-cdm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 28175,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "scholes-cm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 21965,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "tadic-cam-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 20700,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "upamecano-cb-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 21160,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "dos-santos-lw-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 21000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "degaard-cm-123": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 24495,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "antony-rw-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 14490,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "bale-rw-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 67850,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "baresi-cb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13455,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "beckham-cm-122-115": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 61135,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "blanc-cb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 61295,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "baszczykowski-rw-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13500,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "campos-gk-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 12420,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "carragher-cb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13915,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "charlton-cam-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 60000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "crouch-rb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 15000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "de-bruyne-cam-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "de-rossi-cdm-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 14375,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "dest-rb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13110,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "dorgu-lm-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13800,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "emenike-st-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13455,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "jairzinho-rw-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 58765,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "kewell-lw-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 12200,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "kvaratskhelia-lw-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 18285,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "lahm-rb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 44505,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "maicon-rb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 62330,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "makelele-cdm-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 41055,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "marcelo-lb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 19895,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "mascherano-cb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 14720,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "matuidi-cdm-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 15065,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "mbappe-lw-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "mbappe-st-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "mbappe-st-122-181": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "messi-rw-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 67965,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "michel-salgado-rb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13455,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "nuno-mendes-lb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 17020,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "pires-cdm-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 14145,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "rice-cdm-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 14145,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "rijkaard-cdm-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 54625,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "valverde-rb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 15000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "vega-lw-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13455,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "vini-jr-lw-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 67160,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "witsel-cdm-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13570,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "zanetti-rb-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 50945,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "van-der-vaart-cam-122": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13455,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "al-amin-lb-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "al-haydos-rm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "blas-rm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "carrillo-lm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "cherki-rw-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 6100,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "cole-rw-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "cucurella-lb-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 7500,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "davies-lb-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 30820,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "de-bruyne-cm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "donnarumma-gk-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 30475,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "dumfries-rb-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 6700,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "elia-lm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "elyounoussi-rm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "fayzullaev-rm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "gakpo-lm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 6000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "giuly-rm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 6000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "hagi-lw-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 23920,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "hazard-lw-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 29210,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "kvaratskhelia-lw-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "lee-kang-in-rw-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "martinez-gk-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 8000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "mbappe-st-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "mcgeady-rm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "neuer-gk-121-324": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 29555,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "nico-williams-lw-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 7900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "quaresma-rw-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 23070,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "szoboszlai-rb-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "sanchez-rb-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "valencia-rm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 22320,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "vini-jr-lw-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "walcott-rw-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 21160,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "ze-roberto-lm-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 29210,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "cech-gk-121": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 30015,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "bos-lb-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 2400,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "cafu-rb-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 68770,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "calafiori-lb-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 3000,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "capdevila-lb-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 56235,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "dimarco-lb-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 2800,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "diogo-dalot-rb-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 2700,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "dybala-cdm-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "dybala-cam-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "dybala-cam-120-436": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "dybala-cam-120-437": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "fellaini-cm-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "giuly-rm-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 14375,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "grimaldo-lb-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 2600,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "johansson-gk-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 2400,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "kvaratskhelia-lw-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "layun-rb-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13455,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "lunin-gk-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 2500,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "matheus-cunha-lm-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 2500,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "mbappe-lw-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "mbappe-lw-120-517": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "riise-lb-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 17710,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "summerville-lm-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 2700,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "tagliafico-lb-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 2500,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "vini-jr-lw-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "wellington-silva-lm-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 2500,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "ylmaz-lm-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 13570,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "van-der-sar-gk-120": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 66470,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "al-dawsari-lm-119-633": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 25645,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "bassogog-rm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "beasley-lm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 6500,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "doku-lw-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "doku-lw-119-700": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "dybala-cam-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "dybala-cam-119-708": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "hagi-cam-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "jeffinho-lm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 1400,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "kewell-lw-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "kvaratskhelia-lw-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "leroy-sane-rm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 6600,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "maeda-lm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 1400,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "murilo-rm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 1400,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "ndiaye-rm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 24765,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "nico-williams-lw-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "palacios-rm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 5900,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "pulisic-rw-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "salah-rm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 1400,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "szoboszlai-cm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "szoboszlai-cam-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "werner-lm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 1400,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "ze-roberto-lm-119": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [
+    {
+     "type": "shard_exchange",
+     "cost_shards": 23500,
+     "source": "Existing database shard cost record",
+     "evidence": "Migrated from f2p flag and recorded shard cost captured 2026-12-17; not independently re-verified",
+     "verified_at": null,
+     "availability": "unknown",
+     "confidence": "legacy_flag",
+     "migrated_at": "2026-12-17"
+    }
+   ],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. Recorded shard cost retained exactly; availability and freshness require re-verification."
+  },
+  "hazard-lw-118": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  },
+  "hazard-lw-117": {
+   "classification": "F2P",
+   "confidence": "legacy_flag",
+   "needs_review": true,
+   "methods": [],
+   "notes": "Legacy F2P record migrated from existing f2p:true flag. No shard cost or acquisition method was recorded in source data; none invented. Free route requires verification."
+  }
+ }
+}
