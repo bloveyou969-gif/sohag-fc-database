@@ -786,6 +786,71 @@ table td,table th{padding:10px 8px}
  .cmp6-pos-sum-eff{margin-left:auto;font-size:20px;font-weight:900;color:var(--gold);line-height:1.1}
  .cmp6-pos-summary button{min-height:44px;width:100%;margin-top:8px;font-size:13px}
 }
+
+/* ===== HOMEPAGE H1: DESIGN SYSTEM FOUNDATION =====
+   Semantic tokens alias the established Phase 3 palette (no colour changes).
+   Typography, heading pattern, cards and controls standardized.
+   No layout, section order, data or functionality changes. M1/M2 compare
+   styles keep higher specificity and are not overridden here. */
+:root{
+ --bg:var(--ink);--bg-secondary:var(--navy-900);--bg-raised:var(--navy-800);
+ --surface-raised:var(--surface-2);--card-surface:#162c6e;--card-surface-2:#081638;
+ --accent:var(--gold);--accent-strong:var(--gold-2);--accent-soft:var(--gold-soft);--accent-deep:var(--gold-deep);
+ --accent-2:var(--blue);--accent-2-soft:var(--blue-soft);
+ --text-primary:var(--text);--text-secondary:var(--text-2);--text-muted:var(--muted);
+ --border-strong:var(--border);
+ --hover-border:rgba(255,196,64,.6);--hover-text:#ffe9a8;
+ --focus:var(--gold);--focus-ring:0 0 0 3px rgba(255,196,64,.28);
+ --success:var(--green);--warning:var(--gold-soft);--error:var(--live);
+ --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ --font-display:"Roboto Condensed","Arial Narrow","Liberation Sans Narrow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ --fs-display:clamp(40px,8.5vw,84px);--fs-h2:clamp(22px,5.5vw,28px);--fs-h3:20px;
+ --fs-card-title:22px;--fs-player-name:19px;--fs-ovr:40px;--fs-label:12px;--fs-button:15px;
+ --tap-min:44px;--lh-body:1.45;--lh-heading:1.12;
+}
+/* Typography hierarchy */
+body{font-family:var(--font-body);color:var(--text-primary);line-height:var(--lh-body)}
+.hero h1{font-family:var(--font-display);font-stretch:condensed;font-size:var(--fs-display);line-height:1.02;letter-spacing:1.5px}
+h2{font-family:var(--font-display);font-stretch:condensed;font-size:var(--fs-h2);line-height:var(--lh-heading);letter-spacing:.6px;text-transform:uppercase}
+section:not(#sec-compare) h3,.sheet h3{font-family:var(--font-display);font-stretch:condensed;letter-spacing:.4px}
+.name{font-size:var(--fs-card-title);line-height:1.15}
+.nm{font-size:var(--fs-player-name);line-height:1.15}
+.ovr{font-size:var(--fs-ovr);line-height:1;font-variant-numeric:tabular-nums}
+.stat b,.bar-row,table td,table th{font-variant-numeric:tabular-nums}
+.note{color:var(--text-muted);line-height:1.4}
+.tag{font-size:var(--fs-label);letter-spacing:.3px}
+button{font-family:var(--font-body);font-size:var(--fs-button)}
+nav button,.tabs button,.chips button{font-weight:700;letter-spacing:.2px}
+/* Section heading pattern: eyebrow + title (+ optional description / right action) */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:26px 0 12px}
+.sec-head-main{min-width:0}
+.sec-head h2{margin:0}
+.eyebrow{margin:0 0 4px;font-size:11px;font-weight:900;letter-spacing:2.2px;text-transform:uppercase;color:var(--accent-2-soft)}
+.sec-desc{margin:6px 0 0;color:var(--text-muted);font-size:14px;line-height:1.4}
+.sec-action{flex:none;min-height:var(--tap-min)}
+#sec-compare .sec-head{margin:18px 0 8px}
+/* Cards and containers */
+.card{border:2px solid var(--accent-deep);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow-card)}
+.card:hover{border-color:var(--accent)}
+/* Buttons and controls */
+button{min-height:var(--tap-min);border-radius:var(--radius-xs)}
+button.ghost,.ghost{background:var(--surface-raised);color:var(--text-soft)}
+button.small,.small{min-height:var(--tap-min);padding:8px 12px;font-size:13px}
+nav button,.tabs button,.chips button{min-height:var(--tap-min);border-radius:var(--radius-pill)}
+nav button:hover,.tabs button:hover,.chips button:hover{border-color:var(--hover-border);color:var(--hover-text)}
+input,select{min-height:var(--tap-min);font-size:16px;border:1px solid var(--border-strong);border-radius:var(--radius-xs);background:var(--surface);color:#fff}
+input:focus,select:focus{border-color:var(--focus);outline:none;box-shadow:var(--focus-ring)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(max-width:760px){
+ .sec-head{margin:20px 0 10px;gap:10px}
+ #sec-compare .sec-head{margin:14px 0 6px}
+ .eyebrow{font-size:10.5px;letter-spacing:1.8px}
+ input,select{font-size:16px}
+ .name{font-size:20px}
+}
+@media(max-width:400px){
+ .sec-head{margin:16px 0 8px}
+}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
 <div class="livebadge"><i></i>LIVE &bull; UPDATED 17 DEC 2026</div>
@@ -812,11 +877,11 @@ table td,table th{padding:10px 8px}
 <button data-sec="compare">Compare</button><button data-sec="squad">Squad Builder</button><button data-sec="exchanges">🔄 Exchanges</button><button data-sec="drafts">🎰 Drafts</button><button data-sec="codes">&#127903;&#65039; Codes</button><button data-sec="events">&#128197; Events</button><button id="maxBtn">&#11088; MAX (Rank 6 + Lv30): OFF</button>
 </nav>
 <div class="wrap">
-<section id="sec-players" class="on"><h2>🔥 Trending Now</h2><div class="strip" id="stripTrend"></div>
-<h2>🆕 Latest Additions — Winter Wonders & Week 2</h2><div class="strip" id="stripNew"></div>
-<h2>💎 Top F2P Value Picks</h2><div class="strip" id="stripValue"></div>
-<h2>⭐ My Favourites</h2><div class="strip fav-strip" id="favStrip"></div><p class="note" id="favNote">Tap ☆ Favourite on any player profile to pin them here.</p>
-<h2>⚽ All Players</h2>
+<section id="sec-players" class="on"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Discover</p><h2>Trending Now</h2></div></div><div class="strip" id="stripTrend"></div>
+<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">New Cards</p><h2>Latest Additions — Winter Wonders & Week 2</h2></div></div><div class="strip" id="stripNew"></div>
+<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Free To Play</p><h2>Top F2P Value Picks</h2></div></div><div class="strip" id="stripValue"></div>
+<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Your Players</p><h2>My Favourites</h2></div></div><div class="strip fav-strip" id="favStrip"></div><p class="note" id="favNote">Tap ☆ Favourite on any player profile to pin them here.</p>
+<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Player Database</p><h2>All Players</h2></div></div>
 <div class="controls"><input id="q" placeholder="Search player… e.g. Mbappé">
 <select id="pos"><option value="">All positions</option></select>
 <select id="sort"><option value="ovr">Sort: OVR</option><option value="pac">Sort: Pace</option><option value="sho">Sort: Shooting</option><option value="dri">Sort: Dribbling</option><option value="pas">Sort: Passing</option><option value="def">Sort: Defending</option><option value="phy">Sort: Physical</option><option value="value">Sort: F2P Value</option></select>
@@ -831,15 +896,15 @@ table td,table th{padding:10px 8px}
 <button id="clearAdv" class="ghost small">Clear filters</button></div><p class="note" id="count"></p><div class="grid" id="grid"></div>
 <p style="text-align:center"><button id="more">Show more players</button></p>
 </section>
-<section id="sec-top10"><h2>🏆 Top 10</h2><div class="tabs" id="topTabs"></div><div id="topList"></div></section>
-<section id="sec-compare"><h2>⚖️ Player Compare</h2>
+<section id="sec-top10"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Rankings</p><h2>Top 10</h2></div></div><div class="tabs" id="topTabs"></div><div id="topList"></div></section>
+<section id="sec-compare"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Compare Tool</p><h2>Player Compare</h2></div></div>
 <p class="note">Compare up to 4 cards side by side. Each player has independent rank, training and skill points — compare settings never change your squad or profile simulator.</p>
 <div class="controls"><button id="cmpAddBtn" class="ghost" onclick="cmpAddSlot()">＋ Add player (max 4)</button>
 <button class="ghost" onclick="cmpMaxAll()">⚡ MAX all</button>
 <button class="ghost" onclick="cmpResetAll()">↺ Reset all upgrades</button>
 <button id="cmpGo" onclick="renderCompare()">Compare</button></div>
 <datalist id="names"></datalist><div id="cmpSlots" class="cmp6-slots n2"></div><div id="cmpNav" class="cmp6-nav" aria-label="Comparison player navigation"></div><div id="cmpOut"></div></section>
-<section id="sec-squad"><h2>🧩 Squad Builder</h2>
+<section id="sec-squad"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Team Builder</p><h2>Squad Builder</h2></div></div>
 <div class="controls"><select id="formation" aria-label="Formation"><option>4-3-3</option><option>4-2-1-3</option><option>4-2-3-1</option><option>4-1-2-1-2</option><option>3-5-2</option><option>5-3-2</option><option>4-4-2</option></select>
 <button id="autoFill" class="ghost">Auto-fill best XI</button><button id="undoSquad" class="ghost" disabled aria-label="Undo squad change">↩ Undo</button><button id="redoSquad" class="ghost" disabled aria-label="Redo squad change">↪ Redo</button><button id="clearSquad" class="ghost">Clear</button><button id="dlSquad">⬇ Download squad image</button><span class="note" id="teamOvr"></span></div>
 <div id="swapBanner" class="swap-banner" hidden></div>
@@ -853,26 +918,26 @@ table td,table th{padding:10px 8px}
 <div id="presetSummary"></div>
 <div id="mySquads"></div>
 <p class="note">Share link encodes your XI in the URL — anyone opening it sees your squad. Saved squads stay in this browser.</p></section>
-<section id="sec-exchanges"><h2>🔄 Shard Exchanges — Best Value Right Now</h2>
+<section id="sec-exchanges"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Exchanges</p><h2>Shard Exchanges — Best Value Right Now</h2></div></div>
 <p class="note">Derived from verified Star Shard costs in this database, checked 17 Dec 2026. Costs change in-game — always confirm on the exchange screen before committing. Value = OVR per 1,000 shards.</p>
 <div id="exchOut"></div></section>
-<section id="sec-drafts"><h2>🎰 Current Drafts</h2>
+<section id="sec-drafts"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Drafts</p><h2>Current Drafts</h2></div></div>
 <p class="note">Live draft pools, updated 17 Dec 2026. EA does not publish exact draft odds, so no odds are shown here — anyone quoting precise % is guessing. Tap a card for full stats. Free voucher: code <b>WINTERWONDERFUL</b> = 1 Draft Voucher + 100 Rank Up Points at redeem.fcm.ea.com.</p>
 <div id="draftOut"></div></section>
-<section id="sec-codes"><h2>🎟️ Redeem Codes</h2><p class="note">Redeem at <a href="https://redeem.fcm.ea.com" target="_blank" rel="noopener" style="color:#7fd0ff">redeem.fcm.ea.com</a> — checked 17 Dec 2026, no expiry announced unless noted.</p>
+<section id="sec-codes"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Free Rewards</p><h2>Redeem Codes</h2></div></div><p class="note">Redeem at <a href="https://redeem.fcm.ea.com" target="_blank" rel="noopener" style="color:#7fd0ff">redeem.fcm.ea.com</a> — checked 17 Dec 2026, no expiry announced unless noted.</p>
 <div class="grid">
 <div class="card"><div class="name">ELMINUTO116</div><p class="note">Free Spain 119–120 OVR player pack (Rivals poll winner).</p><button onclick="copyCode(this,'ELMINUTO116')">Copy code</button></div>
 <div class="card"><div class="name">WINTERWONDERFUL</div><p class="note">1 Draft Voucher + 100 Rank Up Points (Winter Wonders).</p><button onclick="copyCode(this,'WINTERWONDERFUL')">Copy code</button></div>
 <div class="card"><div class="name">SNOWBALLFIGHT</div><p class="note">Free 118–120 OVR Rivals pack — released 13 Dec, may already be expired. Try it, no harm.</p><button onclick="copyCode(this,'SNOWBALLFIGHT')">Copy code</button></div>
 </div></section>
-<section id="sec-events"><h2>📅 Live Events</h2><p class="note">Updated 17 Dec 2026.</p>
+<section id="sec-events"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Events</p><h2>Live Events</h2></div></div><p class="note">Updated 17 Dec 2026.</p>
 <div class="grid">
 <div class="card"><img data-photo="Bergkamp" alt="Bergkamp — EA official promo" style="width:100%;height:150px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid #c9971c"><div class="name">🎄 Winter Wonders</div><p class="note">Started 17 Dec, runs 4 weeks. Star Pass: De Bruyne 122 → 127. Draft A: Bergkamp 124, Pulisic 123, Dorgu 122. Also Week 1: Milinković-Savić 124, Oblak 123, Emenike 122, Bale 124 box. Code: WINTERWONDERFUL.</p></div>
 <div class="card"><img data-photo="Gerrard" alt="Gerrard — EA official promo" style="width:100%;height:150px;object-fit:cover;object-position:top center;border-radius:12px;border:1px solid #c9971c"><div class="name">🔀 Shape Shifters</div><p class="note">10–24 Dec. Week 2 unlocked 17 Dec: Marcelo 124 CAM, Courtois 124 ST, Petit 123 CB, Barnes 123 LB, Pedri 123 RW, Pepe 123 CM, Gyökeres 122 CB, Crouch 122 RB, Pirès 122 CDM, Etheridge 122 ST.</p></div>
 <div class="card"><div class="name">🏆 TOTY Voting</div><p class="note">In-game Fans' Vote open from 17 Dec until 8 Jan 2027. Vote for your Men's XI, Women's XI and Captains.</p></div>
 </div></section>
 <section id="sec-profile"><div class="prof-wrap" id="profileOut"></div></section>
-<h2>About</h2><p class="note" id="about"></p>
+<div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Sohag Gaming 360</p><h2>About</h2></div></div><p class="note" id="about"></p>
 </div>
 <footer><div class="foot"><img id="footLogo" alt="Sohag Gaming 360 logo">
 <div class="ft">SOHAG FC DATABASE</div><p class="fs">Every top FC Mobile card. Full stats. Rank 6 + Lv30 simulator. Built for the community.</p>
