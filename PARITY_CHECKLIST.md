@@ -76,3 +76,14 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 - Local server: `/`, `data/players.json`, `data/meta.json`, `data/info.json` all HTTP 200.
 - Limitation: no headless browser/jsdom available locally — DOM re-render after JSON swap not browser-verified; verify console `[Sohag FC Database] data source: data/*.json (2371 players)` and visual parity after push.
 - Size: index.html 944,792 → 952,270 bytes (+7,478). No CSS/layout/visual changes.
+
+## Phase 3 verification — 17 Dec 2026 (local only, not pushed)
+- Change: CSS design system only. `:root` tokens (navy/surface/gold/blue/live/text/border, radii, shadows, spacing, font sizes, `--tap:40px`) with DESIGN SYSTEM comment block; most-repeated hard-coded colours/radii in the stylesheet refactored to `var(--…)` (181 var uses; e.g. `--gold` ×34 sites, radius-pill ×20). No data, section order, URLs or feature behaviour changed.
+- Components: buttons/inputs/selects/nav/tabs/chips/maxchip share radius + 40px minimum tap target; gold `:focus-visible` ring; input focus ring; hover/active states; skill +/- and modal close enlarged to 40/44px.
+- Mobile (≤640px): sticky nav single-row horizontal scroll (no wrap covering content); filter controls wrap with flexible widths; pitch slots `min(68px,19vw)` (62px ≤400px), pitch height 600/580px; `.pitch`/`.slot` `touch-action:pan-y` so vertical page scroll is not blocked (tap-tap swap unaffected; vertical drag-swap may now scroll instead — verify on device); modal sheet full-width with safe padding; tables scroll horizontally; grid min column capped at 100%.
+- Small text raised: `.src-chip` 8.5px→10px, `.smeta`/`.fit-chip` 9px→10px.
+- Accessibility: aria-labels added to back-to-top, badge +/-, all 4 MAX-chip templates; modal close label clarified; existing aria-labels (10), photo alt text (15), and `prefers-reduced-motion` rules (3 blocks) verified present. Total aria-labels now 17.
+- Proof of no logic change: all 6 inline scripts identical to pre-Phase-3 backup after stripping the aria-label additions; HTML outside style/script likewise identical.
+- Tests: `node --check` passes all 6 inline scripts; CSS braces balanced (503/503); 8 sections present; all protected-feature element IDs present; local server `/`, `data/players.json`, `data/meta.json`, `data/info.json` all HTTP 200; players.json still 2,371.
+- Size: index.html 952,270 → 957,430 bytes (+5,160). Backup: `sohag-fc-database-backups/2026-12-17-phase3-pre/` (sha256 734e4a47…6385); new sha256 c391ad59…83a4.
+- Limitation: no headless browser available locally — visual/mobile rendering not browser-verified; spot-check pitch, nav scroll, modal and filters at ~390px after push.
