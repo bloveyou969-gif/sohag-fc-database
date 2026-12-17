@@ -387,6 +387,24 @@ footer{padding:0!important;margin-top:44px}
 .foot .credit{color:#7186b5;font-size:12.5px;line-height:1.7;max-width:720px;margin:auto}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important}
  .reveal{opacity:1;transform:none}#splash{display:none}}
+
+.oneclick{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 4px;padding:14px;border-radius:18px;border:1.5px solid rgba(255,190,60,.7);background:linear-gradient(135deg,rgba(120,70,0,.55),rgba(10,20,60,.9));box-shadow:0 12px 30px rgba(255,150,0,.25)}
+.oneclick .oc-max{flex:1;min-width:210px;border:0;border-radius:999px;padding:16px 22px;font-size:18px;font-weight:1000;letter-spacing:.4px;color:#231600;background:linear-gradient(90deg,#ffe27a,#ffb01f,#ff8c1a);box-shadow:0 12px 28px rgba(255,150,0,.55);cursor:pointer;transition:transform .15s}
+.oneclick .oc-max:hover{transform:translateY(-2px) scale(1.01)}
+.oneclick .oc-max:active{transform:scale(.97)}
+.oneclick .oc-reset{border-radius:999px;padding:14px 18px;font-weight:900;cursor:pointer}
+.oneclick .oc-note{width:100%;color:#ffe9a8;font-weight:800;font-size:14px}
+.maxchip{margin-top:10px;border:0;border-radius:999px;padding:8px 16px;font-weight:1000;font-size:13px;color:#231600;background:linear-gradient(90deg,#ffe27a,#ff9a1f);box-shadow:0 6px 16px rgba(255,150,0,.5);cursor:pointer;transition:transform .15s}
+.maxchip:hover{transform:translateY(-2px) scale(1.04)}
+.maxchip:active{transform:scale(.95)}
+.skill-ready{margin:12px 0;padding:13px 16px;border-radius:14px;font-weight:1000;color:#231600;background:linear-gradient(90deg,#ffe27a,#ffb01f);box-shadow:0 10px 24px rgba(255,150,0,.45);animation:readyPulse 1.2s ease-in-out 3}
+@keyframes readyPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.god-panel.flash{animation:panelFlash 1.6s ease}
+@keyframes panelFlash{0%{box-shadow:0 0 0 0 rgba(255,210,62,.95)}100%{box-shadow:0 0 0 26px rgba(255,210,62,0)}}
+.goldburst{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.goldburst i{position:absolute;left:50%;top:120px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#ffb01f);animation:burstFly .95s ease-out forwards}
+@keyframes burstFly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.skill-ready,.god-panel.flash,.goldburst i{animation:none}.goldburst{display:none}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
 <div class="livebadge"><i></i>LIVE &bull; UPDATED 17 DEC 2026</div>
@@ -496,7 +514,7 @@ const posBadge=pos=>`<span class="posbadge pb-${lineOf(pos)}">${pos}</span>`;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function card(p){const st=rankOf(p);return `<div class="card tier-${p.ovr>=124?'legend':p.ovr>=122?'elite':p.ovr>=120?'gold':'silver'}${MAX?' max':''}" onclick="detail(${p.id})"><div class="card-head">${avatar(p,'av-md')}<div><span class="ovr">${st.rank?p.ovr+'<span class="arrow"> → </span>'+(p.ovr+st.rank):p.ovr}</span> ${posBadge(p.pos)}
 <div class="name" style="margin:4px 0 0">${esc(p.name)}</div></div></div>${SIX(p).map(x=>bar(x[0],x[1])).join('')}
-<span class="tag ${p.f2p?'':'paid'}">${p.f2p?'F2P / SHARDS':'PREMIUM'}</span>${p.shard?' <span class="tag shard">🪙 '+p.shard.toLocaleString()+' shards</span>':''}${p.det?' <span class="tag det">FULL STATS</span>':''}${p.nat?' <span class="tag">🌍 '+esc(p.nat)+'</span>':''}${p.prog?' <span class="tag paid">'+esc(p.prog)+'</span>':''}${st.rank===6&&st.train===30?' <span class="rankbadge">RANK 6 • LV30</span>':''}</div>`}
+<span class="tag ${p.f2p?'':'paid'}">${p.f2p?'F2P / SHARDS':'PREMIUM'}</span>${p.shard?' <span class="tag shard">🪙 '+p.shard.toLocaleString()+' shards</span>':''}${p.det?' <span class="tag det">FULL STATS</span>':''}${p.nat?' <span class="tag">🌍 '+esc(p.nat)+'</span>':''}${p.prog?' <span class="tag paid">'+esc(p.prog)+'</span>':''}${st.rank===6&&st.train===30?' <span class="rankbadge">RANK 6 • LV30</span>':''}<br><button class="maxchip" onclick="openMaxed(${p.id},event)" title="Open at Rank 6 + Lv30, skill points unspent">⚡ MAX</button></div>`}
 let f2p=false,shown=120;const posSel=document.getElementById('pos');
 [...new Set(P.map(p=>p.pos))].sort().forEach(p=>{let o=document.createElement('option');o.value=o.textContent=p;posSel.appendChild(o)});
 function render(reset){if(reset)shown=120;
@@ -580,6 +598,10 @@ function setRank(id,r){const p=P[id],st=rankOf(p);st.rank=r;
  if(a[0]<2)a=a.map((v,i)=>i===0?v:0),SP[id]=a;
  detail(id);}
 function setTrain(id,v){rankOf(P[id]).train=+v;detail(id);}
+let _maxFlash=null;
+function oneClickMax(id,ev){if(ev)ev.stopPropagation();const st=rankOf(P[id]);st.rank=6;st.train=30;_maxFlash=id;detail(id);}
+function openMaxed(id,ev){if(ev)ev.stopPropagation();SP[id]=[0,0,0,0,0,0];oneClickMax(id);}
+function resetBase(id){const st=rankOf(P[id]);st.rank=0;st.train=0;SP[id]=[0,0,0,0,0,0];detail(id);}
 function trainSlide(el,id){const v=+el.value;el.style.setProperty('--fill',(v/30*100)+'%');
  const l=document.getElementById('trainLbl');if(l)l.textContent='Lv '+v;
  const f=document.getElementById('trainFactor');if(f)f.textContent='stats ×'+(1+0.2*v/30).toFixed(2)+' est.';
@@ -597,9 +619,9 @@ function skillPanel(p){const t=treeOf(p.pos),a=allocOf(p),st=rankOf(p),used=a.re
    <button ${canMinus?'':'disabled'} onclick="spChange(${p.id},${i},-1)" aria-label="Remove point">−</button>
    <button ${canPlus?'':'disabled'} onclick="spChange(${p.id},${i},1)" aria-label="Add point">+</button></span></div></div>`}).join('');
  const rankBtns=[0,1,2,3,4,5,6].map(r=>`<button class="${st.rank===r?'on':''}" onclick="setRank(${p.id},${r})" title="Rank ${r}">${r}</button>`).join('');
- return `<div class="god-panel"><h3>🎯 Rank • Training • Skill Points</h3>
+ return `<div class="god-panel" id="skillPanel"><h3>🎯 Rank • Training • Skill Points</h3>
  <p class="note" style="margin:0">1 Skill Point per rank. Rank 6 = main skill LVL2 + any 4 advanced skills. Boosts are exact published values and apply live to the stats above in green.</p>
- <p style="margin:14px 0 0"><b>Rank</b> <span class="note">OVR ${p.ovr} → <b style="color:#ffd23e">${p.ovr+st.rank}</b> • Skill Points ${used}/${st.rank} spent</span></p>
+ ${st.rank>used?`<div class="skill-ready">🎯 ${st.rank-used} Skill Point${st.rank-used>1?'s':''} ready — spend them below 👇</div>`:''}<p style="margin:14px 0 0"><b>Rank</b> <span class="note">OVR ${p.ovr} → <b style="color:#ffd23e">${p.ovr+st.rank}</b> • Skill Points ${used}/${st.rank} spent</span></p>
  <div class="rankseg">${rankBtns}</div>
  <div class="trainrow"><b>Training</b>
  <input type="range" min="0" max="30" value="${st.train}" style="--fill:${st.train/30*100}%" oninput="trainSlide(this,${p.id})" aria-label="Training level">
@@ -694,6 +716,9 @@ function detail(id){const p=P[id];const st=rankOf(p);if(MAX&&st.rank===0&&st.tra
     ${st.rank?`<div class="from">${p.ovr} → ${p.ovr+st.rank}</div>`:''}</div>
   </div></div>
  <div class="god-body">
+  <div class="oneclick"><button class="oc-max" onclick="oneClickMax(${p.id},event)">⚡ ONE-CLICK MAX</button>
+  <button class="oc-reset ghost" onclick="resetBase(${p.id})">↩ Reset to Base</button>
+  <span class="oc-note">${st.rank===6&&st.train===30?'✅ Rank 6 • Lv30 MAX — skill points are yours to spend below 👇':'One tap = Rank 6 + Training Lv30. Skill points stay unspent for you.'}</span></div>
   <div class="god-sec">📊 Main Stats${upgraded?' — Rank '+st.rank+' • Lv'+st.train:''}</div>
   <div class="god-main"><div class="radar-wrap">${radarSVG(mainKeys.map(x=>x[0]),mainVals,upgraded?baseVals:null)}
    <div class="radar-legend"><span class="lg-gold">■</span> Current${upgraded?' &nbsp;<span class="lg-blue">■</span> Base':''}</div></div>
@@ -704,12 +729,20 @@ function detail(id){const p=P[id];const st=rankOf(p);if(MAX&&st.rank===0&&st.tra
  </div>`;
  modal.classList.add('open');
  if(wasOpen)modal.scrollTop=scrollY;
- if(!wasOpen||_lastDetailId!==id){
+ if(!wasOpen||_lastDetailId!==id||_maxFlash===id){
   sheet.querySelectorAll('[data-cu]').forEach(el=>{const target=+el.dataset.cu,t0=performance.now();
    const step=t=>{const k=Math.min(1,(t-t0)/750),e=1-Math.pow(1-k,3);
     el.textContent=Math.round(target*e);if(k<1)requestAnimationFrame(step)};
    requestAnimationFrame(step);});}
- _lastDetailId=id;}
+ _lastDetailId=id;
+ if(_maxFlash===id){_maxFlash=null;setTimeout(()=>{
+  const panel=document.getElementById('skillPanel');
+  if(panel){panel.classList.add('flash');panel.scrollIntoView({behavior:'smooth',block:'center'});}
+  const burst=document.createElement('div');burst.className='goldburst';
+  burst.innerHTML=Array.from({length:26},()=>{const a=Math.random()*Math.PI*2,d=90+Math.random()*220;
+   return `<i style="--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-60}px"></i>`}).join('');
+  sheet.style.position='relative';sheet.appendChild(burst);setTimeout(()=>burst.remove(),1100);
+ },80);}}
 function sendCompare(id){document.getElementById('cmpA').value=P[id].name+' '+P[id].ovr+' '+P[id].pos;
  modal.classList.remove('open');document.querySelector('[data-sec=compare]').click();}
 /* top 10 */
@@ -960,7 +993,7 @@ document.getElementById('about').textContent='Unofficial fan database by Sohag G
 
 <script>
 (function(){const idx=p=>P.indexOf(p);
-const mini=p=>`<div class="mini" onclick="detail(${idx(p)})">${PHOTOS[p.name]?`<img src="${PHOTOS[p.name]}" alt="${p.name}" style="width:100%;height:110px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid #c9971c">`:''}<div class="ovr">${p.ovr+(typeof MAX!=='undefined'&&MAX?6:0)}</div><div class="name" style="font-size:18px">${p.name}</div><span class="pos">${p.pos}</span> <span class="note">PAC ${p.pac}</span>${p.shard?`<div class="note">🪙 ${p.shard.toLocaleString()} shards</div>`:''}</div>`;
+const mini=p=>`<div class="mini" onclick="detail(${idx(p)})">${PHOTOS[p.name]?`<img src="${PHOTOS[p.name]}" alt="${p.name}" style="width:100%;height:110px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid #c9971c">`:''}<div class="ovr">${p.ovr+(typeof MAX!=='undefined'&&MAX?6:0)}</div><div class="name" style="font-size:18px">${p.name}</div><span class="pos">${p.pos}</span> <span class="note">PAC ${p.pac}</span>${p.shard?`<div class="note">🪙 ${p.shard.toLocaleString()} shards</div>`:''}<br><button class="maxchip" onclick="openMaxed(${idx(p)},event)">⚡ MAX</button></div>`;
 const latest=['Varane','Vidić','Marcelo','Courtois','Bale','Bergkamp','Milinković-Savić','Barnes','Petit','Pepe','Pedri','Pulisic'];
 document.getElementById('stripTrend').innerHTML=[...P].sort((a,b)=>b.ovr-a.ovr||b.pac-a.pac).slice(0,12).map(mini).join('');
 document.getElementById('stripNew').innerHTML=latest.map(n=>P.filter(p=>p.name===n).sort((a,b)=>b.ovr-a.ovr)[0]).filter(Boolean).map(mini).join('');
@@ -968,7 +1001,7 @@ document.getElementById('stripValue').innerHTML=P.filter(p=>p.shard&&p.ovr>=118)
 const _detail=detail;detail=function(id){_detail(id);const p=P[id];
 const sim=P.filter(x=>x!==p&&x.pos===p.pos).sort((a,b)=>Math.abs(a.ovr-p.ovr)-Math.abs(b.ovr-p.ovr)||b.pac-a.pac).slice(0,8);
 const body=sheet.querySelector('.god-body');
-const html=`<div class="god-sec">👥 Similar ${p.pos} Players</div><div class="simstrip">${sim.map(x=>`<div class="simcard" onclick="detail(${idx(x)})">${avatar(x,'av-md')}<div class="sim-ovr">${x.ovr+(typeof MAX!=='undefined'&&MAX?6:0)}</div><div class="sim-name">${esc(x.name)}</div>${posBadge(x.pos)}<div class="note" style="margin-top:6px">PAC ${x.pac} • DRI ${x.dri}${x.shard?'<br>🪙 '+x.shard.toLocaleString()+' shards':''}</div></div>`).join('')}</div>`;
+const html=`<div class="god-sec">👥 Similar ${p.pos} Players</div><div class="simstrip">${sim.map(x=>`<div class="simcard" onclick="detail(${idx(x)})">${avatar(x,'av-md')}<div class="sim-ovr">${x.ovr+(typeof MAX!=='undefined'&&MAX?6:0)}</div><div class="sim-name">${esc(x.name)}</div>${posBadge(x.pos)}<div class="note" style="margin-top:6px">PAC ${x.pac} • DRI ${x.dri}${x.shard?'<br>🪙 '+x.shard.toLocaleString()+' shards':''}<br><button class="maxchip" onclick="openMaxed(${idx(x)},event)">⚡ MAX</button></div></div>`).join('')}</div>`;
 if(body)body.insertAdjacentHTML('beforeend',html);else sheet.insertAdjacentHTML('beforeend',html);};
 })();
 </script>
