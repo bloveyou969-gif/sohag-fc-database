@@ -66,3 +66,13 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 - [ ] Player count and per-position counts unchanged unless data update is the approved change
 - [ ] Estimates labelled; no invented mechanics/prices; EA photo credit retained
 - [ ] Mobile: no overlap/clipping in grid, modal, picker, pitch at ~390px
+
+## Phase 2 verification — 17 Dec 2026 (local only, not pushed)
+- Change: site fetches `data/players.json` + `data/meta.json` + `data/info.json`; embedded data remains instant fallback (offline / file:// / fetch failure / invalid data).
+- Validation gate: exactly 2,371 players, unique stable IDs, legacy_index 0–2370 complete, required numeric fields; meta/info non-empty objects. Swap only if valid.
+- Player shape preserved: numeric `id` = legacy_index for all existing index-based code; new `stable_id` string on every player (embedded fallback generates identical slugs — 0 mismatches vs JSON).
+- Share links: new encoder writes `v2|formation|stable_id.-.…`; decoder accepts v2 and legacy `formation|base36index.…`. Old localStorage saves (`{name,formation,data}`) load through same decoder. Badges were never encoded (unchanged).
+- Tests (node): all 6 inline scripts pass `node --check`; count/unique/legacy completeness pass; samples Bale RW 124 (det 28), Kahn GK 124 (det 33), duplicate Modrić CM 119 (stable_id suffixed) map correctly; v2 roundtrip + legacy decode + old-save decode pass with actual extracted enc/dec code.
+- Local server: `/`, `data/players.json`, `data/meta.json`, `data/info.json` all HTTP 200.
+- Limitation: no headless browser/jsdom available locally — DOM re-render after JSON swap not browser-verified; verify console `[Sohag FC Database] data source: data/*.json (2371 players)` and visual parity after push.
+- Size: index.html 944,792 → 952,270 bytes (+7,478). No CSS/layout/visual changes.
