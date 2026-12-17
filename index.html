@@ -1096,6 +1096,32 @@ nav .logo img{width:34px;height:34px}
  .ovr-apply{min-height:48px;width:100%;font-weight:800;background:linear-gradient(180deg,#ffe9a8,#f5b921);color:#231a00;border:1px solid #ffd97a}
  @media(max-width:760px){.ovr-lab-stats .lab-stat{flex:1 1 30%}.ovr-controls>*{flex:1 1 auto}.ovr-target{justify-content:center}}
 
+ /* SOHAG SQUAD LAB Stage 3: PLAYER FIT */
+ .player-fit{flex-basis:100%;border-top:1px solid rgba(255,201,71,.35);padding-top:12px;margin-top:2px;min-width:0}
+ .player-fit h3{margin:0 0 4px;color:#ffd97a;letter-spacing:.04em}
+ .pf-opps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+ .pf-opp{flex:1 1 200px;min-height:48px;text-align:left;border:1px solid rgba(255,201,71,.45);border-radius:12px;padding:9px 11px;background:rgba(255,201,71,.07);color:#e8eeff;font-weight:700}
+ .pf-opp small{display:block;color:#c8d3f5;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+ .pf-slots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+ .pf-slot{min-height:48px;min-width:64px;flex:1 1 84px;border-radius:12px;padding:6px 8px;font-weight:800;overflow-wrap:anywhere}
+ .pf-slot small{display:block;font-size:10px;font-weight:600;opacity:.85;overflow-wrap:anywhere}
+ .pf-slot.on{background:linear-gradient(180deg,#ffe9a8,#f5b921);color:#231a00;border:1px solid #ffd97a}
+ .pf-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+ .pf-controls button{min-height:48px;padding:8px 12px;font-weight:800;border-radius:12px}
+ .pf-controls button.on{background:linear-gradient(180deg,#ffe9a8,#f5b921);color:#231a00;border:1px solid #ffd97a}
+ .pf-current{border:1px solid rgba(255,201,71,.45);border-radius:14px;padding:11px 12px;margin:10px 0;background:rgba(255,255,255,.04);color:#e8eeff;overflow-wrap:anywhere}
+ .pf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0}
+ .pf-card{border:1px solid rgba(255,201,71,.4);border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.04);color:#e8eeff;min-width:0;overflow-wrap:anywhere}
+ .pf-card-head{display:flex;gap:9px;align-items:center;min-width:0}
+ .pf-card-head .pf-name{font-weight:900;color:#ffe9a8;overflow-wrap:anywhere}
+ .pf-delta{margin-left:auto;text-align:right;font-weight:900;color:#7dff9a;white-space:nowrap}
+ .pf-delta.flat{color:#ffe9a8}.pf-delta.down{color:#ff9a9a}
+ .pf-meta-line{margin:7px 0;color:#c8d3f5;font-size:13px;line-height:1.45}
+ .pf-preview-btn{min-height:48px;width:100%;font-weight:800;margin-top:8px}
+ .pf-preview{border:1px solid rgba(125,255,154,.55);border-radius:14px;padding:12px;margin:10px 0;background:rgba(0,60,35,.22);color:#e8eeff;overflow-wrap:anywhere}
+ .pf-apply{min-height:48px;width:100%;font-weight:900;background:linear-gradient(180deg,#ffe9a8,#f5b921);color:#231a00;border:1px solid #ffd97a;margin-top:8px}
+ .pf-cancel{min-height:48px;width:100%;font-weight:800;margin-top:6px}
+ @media(max-width:760px){.pf-list{grid-template-columns:1fr}.pf-controls button{flex:1 1 auto}.pf-opp{flex-basis:100%}}
 @media(max-width:760px){.squad-lab{padding:10px}.lab-actions{flex-basis:100%}.lab-actions button{flex:1;min-height:48px}.lab-stat{flex:1;padding:7px 6px}.lab-stat b{font-size:18px}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
@@ -1195,7 +1221,11 @@ nav .logo img{width:34px;height:34px}
 <div class="lab-msg note" id="ovrLabMsg" role="status"></div>
 <details class="ovr-formula"><summary>How Team OVR is calculated</summary>
 <div class="note">Team OVR = ceil(average effective base OVR) + ceil(average Rank) + max-level Team Badges (0–3). Effective base = card OVR minus position penalty EST (alt −2, removed at Rank 6; out-of-position/GK mismatch −4). Training and Skill Points boost stats only and do not raise Team OVR. Incomplete squads average over picked players and are labelled Projected. Paths prioritise fewest rank increments, then fewest replacements, then least overshoot, and are simulated with the production formula. <b>Replacement assumption:</b> a replacement player starts Rank 0, Training 0, with no Skill Points — upgrades do not transfer, matching the player picker. Rank upgrades preserve Training/Skills; unspent Skill Points are never auto-spent.</div></details>
-<div id="ovrLabResults" aria-live="polite"></div></div></div>
+<div id="ovrLabResults" aria-live="polite"></div></div><div class="player-fit" aria-label="Sohag Player Fit replacement finder">
+<h3>🧭 PLAYER FIT — Intelligent Replacement Finder</h3>
+<div class="note">Stored Rank/Training only — Display MAX preview is ignored. Ranked by actual projected Team OVR improvement first; Meta Rating is only a secondary signal. Verified alternative positions only; out-of-position candidates are hidden unless you enable them. Position penalties are EST. Acquisition uses the acquisition database: legacy F2P shows VERIFY PENDING, unknown is never labelled F2P or Premium, and shard costs show only where verified. A replacement starts Rank 0, Training 0, with no Skill Points — upgrades do not transfer.</div>
+<div id="playerFitBody" aria-live="polite"></div></div>
+</div>
 <div id="swapBanner" class="swap-banner" hidden></div>
 <div class="squad-wrap"><div class="pitch" id="pitch"></div><aside class="team-panel" id="teamPanel" aria-label="Team stats"></aside></div>
 <p class="note">Tap an empty slot to pick (best for position + alt positions first) • Tap a player to customize rank, training &amp; skill points (each slot independent) / detail / swap / remove • Drag one card onto another to swap. No chemistry in FC Mobile — Team OVR = base OVR + rank (see Team Stats). Nation/program are info only.</p>
@@ -2209,7 +2239,7 @@ function drawUpgradeSummary(){const el=document.getElementById('upgradeSummary')
  <div class="lab-stat"><b>${d.picked?d.avgRank.toFixed(1):'—'}</b><small>Average Rank</small></div>
  <div class="lab-stat"><b>${d.maxed}/${d.picked||0}</b><small>Maxed Players</small></div>
  <div class="lab-stat"><b>${d.picked}/11</b><small>${d.projected?'Projected · Incomplete':'Squad Slots'}</small></div>`;
- const m=document.getElementById('squadLabMsg');if(m)m.textContent=squadLabMsg;drawOvrLab();}
+ const m=document.getElementById('squadLabMsg');if(m)m.textContent=squadLabMsg;drawOvrLab();if(window.__playerFit)drawPlayerFit();}
 function sqReset(i){const s=slotInit(squad[i]);if(!s.p)return;const before=s.p.ovr+(s.rank||0);
  if(!s.rank&&!s.train&&!s.skills.some(x=>x)){squadLabSlotMsg=`${s.p.name} is already at base: stored OVR ${before} (Rank 0, Training 0, no Skill Points).`;slotActions(i);return;}
  pushHistory();applyCust(s,null);squadLabSlotMsg=`RESET PLAYER: ${s.p.name} stored OVR ${before} → ${s.p.ovr} (Rank 0, Training 0, Skill Points cleared).`;
@@ -2390,6 +2420,269 @@ function drawOvrLab(){
  res.innerHTML=html;}
 window.__ovrLab={findUpgradePaths,applyUpgradePath,ovrSearch,enrichOvrPath,squadSignature,ratingOfSlots,
  getPaths:()=>ovrLabPaths,getInfo:()=>ovrLabInfo,setTarget:setOvrTarget};
+
+/* SOHAG SQUAD LAB Stage 3: PLAYER FIT — Intelligent Replacement Finder.
+   Ranking: projected Team OVR improvement (production teamRating() on clones,
+   stored values, Display MAX off) -> effective base OVR -> Meta Rating for the
+   selected mode (secondary only, published top-25; unavailable is shown as —,
+   never invented) -> stable ID. Verified alt mappings only (298 cards);
+   OOP hidden by default. Acquisition is authoritative from acquisition.json:
+   legacy F2P = F2P · VERIFY PENDING, unknown never F2P/Premium, no Premium
+   category, shard costs only where verified. Replacement starts Rank 0,
+   Training 0, no Skill Points (choose() behaviour); Apply is one undoable
+   action with reset-warning confirmation and stale-preview invalidation. */
+let fitSlot=null,fitCat='overall',fitMode='H2H',fitShowOop=false,fitPreview=null,fitMsg='',fitRenderKey='';
+const fitMeta={state:'idle',natural:null,alt:null,promise:null};
+let fitAcqHooked=false;
+const FIT_CATS=[['overall','⭐ Best Overall Fit'],['impact','📈 Best OVR Impact'],['f2p','🆓 Best F2P Option'],['alt','🔀 Best Alternative Position'],['potential','🚀 Best Upgrade Potential']];
+const FIT_MODES=['H2H','VSA','Manager'];
+function fitBuildMeta(data){
+ const natural={},alt={};
+ FIT_MODES.forEach(mode=>{natural[mode]={};alt[mode]={};
+  const byPos=(data&&data.rankings&&data.rankings[mode])||{};
+  Object.keys(byPos).forEach(pos=>{natural[mode][pos]={};
+   (byPos[pos].players||[]).forEach(p=>{
+    natural[mode][pos][p.id]={rating:p.meta_rating,confidence:p.confidence,tier:p.tier,rank:p.rank};
+    const a=p.best_alt_suitability;
+    if(a&&a.target_position){alt[mode][a.target_position]=alt[mode][a.target_position]||{};
+     alt[mode][a.target_position][p.id]={rating:a.meta_rating,confidence:p.confidence,tier:a.tier,rank:null,alt:true};}});});});
+ fitMeta.natural=natural;fitMeta.alt=alt;fitMeta.state='ready';}
+function fitEnsureMeta(){
+ if(fitMeta.state==='ready'||fitMeta.state==='error')return Promise.resolve(fitMeta);
+ if(fitMeta.promise)return fitMeta.promise;
+ const shared=window.__topMetaStage3&&window.__topMetaStage3.state&&window.__topMetaStage3.state.data;
+ if(shared){try{fitBuildMeta(shared);return Promise.resolve(fitMeta);}catch(e){}}
+ fitMeta.state='loading';
+ fitMeta.promise=fetch('data/meta-rankings.json',{cache:'default'})
+  .then(r=>{if(!r.ok)throw new Error('meta-rankings '+r.status);return r.json();})
+  .then(data=>{fitBuildMeta(data);fitRenderKey='';drawPlayerFit();return fitMeta;})
+  .catch(()=>{fitMeta.state='error';fitRenderKey='';drawPlayerFit();return fitMeta;});
+ return fitMeta.promise;}
+function fitMetaFor(p,pos,mode){
+ if(fitMeta.state!=='ready'||!p)return null;
+ const m=mode||fitMode;
+ if(p.pos===pos)return (fitMeta.natural[m]&&fitMeta.natural[m][pos]&&fitMeta.natural[m][pos][p.stable_id])||null;
+ if(p.alt&&p.alt.includes(pos))return (fitMeta.alt[m]&&fitMeta.alt[m][pos]&&fitMeta.alt[m][pos][p.stable_id])||null;
+ return null;}
+function fitAcqFor(p){
+ if(ACQ.state!=='ready')return{kind:ACQ.state==='error'?'unavailable':'loading',
+  label:ACQ.state==='error'?'Acquisition data unavailable':'Acquisition loading…',shard:null,classification:null};
+ const rec=ACQ.records?ACQ.records[p.stable_id]:null;
+ if(!rec||!rec.classification||rec.classification==='UNKNOWN')
+  return{kind:'unknown',label:'Acquisition unknown',shard:null,classification:'UNKNOWN'};
+ const method=(rec.methods||[]).find(m=>m&&m.cost_shards!=null);
+ return{kind:rec.classification==='F2P'?'f2p':'premium',
+  label:acqStatusFromRecord(rec).label||'Acquisition unknown',
+  shard:method?method.cost_shards:null,
+  classification:rec.classification,confidence:rec.confidence};}
+function fitSimulate(i,p,rank){
+ const clone=squad.map(x=>({...x}));
+ clone[i]={...clone[i],p,rank,train:0,skills:[0,0,0,0,0,0]};
+ return ratingOfSlots(clone);}
+function fitEnsurePotential(c){
+ if(c.proj6===null||c.proj6===undefined){
+  c.proj6=fitSimulate(c.slot,c.p,6).teamOvr;
+  c.delta6=c.teamOvr===null?null:c.proj6-c.teamOvr;}
+ return c;}
+function fitCandidates(i,opts){
+ opts=opts||{};const showOop=opts.oop!==undefined?opts.oop:fitShowOop;
+ const s=slotInit(squad[i]);if(!s)return{list:[],current:null,teamOvr:null};
+ const cur=storedTeamRating(),pos=s.pos;
+ const otherNames=new Set(squad.filter((x,j)=>j!==i&&x.p).map(x=>x.p.name));
+ const list=[];
+ P.forEach(p=>{
+  if(s.p&&p.id===s.p.id)return;
+  if(otherNames.has(p.name))return; /* duplicate-name handling */
+  const f0=posFit(p,pos,0),f6=posFit(p,pos,6);
+  const kind=f0.kind; /* ok | alt | oop (incl. GK mismatch) */
+  if(kind==='oop'&&!showOop)return;
+  const proj=fitSimulate(i,p,0).teamOvr;
+  list.push({p,slot:i,teamOvr:cur.teamOvr,kind,fitLabel:f0.label,pen0:f0.pen,pen6:f6.pen,
+   eff0:p.ovr-f0.pen,eff6:p.ovr-f6.pen,proj,proj6:null,
+   delta:cur.teamOvr===null?null:proj-cur.teamOvr,delta6:null,
+   meta:fitMetaFor(p,pos),acq:fitAcqFor(p)});});
+ return{list,current:s.p?{p:s.p,rank:s.rank||0,train:s.train||0,
+   skills:[...(s.skills||[])],eff:s.p.ovr-posFit(s.p,pos,s.rank||0).pen,
+   fit:posFit(s.p,pos,s.rank||0)}:null,
+  teamOvr:cur.teamOvr,picked:cur.picked,pos};}
+const fitDeltaSort=c=>c.delta===null?c.proj:c.delta;
+const fitMetaSort=c=>c.meta?c.meta.rating:-1;
+const fitStableCmp=(a,b)=>a.p.stable_id<b.p.stable_id?-1:a.p.stable_id>b.p.stable_id?1:0;
+function fitRankList(list,cat){
+ const overall=(a,b)=>fitDeltaSort(b)-fitDeltaSort(a)||b.eff0-a.eff0
+   ||fitMetaSort(b)-fitMetaSort(a)||fitStableCmp(a,b);
+ let pool=list;
+ if(cat==='f2p')pool=list.filter(c=>c.acq.classification==='F2P');
+ else if(cat==='alt')pool=list.filter(c=>c.kind==='alt');
+ const sorted=[...pool];
+ if(cat==='impact'||cat==='potential')sorted.forEach(fitEnsurePotential);
+ if(cat==='impact')sorted.sort((a,b)=>fitDeltaSort(b)-fitDeltaSort(a)
+   ||((b.delta6===null?b.proj6:b.delta6)-(a.delta6===null?a.proj6:a.delta6))
+   ||b.eff0-a.eff0||fitMetaSort(b)-fitMetaSort(a)||fitStableCmp(a,b));
+ else if(cat==='potential')sorted.sort((a,b)=>((b.delta6===null?b.proj6:b.delta6)-(a.delta6===null?a.proj6:a.delta6))
+   ||b.eff6-a.eff6||fitDeltaSort(b)-fitDeltaSort(a)||fitMetaSort(b)-fitMetaSort(a)||fitStableCmp(a,b));
+ else sorted.sort(overall);
+ return sorted;}
+function fitOpportunities(){
+ const opps=[];
+ squad.forEach((s,i)=>{if(!s.p)return;
+  const res=fitCandidates(i,{oop:false});
+  const best=fitRankList(res.list,'overall')[0]||null;
+  opps.push({slot:i,pos:s.pos,current:res.current,teamOvr:res.teamOvr,best,
+   effGain:best&&res.current?best.eff0-res.current.eff:null});});
+ opps.sort((a,b)=>{
+  const da=a.best?fitDeltaSort(a.best):-999,db=b.best?fitDeltaSort(b.best):-999;
+  return db-da||((b.effGain??-999)-(a.effGain??-999))
+   ||((b.best?fitMetaSort(b.best):-1)-(a.best?fitMetaSort(a.best):-1))||a.slot-b.slot;});
+ return opps.slice(0,3);}
+function fitUpgradeComparison(i,cand){
+ if(cand)fitEnsurePotential(cand);
+ const s=slotInit(squad[i]),cur=storedTeamRating();
+ if(!s.p||!cand)return null;
+ let gainInc=null,gainTeamOvr=null;
+ for(let d=1;d<=6-(s.rank||0);d++){
+  const clone=cloneSquadSlots();clone[i].rank=(s.rank||0)+d;
+  const t=ratingOfSlots(clone).teamOvr;
+  if(cur.teamOvr!==null&&t>cur.teamOvr){gainInc=d;gainTeamOvr=t;break;}}
+ const cloneMax=cloneSquadSlots();cloneMax[i].rank=6;
+ const maxTeamOvr=ratingOfSlots(cloneMax).teamOvr;
+ let verdict;
+ if(cand.delta!==null&&cand.delta>0)
+  verdict=gainInc===null
+   ?`Replacing gains +${cand.delta} Team OVR now; upgrading ${s.p.name} cannot gain Team OVR by rank alone (max Rank 6 Team OVR ${maxTeamOvr}).`
+   :`Replacing gains +${cand.delta} Team OVR now; upgrading ${s.p.name} needs ${gainInc} rank increment${gainInc===1?'':'s'} to gain Team OVR (→ ${gainTeamOvr}).`;
+ else if(gainInc!==null)
+  verdict=`No Team OVR improvement from replacing now; upgrading ${s.p.name} needs ${gainInc} rank increment${gainInc===1?'':'s'} to gain Team OVR (→ ${gainTeamOvr}).`;
+ else verdict=`Neither replacing now nor rank-upgrading ${s.p.name} gains Team OVR (ceiling calculation; max Rank 6 Team OVR ${maxTeamOvr}).`;
+ return{currentRank:s.rank||0,gainInc,gainTeamOvr,maxTeamOvr,
+  maxInc:6-(s.rank||0),replaceDelta:cand.delta,replace6Delta:cand.delta6,verdict};}
+function fitSelectSlot(i){fitSlot=i;fitPreview=null;fitMsg='';fitRenderKey='';drawPlayerFit();}
+function fitSetCat(c){if(!FIT_CATS.some(x=>x[0]===c))return;fitCat=c;fitRenderKey='';drawPlayerFit();}
+function fitSetMode(m){if(!FIT_MODES.includes(m))return;fitMode=m;fitRenderKey='';drawPlayerFit();}
+function fitToggleOop(){fitShowOop=!fitShowOop;fitRenderKey='';drawPlayerFit();}
+function fitPreviewCand(id){
+ if(fitSlot===null)return;
+ const res=fitCandidates(fitSlot);
+ const cand=res.list.find(c=>c.p.id===id);
+ if(!cand){fitMsg='That candidate is no longer available for this slot.';fitRenderKey='';drawPlayerFit();return;}
+ fitPreview={slot:fitSlot,id,sig:squadSignature()};
+ fitMsg='';fitRenderKey='';drawPlayerFit();}
+function fitCancelPreview(){fitPreview=null;fitMsg='';fitRenderKey='';drawPlayerFit();}
+function fitApply(){
+ if(!fitPreview)return;
+ if(squadSignature()!==fitPreview.sig){
+  fitPreview=null;
+  fitMsg='⚠ Squad changed since this preview was generated — preview invalidated. Review the refreshed recommendations before applying.';
+  fitRenderKey='';drawPlayerFit();return;}
+ const i=fitPreview.slot,s=slotInit(squad[i]);
+ const cand=fitCandidates(i).list.find(c=>c.p.id===fitPreview.id);
+ if(!cand){fitPreview=null;fitMsg='That candidate is no longer available — preview invalidated.';fitRenderKey='';drawPlayerFit();return;}
+ const curName=s.p?s.p.name:'Empty slot';
+ const warn=s.p
+  ?`Replace ${curName} with ${cand.p.name} at ${s.pos}?\n\n⚠ WARNING: ${curName}'s Rank ${s.rank||0}, Training ${s.train||0} and allocated Skill Points will be reset/lost. ${cand.p.name} starts Rank 0, Training 0, with no Skill Points — upgrades do not transfer.\n\nTeam OVR ${storedTeamRating().teamOvr} → ${cand.proj}. One Undo restores the exact previous squad.`
+  :`Add ${cand.p.name} at ${s.pos}? They start Rank 0, Training 0, with no Skill Points.\n\nProjected Team OVR ${cand.proj}. One Undo restores the exact previous squad.`;
+ if(!confirm(warn))return;
+ pushHistory(); /* ONE history action */
+ squad[i].p=cand.p;applyCust(squad[i],null);swapSrc=-1;clearPresetSummary();
+ fitPreview=null;
+ squadLabMsg=`PLAYER FIT: ${curName} → ${cand.p.name} at ${s.pos} (Rank 0, Training 0, no Skill Points). Team OVR ${storedTeamRating().teamOvr}. One Undo restores the exact previous squad.`;
+ fitMsg=squadLabMsg;fitRenderKey='';drawSquad();}
+function fitDeltaHtml(c,teamOvr){
+ if(teamOvr===null||c.delta===null)return `<span class="pf-delta">Team OVR → ${c.proj}</span>`;
+ const cls=c.delta>0?'':c.delta<0?' down':' flat';
+ const sign=c.delta>0?'+'+c.delta:String(c.delta);
+ return `<span class="pf-delta${cls}">Team OVR ${teamOvr} → ${c.proj} (${sign})</span>`;}
+function fitCandHtml(c,teamOvr){
+ fitEnsurePotential(c);const p=c.p;
+ const fitTxt=c.kind==='ok'?'Natural position':c.fitLabel;
+ const metaTxt=c.meta?`Meta ${c.meta.rating.toFixed(1)} (${fitMode==='Manager'?'Manager Mode':fitMode} · ${esc(c.meta.confidence||'')}${c.meta.alt?' · alt suitability':''})`:'Meta — (not in published top 25 for this slot/mode)';
+ const acqTxt=c.acq.classification==='UNKNOWN'?'Acquisition unknown':esc(c.acq.label);
+ const shardTxt=c.acq.shard?' • 🪙 '+c.acq.shard.toLocaleString()+' verified shards':'';
+ return `<div class="pf-card"><div class="pf-card-head">${avatar(p,'av-sm')}
+  <div><span class="pf-name">${esc(p.name)}</span> ${posBadge(p.pos)}<div class="note">${p.ovr} OVR • ${esc(fitTxt)}${c.kind!=='ok'?' • penalty EST':''}</div></div>
+  ${fitDeltaHtml(c,teamOvr)}</div>
+  <div class="pf-meta-line">Effective base ${c.eff0} now • Rank 6 potential: effective ${c.eff6}, Team OVR → ${c.proj6}${c.delta6!==null?' ('+(c.delta6>0?'+':'')+c.delta6+')':''}<br>${metaTxt}<br>${acqTxt}${shardTxt}</div>
+  <button class="pf-preview-btn ghost" onclick="fitPreviewCand(${p.id})">👁 Preview replacement</button></div>`;}
+function drawPlayerFit(){
+ const body=document.getElementById('playerFitBody');if(!body)return;
+ fitEnsureMeta();
+ if(!fitAcqHooked){fitAcqHooked=true;
+  acqEnsure().then(()=>{fitRenderKey='';drawPlayerFit();});}
+ if(fitPreview&&squadSignature()!==fitPreview.sig){
+  fitPreview=null;
+  fitMsg='⚠ Squad changed since this preview was generated — preview invalidated. Review the refreshed recommendations before applying.';}
+ const key=[squadSignature(),fitSlot,fitCat,fitMode,fitShowOop,
+  fitPreview?fitPreview.slot+':'+fitPreview.id:'',ACQ.state,fitMeta.state,fitMsg].join('|');
+ if(key===fitRenderKey)return;fitRenderKey=key;
+ const picked=squad.filter(s=>s.p).length;
+ let html='';
+ if(fitMsg)html+=`<div class="lab-slot-msg" role="status">${esc(fitMsg)}</div>`;
+ const opps=fitOpportunities();
+ html+='<div class="note"><b>Top 3 slot upgrade opportunities</b> (best replacement by projected Team OVR, natural/verified-alt only):</div><div class="pf-opps">'
+  +(opps.length?opps.map(o=>`<button class="pf-opp" onclick="fitSelectSlot(${o.slot})">${o.pos}: ${esc(o.current.p.name)} ${o.current.p.ovr}+${o.current.rank}
+     <small>${o.best?'Best fit: '+esc(o.best.p.name)+' '+o.best.p.ovr+' • Team OVR '+(o.teamOvr===null?'—':o.teamOvr)+' → '+o.best.proj+(o.best.delta!==null?' ('+(o.best.delta>0?'+':'')+o.best.delta+')':'')+(o.best.delta!==null&&o.best.delta<=0?' • no Team OVR improvement':''):'No replacement candidate found'}</small></button>`).join('')
+   :'<p class="note">Pick at least one player to see slot upgrade opportunities.</p>')+'</div>';
+ html+='<div class="pf-slots" role="group" aria-label="Select squad slot">'
+  +squad.map((s,i)=>`<button class="pf-slot${i===fitSlot?' on':''}" onclick="fitSelectSlot(${i})" aria-pressed="${i===fitSlot}">${s.pos}<small>${s.p?esc(s.p.name)+' '+(s.p.ovr+(s.rank||0)):'Empty'}</small></button>`).join('')+'</div>';
+ html+='<div class="pf-controls" role="group" aria-label="Meta mode">'
+  +FIT_MODES.map(m=>`<button class="${m===fitMode?'on':'ghost'}" onclick="fitSetMode('${m}')" aria-pressed="${m===fitMode}">${m==='Manager'?'Manager Mode':m+' Meta'}</button>`).join('')
+  +`<button class="${fitShowOop?'on':'ghost'}" onclick="fitToggleOop()" aria-pressed="${fitShowOop}">⚠ Out-of-position: ${fitShowOop?'ON':'OFF'}</button></div>`;
+ html+='<div class="pf-controls" role="tablist" aria-label="Recommendation category">'
+  +FIT_CATS.map(([c,label])=>`<button class="${c===fitCat?'on':'ghost'}" onclick="fitSetCat('${c}')" role="tab" aria-selected="${c===fitCat}">${label}</button>`).join('')+'</div>';
+ if(fitMeta.state==='loading')html+='<p class="note">Loading Meta ratings… rankings currently use Team OVR impact and effective base only.</p>';
+ if(fitMeta.state==='error')html+='<p class="note">Meta ratings unavailable — rankings use Team OVR impact and effective base only.</p>';
+ if(fitSlot===null){
+  html+='<p class="note">Select a squad slot above (or a top opportunity) to explore recommended replacements.</p>';
+  body.innerHTML=html;return;}
+ const res=fitCandidates(fitSlot),s=slotInit(squad[fitSlot]);
+ if(res.current){
+  const c=res.current,acq=fitAcqFor(c.p),meta=fitMetaFor(c.p,res.pos);
+  html+=`<div class="pf-current"><b>Current ${res.pos}:</b> ${esc(c.p.name)} ${posBadge(c.p.pos)} ${c.p.ovr} OVR + Rank ${c.rank} = ${c.p.ovr+c.rank}
+   • Training ${c.train} • Skill Points spent ${c.skills.reduce((a,b)=>a+b,0)}
+   • Effective base ${c.eff} (${esc(c.fit.label)}${c.fit.kind!=='ok'?' EST':''})
+   • Team OVR ${res.teamOvr===null?'—':res.teamOvr}${picked<11?' (Projected, '+picked+'/11)':''}
+   <br><span class="note">${meta?'Meta '+meta.rating.toFixed(1)+' ('+(fitMode==='Manager'?'Manager Mode':fitMode)+' · '+esc(meta.confidence||'')+')':'Meta — (not in published top 25 for this slot/mode)'} • ${acq.classification==='UNKNOWN'?'Acquisition unknown':esc(acq.label)}${acq.shard?' • 🪙 '+acq.shard.toLocaleString()+' verified shards':''}</span></div>`;
+ }else{
+  html+=`<div class="pf-current"><b>Current ${res.pos}:</b> Empty slot • Team OVR ${res.teamOvr===null?'—':res.teamOvr}${picked<11?' (Projected, '+picked+'/11)':''}</div>`;}
+ if(fitCat==='f2p'&&ACQ.state!=='ready'){
+  html+=ACQ.state==='error'
+   ?'<p class="note">🚫 Acquisition data unavailable — F2P recommendations are not shown rather than guessed.</p>'
+   :'<p class="note">Loading acquisition classifications…</p>';
+  body.innerHTML=html;return;}
+ const ranked=fitRankList(res.list,fitCat);
+ if(!ranked.length){
+  html+=fitCat==='alt'
+   ?`<p class="note">No verified alternative-position candidates for ${res.pos} in the database. Alternative-position mappings are unavailable/not recorded for other cards and are not guessed.</p>`
+   :fitCat==='f2p'
+   ?`<p class="note">No acquisition-classified F2P candidates for ${res.pos}${fitShowOop?'':' (out-of-position hidden)'}. Unknown cards are never labelled F2P.</p>`
+   :'<p class="note">No replacement candidates found for this slot.</p>';
+ }else{
+  const catLabel=FIT_CATS.find(x=>x[0]===fitCat)[1];
+  html+=`<p class="note"><b>${catLabel}</b> for ${res.pos} — showing top ${Math.min(10,ranked.length)} of ${ranked.length} candidates${fitShowOop?' (including out-of-position, penalties EST)':' (natural + verified alt only)'}. Duplicate names already in your squad are excluded.</p>`;
+  html+='<div class="pf-list">'+ranked.slice(0,10).map(c=>fitCandHtml(c,res.teamOvr)).join('')+'</div>';}
+ if(fitPreview&&fitPreview.slot===fitSlot){
+  const cand=res.list.find(c=>c.p.id===fitPreview.id);
+  if(cand){
+   fitEnsurePotential(cand);const cmp=fitUpgradeComparison(fitSlot,cand);
+   const clone=cloneSquadSlots();clone[fitSlot].p=cand.p;clone[fitSlot].rank=0;clone[fitSlot].train=0;clone[fitSlot].skills=[0,0,0,0,0,0];
+   const xi=clone.map(x=>x.p?x.pos+' '+x.p.name+' '+(x.p.ovr+(x.rank||0))+' (Rank '+(x.rank||0)+')':'Empty '+x.pos).join(' • ');
+   html+=`<div class="pf-preview"><b>Preview replacement at ${res.pos}</b>
+    <div class="pf-meta-line">${res.current?esc(res.current.p.name)+' '+res.current.p.ovr+' + Rank '+res.current.rank+' → ':''}${esc(cand.p.name)} ${cand.p.ovr} OVR + Rank 0 = ${cand.p.ovr}
+    • ${esc(cand.kind==='ok'?'Natural position':cand.fitLabel)}${cand.kind!=='ok'?' (penalty EST)':''}
+    • Effective base ${cand.eff0} • Rank 6 potential Team OVR → ${cand.proj6}
+    <br><b>Team OVR ${res.teamOvr===null?'—':res.teamOvr} → ${cand.proj}${cand.delta!==null?' ('+(cand.delta>0?'+':'')+cand.delta+')':''}</b>
+    ${cand.delta!==null&&cand.delta<=0?'<br>⚠ No Team OVR improvement from this replacement at Rank 0.':''}
+    ${cmp?'<br>'+esc(cmp.verdict):''}
+    <br>⚠ <b>Reset warning:</b> ${res.current?esc(res.current.p.name)+' Rank '+res.current.rank+', Training '+res.current.train+' and allocated Skill Points will be reset/lost. ':''}${esc(cand.p.name)} starts Rank 0, Training 0, with no Skill Points — upgrades do not transfer.
+    <br><span class="note">Resulting XI: ${esc(xi)}</span></div>
+    <button class="pf-apply" onclick="fitApply()">✅ Apply replacement (one Undo)</button>
+    <button class="pf-cancel ghost" onclick="fitCancelPreview()">Cancel preview</button></div>`;}}
+ body.innerHTML=html;}
+window.__playerFit={candidates:fitCandidates,rankList:fitRankList,opportunities:fitOpportunities,
+ upgradeComparison:fitUpgradeComparison,metaFor:fitMetaFor,acqFor:fitAcqFor,
+ select:fitSelectSlot,setCat:fitSetCat,setMode:fitSetMode,toggleOop:fitToggleOop,
+ preview:fitPreviewCand,cancelPreview:fitCancelPreview,apply:fitApply,draw:drawPlayerFit,
+ getState:()=>({slot:fitSlot,cat:fitCat,mode:fitMode,oop:fitShowOop,preview:fitPreview,msg:fitMsg})};
 
 function slotActions(i){const s=slotInit(squad[i]),p=s.p;if(!p){pick(i);return;}
  const t=treeOf(p.pos),used=s.skills.reduce((x,y)=>x+y,0),fit=posFit(p,s.pos,effRank(s));
