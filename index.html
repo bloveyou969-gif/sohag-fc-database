@@ -1176,6 +1176,13 @@ nav .logo img{width:34px;height:34px}
 .p2-portrait>.avatar{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0;border:0;box-shadow:none}
 .p2-profile-portrait>.avatar{border-radius:0;font-size:52px}
 .p2-portrait>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:top center}
+/* PLAYER IMAGE P3: compact Compare/Squad portraits, existing avatar dimensions */
+.p3-portrait{display:inline-flex;vertical-align:middle;border-radius:50%}
+.p3-portrait.av-md{width:58px;height:58px}
+.p3-portrait.av-sm{width:38px;height:38px}
+.p3-portrait.av-xs{width:30px;height:30px}
+.slot .p3-portrait{display:flex;margin:3px auto 2px}
+@media(max-width:640px){.cmp6-slot-head .p3-portrait.av-md{width:50px;height:50px}}
 @media(max-width:700px){.p2-profile-portrait{width:118px;max-height:148px}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
@@ -1377,6 +1384,11 @@ function p2QueueHydrate(){if(IMG.state==='ready'||IMG.state==='error'||_p2Hydrat
 function p2PortraitHtml(p,variant){if(!p||!p.stable_id)return '';const profile=variant==='profile';const r=resolveImage(p.stable_id,'portrait');if(!r.url)p2QueueHydrate();const alt=esc(p.name)+' portrait'+(r.source_type==='ea_promo'?' — EA official promo':'');const img=r.url?`<img src="${esc(r.url)}" alt="${alt}" loading="${profile?'eager':'lazy'}" decoding="async" onerror="this.remove()">`:'';return `<span class="p2-portrait ${profile?'p2-profile-portrait':'p2-card-portrait'}" data-p2-stable="${esc(p.stable_id)}" data-p2-variant="${profile?'profile':'card'}" data-p2-alt="${alt}">${_avatarBase(p,profile?'av-lg':'av-md')}${img}</span>`;}
 function p2HydrateImages(root){if(!root&&typeof document==='undefined')return;const scope=root&&root.querySelectorAll?root:document;scope.querySelectorAll('[data-p2-stable]').forEach(el=>{const r=resolveImage(el.dataset.p2Stable,'portrait');if(!r.url)return;let img=el.querySelector('img');if(img&&img.getAttribute('src')===r.url)return;if(!img){img=document.createElement('img');img.loading=el.dataset.p2Variant==='profile'?'eager':'lazy';img.decoding='async';img.onerror=function(){this.remove();};el.appendChild(img);}img.alt=el.dataset.p2Alt||'Player portrait';img.src=r.url;});}
 window.__playerImages.p2PortraitHtml=p2PortraitHtml;window.__playerImages.p2HydrateImages=p2HydrateImages;
+/* PLAYER IMAGE P3: exact stable-ID compact portrait for Compare/Squad.
+   Approved manifest/featured only; initials remain underneath for
+   missing, duplicate-card, blocked-source and load-error fallback. */
+function p3PortraitHtml(p,size){if(!p||!p.stable_id)return '';const sz=['av-md','av-sm','av-xs'].includes(size)?size:'av-md';const r=resolveImage(p.stable_id,'portrait');if(!r.url)p2QueueHydrate();const alt=esc(p.name)+' portrait'+(r.source_type==='ea_promo'?' — EA official promo':'');const img=r.url?`<img src="${esc(r.url)}" alt="${alt}" loading="lazy" decoding="async" onerror="this.remove()">`:'';return `<span class="p2-portrait p3-portrait ${sz}" data-p2-stable="${esc(p.stable_id)}" data-p2-variant="compact" data-p2-alt="${alt}">${_avatarBase(p,sz)}${img}</span>`;}
+window.__playerImages.p3PortraitHtml=p3PortraitHtml;
 
 const lineOf=pos=>pos==='GK'?'gk':['LB','CB','RB','LWB','RWB'].includes(pos)?'def':['LW','RW','ST','CF','LF','RF'].includes(pos)?'fwd':'mid';
 const posBadge=pos=>`<span class="posbadge pb-${lineOf(pos)}">${pos}</span>`;
@@ -2009,7 +2021,7 @@ function cmpSlotHtml(e,i){const p=cmpPlayer(e);
    <div class="sk-foot"><span class="pips">${'●'.repeat(e.skills[idx])+'○'.repeat(sk[2]-e.skills[idx])}</span><span class="sk-btns">
    <button ${canMinus?'':'disabled'} onclick="cmpSkill(${i},${idx},-1)" aria-label="Remove skill point">−</button>
    <button ${canPlus?'':'disabled'} onclick="cmpSkill(${i},${idx},1)" aria-label="Add skill point">+</button></span></div></div>`;}).join('');
- return `<div class="cmp6-slot"><div class="cmp6-slot-head">${avatar(p,'av-md')}
+ return `<div class="cmp6-slot"><div class="cmp6-slot-head">${p3PortraitHtml(p,'av-md')}
   <div style="min-width:0"><div class="nm">${esc(p.name)}</div>
   <div>${posBadge(p.pos)} <span class="cmp6-badge ${p.det?'exact':'est'}">${p.det?'EXACT STATS':'EST STATS'}</span></div>
   <div class="note">${[p.nat,p.club,p.prog].filter(Boolean).map(esc).join(' • ')||esc(p.stable_id)}</div></div>
@@ -2041,7 +2053,7 @@ function cmpSlotHtml(e,i){const p=cmpPlayer(e);
    <button class="ghost" onclick="cmpClearEntry(${i})">Clear</button>
    ${cmpCanRemove(cmpEntries)?`<button class="ghost" onclick="cmpRemoveSlot(${i})">Remove slot</button>`:''}
   </div></div>`;}
-function cmpHeadRow(filled){return '<tr><th>Stat</th>'+filled.map(x=>`<th>${avatar(x.p,'av-xs')} <a class="prof-link" href="#/player/${x.p.stable_id}">${esc(x.p.name)}</a><br>
+function cmpHeadRow(filled){return '<tr><th>Stat</th>'+filled.map(x=>`<th>${p3PortraitHtml(x.p,'av-xs')} <a class="prof-link" href="#/player/${x.p.stable_id}">${esc(x.p.name)}</a><br>
  ${posBadge(x.p.pos)} <span class="cmp6-badge ${x.p.det?'exact':'est'}">${x.p.det?'EXACT':'EST'}</span>
  <span class="cmp6-delta">Rank ${x.e.rank} • Lv${x.e.train}</span></th>`).join('')+'</tr>';}
 function cmpRowHtml(label,values,win,fmt){const f=fmt||(v=>v===null||v===undefined?'—':v);
@@ -2249,7 +2261,7 @@ function drawSquad(){const f=FORM[curForm()];_lastForm=curForm();
   (logo?`<img class="pitch-logo" src="${logo.src}" alt="">`:'')+
   squad.map((s,i)=>s.p?
    `<div class="slot tier-${tierOf(s.p)}${i===swapSrc?' swap-src':''}" data-slot="${i}" style="left:${s.x}%;top:${s.y}%" onclick="slotTap(${i})" title="${esc(s.p.name)} — tap for options, drag to swap">
-     <div class="slot-top"><span class="so">${slotOvr(s)}</span>${posBadge(s.pos)}</div>${avatar(s.p,'av-sm')}
+     <div class="slot-top"><span class="so">${slotOvr(s)}</span>${posBadge(s.pos)}</div>${p3PortraitHtml(s.p,'av-sm')}
      <div class="sname">${esc(s.p.name)}</div>
      ${f2pSource(s.p)?`<span class="src-chip">${f2pSource(s.p)}</span>`:''}${posFit(s.p,s.pos,effRank(s)).kind==='ok'?'':fitChip(s.p,s.pos,effRank(s))}</div>`
    :`<div class="slot empty${i===swapSrc?' swap-src':''}" data-slot="${i}" style="left:${s.x}%;top:${s.y}%" onclick="slotTap(${i})" title="Pick your ${s.pos}">
