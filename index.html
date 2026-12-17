@@ -1151,6 +1151,12 @@ nav .logo img{width:34px;height:34px}
 .iq-evidence>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800;color:#ffe9a8}
 .iq-evidence .iq-ev-body{font-size:12.5px;line-height:1.55;color:#dbe4ff;border-top:1px solid rgba(255,201,71,.25);padding-top:8px}
 .iq-evidence ul{margin:6px 0;padding-left:18px}
+.iq-vuln{margin:12px 0}.iq-vuln h3{margin:0 0 8px;color:#ffd97a;letter-spacing:.06em}
+.iq-vuln-list{display:grid;gap:8px}.iq-flag{border:1px solid rgba(255,201,71,.35);border-left:4px solid #ffd97a;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.035);color:#e8eeff;overflow-wrap:anywhere}
+.iq-flag.high{border-left-color:#ff7a66}.iq-flag.medium{border-left-color:#ffb84d}.iq-flag.info{border-left-color:#7db8ff}
+.iq-flag-head{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.iq-sev{font-size:10px;font-weight:900;letter-spacing:.1em;border:1px solid currentColor;border-radius:999px;padding:2px 8px}
+.iq-flag.high .iq-sev{color:#ffb3a8}.iq-flag.medium .iq-sev{color:#ffd9a8}.iq-flag.low .iq-sev{color:#ffe9a8}.iq-flag.info .iq-sev{color:#a8d8ff}
+.iq-flag p{margin:6px 0 0;font-size:13px;line-height:1.5;color:#dbe4ff}
 @media(max-width:760px){.iq-grid{grid-template-columns:1fr}.iq-controls button{flex:1 1 auto}.iq-controls .iq-sep{display:none}.iq-score b{font-size:30px}}
 @media(max-width:760px){.squad-lab{padding:10px}.lab-actions{flex-basis:100%}.lab-actions button{flex:1;min-height:48px}.lab-stat{flex:1;padding:7px 6px}.lab-stat b{font-size:18px}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
@@ -1255,7 +1261,7 @@ nav .logo img{width:34px;height:34px}
 <h3>🧭 PLAYER FIT — Intelligent Replacement Finder</h3>
 <div class="note">Stored Rank/Training only — Display MAX preview is ignored. Ranked by actual projected Team OVR improvement first; Meta Rating is only a secondary signal. Verified alternative positions only; out-of-position candidates are hidden unless you enable them. Position penalties are EST. Acquisition uses the acquisition database: legacy F2P shows VERIFY PENDING, unknown is never labelled F2P or Premium, and shard costs show only where verified. A replacement starts Rank 0, Training 0, with no Skill Points — upgrades do not transfer.</div>
 <div id="playerFitBody" aria-live="polite"></div></div>
-<details class="squad-iq" aria-label="Sohag Squad IQ balance and strength analysis"><summary>🧠 SQUAD IQ — Balance &amp; Strength Analysis<span class="iq-stage">STAGE 4A</span></summary><div id="squadIqBody" aria-live="polite"></div></details>
+<details class="squad-iq" aria-label="Sohag Squad IQ balance and strength analysis"><summary>🧠 SQUAD IQ — Balance &amp; Strength Analysis<span class="iq-stage">STAGE 4B-1</span></summary><div id="squadIqBody" aria-live="polite"></div></details>
 </div>
 <div id="swapBanner" class="swap-banner" hidden></div>
 <div class="squad-wrap"><div class="pitch" id="pitch"></div><aside class="team-panel" id="teamPanel" aria-label="Team stats"></aside></div>
@@ -2837,6 +2843,96 @@ function iqBalanceEvidence(r,view){
    <li>Fit share (natural 100 · alt Rank 6 85 · alt 70 · OOP 25 EST · empty 0, mean over ${r.relevant} slots): ${iqFmt(r.fitShare)}</li>
   </ul>
   <p>Balance measures distribution, not player quality — an equally weak squad can be balanced. ${view==='est'?'EST view: line attributes include stored Training/Skill estimates.':'EXACT view: base categories and base OVR only.'}</p>`;}
+
+/* Stage 4B-1: vulnerability detection only. */
+const IQ_LINES={defence:['LB','CB','RB'],midfield:['CDM','CM','CAM','LM','RM'],attack:['LW','RW','ST','CF']};
+const iqMedian=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2);return b.length%2?b[m]:(b[m-1]+b[m])/2;};
+function iqSlotRelevantScore(slot,mode,view){
+ const cat=IQ_LINES.defence.includes(slot.pos)||slot.pos==='CDM'?'defence':IQ_LINES.midfield.includes(slot.pos)?'midfield':'attack';
+ const weights=IQ_WEIGHTS[cat][mode];
+ return{cat,score:Object.entries(weights).reduce((t,[k,w])=>t+iqNorm(iqAttr(slot,k,view))*w,0)};}
+function iqVulnerabilities(sq,mode,view,calc){
+ sq=sq||squad;mode=mode||iqMode;view=view||iqView;calc=calc||iqCalcAll(sq,mode,view);
+ const flags=[],conf=view==='est'?'EST':'EXACT';
+ const add=(type,severity,title,detail,evidence,confidence)=>flags.push({type,severity,title,detail,evidence,confidence:confidence||conf});
+ const empty=sq.filter(s=>!s.p),picked=sq.filter(s=>s.p);
+ if(empty.length)add('empty',empty.length>=3?'high':'medium','Empty / incomplete slots',
+  `${empty.length} empty slot${empty.length>1?'s':''}: ${empty.map(s=>s.pos).join(', ')}. Assessments are projected over ${picked.length}/11 occupied slots.`,
+  `Empty slots are unknown, not poor players. Coverage ${picked.length}/11 (${iqPct(picked.length/11)}); category coverage below 70% remains qualitative.`,'PROVISIONAL');
+ // Weakest slots: position-aware relevant score and effective base vs line medians; ties all retained.
+ Object.entries(IQ_LINES).forEach(([line,positions])=>{
+  const slots=sq.filter(s=>s.p&&positions.includes(s.pos)).map(s=>{
+   const rel=iqSlotRelevantScore(s,mode,view),fit=posFit(s.p,s.pos,slotInit(s).rank||0);
+   return{slot:s,rel,fit,eff:s.p.ovr-fit.pen};});
+  if(slots.length<2)return;
+  const medScore=iqMedian(slots.map(x=>x.rel.score)),medEff=iqMedian(slots.map(x=>x.eff));
+  slots.forEach(x=>{const gap=medScore-x.rel.score,effGap=medEff-x.eff;
+   if(gap>=10||effGap>=3)add('weakest-slot',gap>=15||effGap>=5?'high':'medium',
+    `Weakest-slot risk — ${x.slot.pos} ${x.slot.p.name}`,
+    `${x.slot.p.name} is below the ${line} line median on position-relevant attributes, not raw OVR alone.`,
+    `${line} relevant score ${iqFmt(x.rel.score)} vs line median ${iqFmt(medScore)} (gap ${iqFmt(gap)}, threshold 10). Effective base ${x.eff} vs line median ${iqFmt(medEff)} (gap ${iqFmt(effGap)}, threshold 3; fit penalty ${x.fit.pen} EST). All equally weak slots are shown.`);});});
+ // Weakest category from Stage 4A
+ const cats=['balance','attack','defence','midfield'].map(k=>calc[k]);
+ const numeric=cats.filter(r=>!r.qualitative);
+ if(numeric.length){const min=Math.min(...numeric.map(r=>r.score));
+  numeric.filter(r=>r.score===min).forEach(r=>add('weakest-category',r.band==='Weak'?'high':r.band==='Developing'?'medium':'low',
+   `Weakest category — ${IQ_TITLES[r.cat]}`,
+   `${IQ_TITLES[r.cat]} is the lowest Stage 4A assessment at ${iqFmt(r.score)} (${r.band}).`,
+   `Stage 4A ${mode==='manager'?'Manager Mode':mode.toUpperCase()} score ${iqFmt(r.score)}, coverage ${r.occupied}/${r.relevant}. Ties are all shown.`,r.confidence));}
+ cats.filter(r=>r.qualitative).forEach(r=>add('coverage','info',`Limited data — ${IQ_TITLES[r.cat]}`,
+  `No numerical ${IQ_TITLES[r.cat]} assessment: coverage ${r.occupied}/${r.relevant} (${iqPct(r.coverage)}).`,
+  'Below the 70% coverage threshold this is qualitative only. Missing players are unknown, not poor.','PROVISIONAL'));
+ // Fit flags
+ sq.filter(s=>s.p).forEach(s=>{const rank=slotInit(s).rank||0,f=posFit(s.p,s.pos,rank);
+  if(f.kind==='alt')add('fit',rank>=6?'low':'medium',`Alternative position — ${s.pos} ${s.p.name}`,
+   rank>=6?'Verified alternative position; Rank 6 removes the estimated penalty.':'Verified alternative position with an estimated penalty below Rank 6.',
+   `Natural position ${s.p.pos}; slot ${s.pos}; penalty −${f.pen} EST; current Rank ${rank}.`,'EST');
+  else if(f.kind==='oop')add('fit','high',`Out of position — ${s.pos} ${s.p.name}`,
+   'No verified natural/alternative fit for this slot in available data.',
+   `Natural position ${s.p.pos}; slot ${s.pos}; penalty −${f.pen} EST. Missing alt data is not proof the player cannot play there.`,'EST');});
+ // Line imbalance
+ const bal=calc.balance,lineVals=Object.entries(bal.lines).filter(([,l])=>l.value!==null);
+ if(lineVals.length===3){const vals=lineVals.map(([,l])=>l.value),spread=Math.max(...vals)-Math.min(...vals);
+  if(spread>=10)add('line-imbalance',spread>=20?'high':'medium','Line imbalance',
+   `Attack/midfield/defence line indices differ by ${iqFmt(spread)} points.`,
+   lineVals.map(([k,l])=>`${k} ${iqFmt(l.value)}`).join(' · ')+`. Spread score ${iqFmt(bal.spreadScore)} from Stage 4A Balance.`);}
+ // Dependency: share of line key-attribute total; threshold max(25%,1.25x equal share)
+ const keyByLine={defence:'def',midfield:'pas',attack:'sho'};
+ Object.entries(IQ_LINES).forEach(([line,positions])=>{
+  const slots=sq.filter(s=>s.p&&positions.includes(s.pos));if(slots.length<2)return;
+  const key=keyByLine[line],total=slots.reduce((t,s)=>t+iqAttr(s,key,view),0);if(!total)return;
+  const threshold=Math.max(25,125/slots.length);
+  slots.forEach(s=>{const share=iqAttr(s,key,view)/total*100;
+   if(share>threshold)add('dependency','info',`Single-player dependency risk — ${line}`,
+    `${s.p.name} (${s.pos}) contributes ${share.toFixed(1)}% of the ${line} line's ${key.toUpperCase()} total. This is a risk indicator, not automatically a weakness.`,
+    `${key.toUpperCase()} ${iqFmt(iqAttr(s,key,view))} of line total ${iqFmt(total)} = ${share.toFixed(1)}%. Flag threshold ${threshold.toFixed(1)}% (above 25% and 1.25× equal share for ${slots.length} players).`);});});
+ // Formation coverage
+ Object.entries(IQ_LINES).forEach(([line,positions])=>{
+  const slots=sq.filter(s=>positions.includes(s.pos)),occ=slots.filter(s=>s.p);
+  if(slots.length&&!occ.length)add('formation','high',`Formation coverage — ${line}`,
+   `No occupied ${line} slots in the current formation selection.`,`${line} slots: ${slots.map(s=>s.pos).join(', ')}.`,'PROVISIONAL');
+  else if(occ.length&&!occ.some(s=>posFit(s.p,s.pos,slotInit(s).rank||0).kind==='ok'))
+   add('formation','medium',`Formation coverage — ${line}`,
+    `No natural-position player currently covers the ${line} line.`,
+    occ.map(s=>`${s.pos}: ${s.p.name} (natural ${s.p.pos})`).join('; ')+'. Penalties are EST.','EST');});
+ if(bal.left!==null&&bal.right!==null&&Math.abs(bal.left-bal.right)>=3)
+  add('formation','medium','Formation coverage — left/right imbalance',
+   `Left mean base OVR ${iqFmt(bal.left)} vs right ${iqFmt(bal.right)}.`,
+   `Difference ${iqFmt(Math.abs(bal.left-bal.right))} OVR (threshold 3). Stage 4A symmetry ${iqFmt(bal.symmetry)}.`,'EXACT');
+ if(bal.wide!==null&&bal.centre!==null&&Math.abs(bal.wide-bal.centre)>=3)
+  add('formation','medium','Formation coverage — width/centre imbalance',
+   `Wide mean base OVR ${iqFmt(bal.wide)} vs centre ${iqFmt(bal.centre)}.`,
+   `Difference ${iqFmt(Math.abs(bal.wide-bal.centre))} OVR (threshold 3). Stage 4A width/centre ${iqFmt(bal.widthCentre)}.`,'EXACT');
+ const order={high:0,medium:1,low:2,info:3};
+ flags.sort((a,b)=>order[a.severity]-order[b.severity]);
+ return{flags,signature:sq.map(s=>s.p?s.p.id+':'+(slotInit(s).rank||0)+':'+(slotInit(s).train||0):'empty:'+s.pos).join('|'),
+  mode,view,picked:picked.length};}
+function iqVulnHtml(v){
+ if(!v.flags.length)return `<div class="iq-vuln"><h3>⚠ VULNERABILITIES</h3><p class="note">No vulnerability flags at the current thresholds. This describes database evidence only, not match outcomes.</p></div>`;
+ return `<div class="iq-vuln"><h3>⚠ VULNERABILITIES</h3><div class="iq-vuln-list">`+v.flags.map(f=>
+  `<div class="iq-flag ${f.severity}"><div class="iq-flag-head"><span class="iq-sev">${f.severity.toUpperCase()}</span><b>${esc(f.title)}</b><span class="note">${esc(f.confidence)}</span></div>
+   <p>${esc(f.detail)}</p><details class="iq-evidence"><summary>Evidence</summary><div class="iq-ev-body">${esc(f.evidence)}</div></details></div>`).join('')+'</div></div>';}
+
 function drawSquadIq(){
  const body=document.getElementById('squadIqBody');if(!body)return;
  const r=iqCalcAll(squad,iqMode,iqView);
@@ -2853,11 +2949,12 @@ function drawSquadIq(){
   +iqCard(r.defence,iqCategoryEvidence(r.defence,iqMode,iqView))
   +iqCard(r.midfield,iqCategoryEvidence(r.midfield,iqMode,iqView))
   +'</div>';
+ html+=iqVulnHtml(iqVulnerabilities(squad,iqMode,iqView,r));
  html+=`<p class="note">🧤 Goalkeeper is excluded from outfield means and assessed separately${r.gk?`: ${esc(r.gk.name)} ${r.gk.ovr} OVR in the GK slot`:' — GK slot is currently empty'}.</p>`;
  body.innerHTML=html;}
 window.__squadIq={calcAll:iqCalcAll,category:iqCalcCategory,balance:iqCalcBalance,
  norm:iqNorm,band:iqBand,weights:IQ_WEIGHTS,groups:IQ_GROUPS,
- setMode:iqSetMode,setView:iqSetView,draw:drawSquadIq,
+ setMode:iqSetMode,setView:iqSetView,draw:drawSquadIq,vulnerabilities:iqVulnerabilities,lines:IQ_LINES,median:iqMedian,
  getState:()=>({mode:iqMode,view:iqView})};
 
 

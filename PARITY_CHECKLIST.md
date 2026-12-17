@@ -333,3 +333,10 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 - Preservation: Stage 1 MAX/RESET/Clear/summary, Stage 2 OVR Lab, Stage 3 Player Fit, formations, undo/redo, saved squads, share links, navigation, Team OVR formula, Meta methodology, player data/IDs unchanged (data hashes verified).
 - Tests: extracted-code simulation 22/22 PASS incl. worked example exact Attack 66.31 Balanced, Defence 62.21 Developing, Midfield 57.94 Developing, Balance 92.69 Elite (spread 83.13, symmetry component 98.13, fit 100), weights sum, norm/band boundaries, mode differences, EST separation, coverage qualitative, empty/incomplete, fit points 70/85/25/0, render smoke, no overall/priorities. All 9 inline scripts node --check OK; CSS braces balanced; local server 200 `/` (1,151,008 bytes, MD5 matches) and data/players.json; mobile logic 360/390/430 single-column grid, 48px controls/summary, no overflow. No headless browser — on-device spot-check after push.
 - Files: index.html 1,137,631 -> 1,151,008 bytes (+13,377), PARITY_CHECKLIST.md updated. Backup: `sohag-fc-database-backups/2026-12-17-squad-lab-stage4a-pre/`.
+
+## Squad Lab Stage 4B-1 — Vulnerability Detection (17 Dec 2026)
+- VULNERABILITIES section inside SQUAD IQ below Stage 4A categories; no TOP PRIORITIES, Player Fit/OVR Lab unchanged.
+- Weakest slot: position-relevant Stage 4A weighted score >=10 below line median OR effective base >=3 below line median; equal weak slots all shown; raw OVR never alone.
+- Weakest category from Stage 4A (ties shown); qualitative coverage flags below 70%.
+- Fit flags alt/OOP with EST penalties; empty/incomplete; line imbalance spread >=10; dependency share > max(25%,1.25x equal share) with actual % and line, labelled risk not weakness; formation natural-fit and left/right + width/centre >=3 OVR warnings.
+- Every flag: severity, affected slot/player, explanation, expandable evidence, EXACT/EST/PROVISIONAL. Missing data never poor. Signature included; redraw recalculates on squad change.
