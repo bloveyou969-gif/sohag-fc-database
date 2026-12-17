@@ -1,0 +1,426 @@
+{
+    "alt_position_suitability": "Separate labelled calculation using target-position weights for the same mode. Estimated position-fit penalty context (-2 ALT / -4 out-of-position, community estimate) is reported separately and never merged into natural rankings or the alt rating.",
+    "approved": "2026-12-17",
+    "categories": [
+        "pac",
+        "sho",
+        "pas",
+        "dri",
+        "def",
+        "phy"
+    ],
+    "confidence": {
+        "EXACT": "Exact sub-stats present in database",
+        "PROVISIONAL": "Sub-stats estimated-only in database",
+        "rule": "Confidence is display-only. It never affects score, tie-breaking or ranking order."
+    },
+    "context_fields": "Skill Moves, Weak Foot, work rates, height, weight, preferred foot, PlayStyles, alt positions, nation, club and program are display context where verified; null means unknown. None are scored in v1.0.",
+    "default_mode": "H2H",
+    "description": "Statistical meta rating. Identical weighted six-category core for every card. Confidence (EXACT/PROVISIONAL), archetype and verified characteristics are display context only and never influence score or ranking order.",
+    "gk_category_labels": {
+        "def": "SPD (unused in GK core)",
+        "dri": "REF",
+        "pac": "DIV",
+        "pas": "KIC",
+        "phy": "POS",
+        "sho": "HAN"
+    },
+    "limitations": [
+        "Weights are expert judgement from taught FC Mobile analyst modules, not measured match data.",
+        "Gameplay feel/animation unknown for nearly all cards; no responsiveness rating is invented.",
+        "PlayStyle/work-rate/height coverage is thin (90 cards); display-only in v1.0.",
+        "VSA and especially Manager Mode weights have the weakest evidence base.",
+        "Cross-position tier equivalence must not be implied.",
+        "100 clamp can produce displayed ties at the top; unrounded CoreScore still orders correctly."
+    ],
+    "modes": [
+        "H2H",
+        "VSA",
+        "Manager"
+    ],
+    "name": "SOHAG FC DATABASE Meta Rating Methodology",
+    "positions": [
+        "ST",
+        "CF",
+        "LW",
+        "RW",
+        "LM",
+        "RM",
+        "CAM",
+        "CM",
+        "CDM",
+        "CB",
+        "LB",
+        "RB",
+        "GK"
+    ],
+    "published_ranking_size": 25,
+    "scale": {
+        "anchor_core": 125,
+        "anchor_rating": 50,
+        "formula": "MetaRating = clamp(50 + (CoreScore - 125) * 1.6, 0, 100)",
+        "max": 100,
+        "min": 0,
+        "note": "Fixed anchors. A new card never changes existing ratings. Ratings/tiers are meaningful within a position, not equivalent across positions.",
+        "slope": 1.6
+    },
+    "tie_breaking": [
+        "unrounded CoreScore descending",
+        "OVR descending (only on genuinely equal CoreScore)",
+        "stable ID ascending"
+    ],
+    "tiers": [
+        {
+            "label": "Legendary Meta",
+            "min": 95
+        },
+        {
+            "label": "Elite",
+            "min": 90
+        },
+        {
+            "label": "Top Meta",
+            "min": 85
+        },
+        {
+            "label": "Strong",
+            "min": 80
+        },
+        {
+            "label": "Viable",
+            "min": 70
+        },
+        {
+            "label": "Situational",
+            "min": 60
+        },
+        {
+            "label": "Below Meta",
+            "min": 0
+        }
+    ],
+    "unpublished_positions": {
+        "CF": "Architecture supported; no natural CF ranking published until natural CF cards exist. Alt-position players are never mixed into a natural ranking."
+    },
+    "version": "1.0",
+    "weights": {
+        "H2H": {
+            "CAM": {
+                "def": 0.0,
+                "dri": 0.28,
+                "pac": 0.12,
+                "pas": 0.32,
+                "phy": 0.1,
+                "sho": 0.18
+            },
+            "CB": {
+                "def": 0.42,
+                "dri": 0.04,
+                "pac": 0.16,
+                "pas": 0.08,
+                "phy": 0.3,
+                "sho": 0.0
+            },
+            "CDM": {
+                "def": 0.34,
+                "dri": 0.1,
+                "pac": 0.1,
+                "pas": 0.22,
+                "phy": 0.22,
+                "sho": 0.02
+            },
+            "CF": {
+                "def": 0.0,
+                "dri": 0.24,
+                "pac": 0.14,
+                "pas": 0.2,
+                "phy": 0.18,
+                "sho": 0.24
+            },
+            "CM": {
+                "def": 0.12,
+                "dri": 0.2,
+                "pac": 0.12,
+                "pas": 0.32,
+                "phy": 0.14,
+                "sho": 0.1
+            },
+            "GK": {
+                "def": 0.0,
+                "dri": 0.28,
+                "pac": 0.24,
+                "pas": 0.08,
+                "phy": 0.2,
+                "sho": 0.2
+            },
+            "LB": {
+                "def": 0.26,
+                "dri": 0.14,
+                "pac": 0.26,
+                "pas": 0.18,
+                "phy": 0.14,
+                "sho": 0.02
+            },
+            "LM": {
+                "def": 0.1,
+                "dri": 0.2,
+                "pac": 0.22,
+                "pas": 0.26,
+                "phy": 0.14,
+                "sho": 0.08
+            },
+            "LW": {
+                "def": 0.0,
+                "dri": 0.3,
+                "pac": 0.28,
+                "pas": 0.16,
+                "phy": 0.08,
+                "sho": 0.18
+            },
+            "RB": {
+                "def": 0.26,
+                "dri": 0.14,
+                "pac": 0.26,
+                "pas": 0.18,
+                "phy": 0.14,
+                "sho": 0.02
+            },
+            "RM": {
+                "def": 0.1,
+                "dri": 0.2,
+                "pac": 0.22,
+                "pas": 0.26,
+                "phy": 0.14,
+                "sho": 0.08
+            },
+            "RW": {
+                "def": 0.0,
+                "dri": 0.3,
+                "pac": 0.28,
+                "pas": 0.16,
+                "phy": 0.08,
+                "sho": 0.18
+            },
+            "ST": {
+                "def": 0.0,
+                "dri": 0.16,
+                "pac": 0.18,
+                "pas": 0.08,
+                "phy": 0.24,
+                "sho": 0.34
+            }
+        },
+        "Manager": {
+            "CAM": {
+                "def": 0.02,
+                "dri": 0.24,
+                "pac": 0.1,
+                "pas": 0.36,
+                "phy": 0.12,
+                "sho": 0.16
+            },
+            "CB": {
+                "def": 0.44,
+                "dri": 0.02,
+                "pac": 0.12,
+                "pas": 0.1,
+                "phy": 0.32,
+                "sho": 0.0
+            },
+            "CDM": {
+                "def": 0.34,
+                "dri": 0.08,
+                "pac": 0.08,
+                "pas": 0.26,
+                "phy": 0.22,
+                "sho": 0.02
+            },
+            "CF": {
+                "def": 0.02,
+                "dri": 0.2,
+                "pac": 0.12,
+                "pas": 0.22,
+                "phy": 0.2,
+                "sho": 0.24
+            },
+            "CM": {
+                "def": 0.14,
+                "dri": 0.18,
+                "pac": 0.1,
+                "pas": 0.36,
+                "phy": 0.14,
+                "sho": 0.08
+            },
+            "GK": {
+                "def": 0.0,
+                "dri": 0.24,
+                "pac": 0.22,
+                "pas": 0.1,
+                "phy": 0.22,
+                "sho": 0.22
+            },
+            "LB": {
+                "def": 0.32,
+                "dri": 0.1,
+                "pac": 0.2,
+                "pas": 0.22,
+                "phy": 0.14,
+                "sho": 0.02
+            },
+            "LM": {
+                "def": 0.14,
+                "dri": 0.18,
+                "pac": 0.18,
+                "pas": 0.3,
+                "phy": 0.14,
+                "sho": 0.06
+            },
+            "LW": {
+                "def": 0.04,
+                "dri": 0.24,
+                "pac": 0.24,
+                "pas": 0.2,
+                "phy": 0.12,
+                "sho": 0.16
+            },
+            "RB": {
+                "def": 0.32,
+                "dri": 0.1,
+                "pac": 0.2,
+                "pas": 0.22,
+                "phy": 0.14,
+                "sho": 0.02
+            },
+            "RM": {
+                "def": 0.14,
+                "dri": 0.18,
+                "pac": 0.18,
+                "pas": 0.3,
+                "phy": 0.14,
+                "sho": 0.06
+            },
+            "RW": {
+                "def": 0.04,
+                "dri": 0.24,
+                "pac": 0.24,
+                "pas": 0.2,
+                "phy": 0.12,
+                "sho": 0.16
+            },
+            "ST": {
+                "def": 0.02,
+                "dri": 0.14,
+                "pac": 0.14,
+                "pas": 0.12,
+                "phy": 0.26,
+                "sho": 0.32
+            }
+        },
+        "VSA": {
+            "CAM": {
+                "def": 0.0,
+                "dri": 0.22,
+                "pac": 0.14,
+                "pas": 0.28,
+                "phy": 0.1,
+                "sho": 0.26
+            },
+            "CB": {
+                "def": 0.46,
+                "dri": 0.02,
+                "pac": 0.14,
+                "pas": 0.06,
+                "phy": 0.32,
+                "sho": 0.0
+            },
+            "CDM": {
+                "def": 0.32,
+                "dri": 0.08,
+                "pac": 0.1,
+                "pas": 0.24,
+                "phy": 0.22,
+                "sho": 0.04
+            },
+            "CF": {
+                "def": 0.0,
+                "dri": 0.2,
+                "pac": 0.16,
+                "pas": 0.14,
+                "phy": 0.18,
+                "sho": 0.32
+            },
+            "CM": {
+                "def": 0.1,
+                "dri": 0.16,
+                "pac": 0.12,
+                "pas": 0.32,
+                "phy": 0.14,
+                "sho": 0.16
+            },
+            "GK": {
+                "def": 0.0,
+                "dri": 0.32,
+                "pac": 0.26,
+                "pas": 0.04,
+                "phy": 0.2,
+                "sho": 0.18
+            },
+            "LB": {
+                "def": 0.28,
+                "dri": 0.1,
+                "pac": 0.28,
+                "pas": 0.16,
+                "phy": 0.14,
+                "sho": 0.04
+            },
+            "LM": {
+                "def": 0.06,
+                "dri": 0.18,
+                "pac": 0.26,
+                "pas": 0.22,
+                "phy": 0.14,
+                "sho": 0.14
+            },
+            "LW": {
+                "def": 0.0,
+                "dri": 0.26,
+                "pac": 0.32,
+                "pas": 0.1,
+                "phy": 0.08,
+                "sho": 0.24
+            },
+            "RB": {
+                "def": 0.28,
+                "dri": 0.1,
+                "pac": 0.28,
+                "pas": 0.16,
+                "phy": 0.14,
+                "sho": 0.04
+            },
+            "RM": {
+                "def": 0.06,
+                "dri": 0.18,
+                "pac": 0.26,
+                "pas": 0.22,
+                "phy": 0.14,
+                "sho": 0.14
+            },
+            "RW": {
+                "def": 0.0,
+                "dri": 0.26,
+                "pac": 0.32,
+                "pas": 0.1,
+                "phy": 0.08,
+                "sho": 0.24
+            },
+            "ST": {
+                "def": 0.0,
+                "dri": 0.14,
+                "pac": 0.2,
+                "pas": 0.04,
+                "phy": 0.2,
+                "sho": 0.42
+            }
+        }
+    }
+}
