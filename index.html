@@ -1004,6 +1004,21 @@ nav .logo img{width:34px;height:34px}
 .meta-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--border);cursor:pointer}
 .meta-dot.on{width:22px;border-radius:var(--radius-pill);background:var(--accent)}
 .meta-cf-note{margin:0;color:var(--text-muted);font-size:12.5px}
+/* Two-Category Meta Stage B: OPEN / F2P segmented selector */
+.meta-categories{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:640px;margin:14px 0 0;padding:6px;border:1px solid var(--border);border-radius:var(--radius-pill);background:rgba(5,10,32,.55)}
+.meta-category{min-width:0;min-height:48px;border-radius:var(--radius-pill);border:1px solid transparent;background:transparent;color:var(--text-secondary);padding:10px 14px;font-size:15px;font-weight:900;letter-spacing:.3px;cursor:pointer;overflow-wrap:anywhere}
+.meta-category:hover{color:var(--hover-text);border-color:var(--hover-border)}
+.meta-category.on{background:linear-gradient(135deg,var(--accent),var(--accent-strong));color:var(--on-gold);border-color:var(--accent);box-shadow:0 4px 16px rgba(255,196,64,.28)}
+.meta-category:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.meta-category-desc{margin:10px 0 0;color:var(--text-secondary);font-size:14px;line-height:1.45}
+.meta-coverage{margin:5px 0 0;color:var(--text-muted);font-size:12.5px;line-height:1.45;font-variant-numeric:tabular-nums}
+.meta-tag.category-open{color:var(--accent-2-soft);border-color:rgba(120,190,255,.5)}
+.meta-tag.category-f2p{color:var(--on-gold);background:linear-gradient(135deg,var(--accent),var(--accent-strong));border-color:var(--accent)}
+.meta-method{margin-top:12px;border-top:1px solid var(--border-soft);padding-top:6px;color:var(--text-secondary);font-size:13px;line-height:1.5}
+.meta-method summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--hover-text);font-weight:900}
+.meta-method summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.meta-method ul{margin:4px 0 8px;padding-left:20px}
+.meta-method li{margin:4px 0}
 @media(max-width:760px){
  .meta-panel{padding:12px}
  .meta-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
@@ -1012,6 +1027,9 @@ nav .logo img{width:34px;height:34px}
  .meta-name{font-size:16.5px}.meta-rating{font-size:30px}.meta-why{font-size:12.5px}
  .meta-dots{display:flex}
  .meta-mode,.meta-chip,.meta-more{font-size:13.5px}
+ .meta-categories{max-width:none;margin-top:12px}
+ .meta-category{min-height:48px;padding:9px 8px;font-size:14px}
+ .meta-category-desc{font-size:13.5px}
 }
 @media(max-width:400px){.meta-card{flex-basis:88%}.meta-score{min-width:56px}.meta-rating{font-size:27px}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
@@ -1052,11 +1070,21 @@ nav .logo img{width:34px;height:34px}
 <div class="sec-head"><div class="sec-head-main"><p class="eyebrow">🔥 Top Meta Players &middot; Signature Feature</p><h2>Weekly Meta Rankings</h2></div></div>
 <div class="meta-panel" id="metaPanel">
  <div class="meta-head"><p class="meta-note" style="margin:0">Statistical meta ratings from database data — position- and mode-specific, refreshed every Thursday. EXACT / PROVISIONAL shows data confidence, never a ranking bonus.</p><span class="meta-updated"><i></i><span id="metaUpdated">Thursday rankings</span></span></div>
+ <div class="meta-categories" id="metaCategories" role="tablist" aria-label="Meta ranking category"></div>
+ <p class="meta-category-desc" id="metaCategoryDesc"></p>
+ <p class="meta-coverage" id="metaCoverage" aria-live="polite"></p>
  <div class="meta-controls"><div class="meta-modes" id="metaModes" role="tablist" aria-label="Meta ranking mode"></div></div>
  <div class="meta-positions" id="metaPositions" aria-label="Meta ranking position"></div>
  <div id="metaBody"><div class="meta-state" id="metaState">Rankings load as you reach this section&hellip;</div></div>
  <div class="meta-foot"><p class="meta-cf-note">CF: architecture supported — no natural CF ranking published until natural CF cards exist.</p><button class="meta-more" id="metaMore" hidden>Show Top 25</button></div>
  <div class="meta-dots" id="metaDots" aria-label="Meta ranking cards"></div>
+ <details class="meta-method" id="metaMethod"><summary>How OPEN META and F2P META work</summary><ul>
+ <li><strong>OPEN META</strong> includes all eligible database cards.</li>
+ <li><strong>F2P META</strong> includes only cards with verified <code>f2p:true</code> status in the current source data.</li>
+ <li>F2P status is an eligibility filter, not a scoring bonus; both categories use the same Meta Rating methodology.</li>
+ <li><code>f2p:false</code> means acquisition status is unclassified, not premium.</li>
+ <li>Acquisition status can become outdated as events and exchanges change, so it requires periodic verification.</li>
+ </ul></details>
 </div>
 </div>
 <div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Discover</p><h2>Trending Now</h2></div></div><div class="strip" id="stripTrend"></div>
@@ -2860,13 +2888,19 @@ renderHero();
    Read-only: never writes player data or affects other features. */
 (function(){
  var MODES=['H2H','VSA','Manager'],POSITIONS=['ST','LW','RW','CAM','CM','CDM','CB','LB','RB','GK','LM','RM'];
+ var CATEGORIES=[
+  {id:'OPEN',label:'🌐 OPEN META',description:'Explore the highest-rated players across the entire database.'},
+  {id:'F2P',label:'🆓 F2P META',description:'Discover the strongest players verified as free-to-play obtainable.'}
+ ];
  var GK_LABEL={pac:'DIV',sho:'HAN',pas:'KIC',dri:'REF',def:'DEF',phy:'POS'};
  var OUT_LABEL={pac:'PAC',sho:'SHO',pas:'PAS',dri:'DRI',def:'DEF',phy:'PHY'};
- var state={mode:'H2H',pos:'ST',limit:10,scroll:0,data:null,weights:null,loading:false,error:null};
+ var state={category:'OPEN',mode:'H2H',pos:'ST',limit:10,scroll:0,data:null,weights:null,loading:false,error:null,rankingsFetchCount:0};
  function $(id){return document.getElementById(id);}
  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function fmtDate(iso){if(!iso)return'';var d=new Date(iso+'T00:00:00');if(isNaN(d))return iso;
   return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
+ function fmtNum(v){return typeof v==='number'?v.toLocaleString('en-GB'):'';}
+ function categoryInfo(){return CATEGORIES.find(function(c){return c.id===state.category;})||CATEGORIES[0];}
  function whyLine(p,mode){
   var labels=p.position==='GK'?GK_LABEL:OUT_LABEL,cats=p.categories||{};
   var w=state.weights&&state.weights[mode]&&state.weights[mode][p.position];
@@ -2890,7 +2924,15 @@ renderHero();
   if(c.completeness)tags.push(c.completeness);
   return tags;
  }
- function cardHtml(p,mode){
+ function categoryBadge(p,category){
+  if(category==='F2P'){
+   var hasField=('f2p' in p)||('f2p_verified' in p)||('acquisition_status' in p);
+   var verified=!hasField||p.f2p===true||p.f2p_verified===true||p.acquisition_status==='F2P';
+   return verified?'<span class="meta-tag category-f2p">🆓 F2P META</span>':'';
+  }
+  return '<span class="meta-tag category-open">🌐 OPEN META</span>';
+ }
+ function cardHtml(p,mode,category){
   var medal=p.rank===1?'🥇':p.rank===2?'🥈':p.rank===3?'🥉':'';
   var route=p.profile_route||('#/player/'+encodeURIComponent(p.id));
   var tags=contextTags(p).map(function(t){return '<span class="meta-tag">'+esc(t)+'</span>';}).join('');
@@ -2900,15 +2942,33 @@ renderHero();
    +'<div class="meta-main"><h3 class="meta-name"><a href="'+esc(route)+'">'+esc(p.name)+'</a></h3>'
    +'<p class="meta-sub">'+p.ovr+' OVR · '+esc(p.position)+(p.context&&p.context.program?' · '+esc(p.context.program):'')+'</p>'
    +'<p class="meta-why">'+esc(whyLine(p,mode))+'</p>'+alt
-   +'<div class="meta-tags"><span class="meta-tag '+(p.confidence==='EXACT'?'exact':'prov')+'">'+esc(p.confidence)+'</span>'+tags+'</div></div>'
+   +'<div class="meta-tags">'+categoryBadge(p,category||state.category)+'<span class="meta-tag '+(p.confidence==='EXACT'?'exact':'prov')+'">'+esc(p.confidence)+'</span>'+tags+'</div></div>'
    +'<div class="meta-score"><span class="meta-rating">'+Number(p.meta_rating).toFixed(1)+'</span><span class="meta-tier">'+esc(p.tier)+'</span></div></article>';
  }
  function currentList(){
   if(!state.data)return null;
-  var mode=state.data.rankings&&state.data.rankings[state.mode];
-  return mode?mode[state.pos]:null;
+  var category=state.data.categories&&state.data.categories[state.category];
+  var mode=category&&category[state.mode];
+  if(mode&&mode[state.pos])return mode[state.pos];
+  if(state.category==='OPEN'){
+   var legacy=state.data.rankings&&state.data.rankings[state.mode];
+   return legacy?legacy[state.pos]:null;
+  }
+  return null;
  }
  function renderControls(){
+  $('metaCategories').innerHTML=CATEGORIES.map(function(c){
+   return '<button class="meta-category'+(c.id===state.category?' on':'')+'" data-meta-category="'+c.id+'" role="tab" aria-selected="'+(c.id===state.category)+'">'+c.label+'</button>';}).join('');
+  $('metaCategoryDesc').textContent=categoryInfo().description;
+  var meta=state.data&&state.data._meta;
+  if(meta){
+   var openCount=meta.open_eligible_count!=null?meta.open_eligible_count:meta.total_cards;
+   var f2pCount=meta.f2p_eligible_count!=null?meta.f2p_eligible_count:meta.verified_f2p_count;
+   var unclassified=meta.unclassified_count;
+   $('metaCoverage').textContent='Coverage: OPEN '+fmtNum(openCount)+' eligible cards · F2P '+fmtNum(f2pCount)+' verified cards · Unclassified '+fmtNum(unclassified)+' cards.';
+  }else{
+   $('metaCoverage').textContent='Coverage counts load with the rankings.';
+  }
   $('metaModes').innerHTML=MODES.map(function(m){
    return '<button class="meta-mode'+(m===state.mode?' on':'')+'" data-meta-mode="'+m+'" role="tab" aria-selected="'+(m===state.mode)+'">'+(m==='Manager'?'Manager Mode':m+' Meta')+'</button>';}).join('');
   $('metaPositions').innerHTML=POSITIONS.map(function(pos){
@@ -2924,9 +2984,11 @@ renderHero();
   var meta=state.data._meta||{};
   $('metaUpdated').textContent='Updated '+fmtDate(meta.generated_at)+' · Methodology v'+(meta.methodology_version||'?');
   var list=currentList();
-  if(!list||!list.published){body.innerHTML='<div class="meta-state">'+esc((list&&list.reason)||'This ranking is not published yet.')+'</div>';more.hidden=true;$('metaDots').innerHTML='';return;}
+  if(!list||!list.published||!list.players||!list.players.length){
+   var emptyMsg=list&&list.reason?list.reason:'No eligible players are published for this category, mode and position yet.';
+   body.innerHTML='<div class="meta-state">'+esc(emptyMsg)+'</div>';more.hidden=true;$('metaDots').innerHTML='';return;}
   var players=list.players.slice(0,state.limit);
-  body.innerHTML='<div class="meta-rail" id="metaRail">'+players.map(function(p){return cardHtml(p,state.mode);}).join('')+'</div>';
+  body.innerHTML='<div class="meta-rail" id="metaRail">'+players.map(function(p){return cardHtml(p,state.mode,state.category);}).join('')+'</div>';
   more.hidden=list.players.length<=10;
   more.textContent=state.limit>10?'Show Top 10':'Show Top '+Math.min(25,list.players.length);
   var rail=$('metaRail');
@@ -2948,11 +3010,11 @@ renderHero();
  }
  function load(force){
   if(state.loading||(state.data&&!force))return;
-  state.loading=true;render();
+  state.loading=true;state.rankingsFetchCount++;render();
   var get=function(u){return fetch(u,{cache:'default'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json();});};
   Promise.all([get('data/meta-rankings.json'),get('data/methodology.json').catch(function(){return null;})])
    .then(function(res){
-    if(!res[0]||!res[0].rankings)throw new Error('invalid rankings');
+    if(!res[0]||(!res[0].categories&&!res[0].rankings))throw new Error('invalid rankings');
     state.data=res[0];
     state.weights=res[1]&&(res[1].weights||res[1].modes||null);
     state.loading=false;state.error=null;render();
@@ -2961,7 +3023,8 @@ renderHero();
  function bind(){
   var panel=$('metaPanel');if(!panel)return;
   panel.addEventListener('click',function(e){
-   var modeBtn=e.target.closest('[data-meta-mode]'),posBtn=e.target.closest('[data-meta-pos]'),dot=e.target.closest('[data-meta-dot]');
+   var categoryBtn=e.target.closest('[data-meta-category]'),modeBtn=e.target.closest('[data-meta-mode]'),posBtn=e.target.closest('[data-meta-pos]'),dot=e.target.closest('[data-meta-dot]');
+   if(categoryBtn){state.category=categoryBtn.dataset.metaCategory;state.scroll=0;load();render();return;}
    if(modeBtn){state.mode=modeBtn.dataset.metaMode;state.scroll=0;load();render();return;}
    if(posBtn){state.pos=posBtn.dataset.metaPos;state.scroll=0;load();render();return;}
    if(dot){var rail=$('metaRail');if(rail&&rail.children[+dot.dataset.metaDot]){
@@ -2991,7 +3054,8 @@ renderHero();
   renderControls();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
- window.__topMetaStage3={state:state,load:load,render:render,whyLine:whyLine,cardHtml:cardHtml};
+ window.__topMetaStage3={state:state,load:load,render:render,whyLine:whyLine,cardHtml:cardHtml,currentList:currentList,categoryBadge:categoryBadge,CATEGORIES:CATEGORIES};
+ window.__topMetaStageB=window.__topMetaStage3;
 })();
 </script>
 </body></html>
