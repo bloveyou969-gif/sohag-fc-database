@@ -1075,6 +1075,27 @@ nav .logo img{width:34px;height:34px}
 .lab-msg{flex-basis:100%;min-height:18px;color:#ffe9a8}
 .lab-note{flex-basis:100%}
 .lab-slot-msg{border:1px solid rgba(255,201,71,.5);background:rgba(255,201,71,.1);border-radius:12px;padding:10px 12px;margin:10px 0;color:#ffe9a8}
+ /* SOHAG SQUAD LAB Stage 2: OVR LAB */
+ .ovr-lab{flex-basis:100%;border-top:1px solid rgba(255,201,71,.35);padding-top:12px;margin-top:2px}
+ .ovr-lab h3{margin:0 0 4px;color:#ffd97a;letter-spacing:.04em}
+ .ovr-lab-stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+ .ovr-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+ .ovr-controls button{min-height:48px;padding:10px 16px;font-weight:800}
+ .ovr-target{display:flex;align-items:center;gap:6px}
+ .ovr-target button{min-width:48px}
+ .ovr-target input{width:76px;min-height:48px;text-align:center;font-size:18px;font-weight:800;border-radius:12px;border:1px solid rgba(255,201,71,.5);background:rgba(255,255,255,.06);color:#fff}
+ #findPaths{background:linear-gradient(180deg,#ffe9a8,#f5b921);color:#231a00;border:1px solid #ffd97a}
+ .ovr-formula{margin:10px 0;color:#c8d3f5}
+ .ovr-formula summary{cursor:pointer;color:#ffd97a;font-weight:700;min-height:44px;display:flex;align-items:center}
+ .ovr-path{border:1px solid rgba(255,201,71,.45);border-radius:14px;padding:12px;margin:10px 0;background:rgba(255,255,255,.04)}
+ .ovr-path-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:#ffe9a8}
+ .ovr-steps{margin:8px 0;padding-left:22px;color:#e8eeff}
+ .ovr-steps li{margin:7px 0;overflow-wrap:anywhere}
+ .ovr-preview{margin:8px 0;color:#c8d3f5}
+ .ovr-preview summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#ffd97a;font-weight:700}
+ .ovr-apply{min-height:48px;width:100%;font-weight:800;background:linear-gradient(180deg,#ffe9a8,#f5b921);color:#231a00;border:1px solid #ffd97a}
+ @media(max-width:760px){.ovr-lab-stats .lab-stat{flex:1 1 30%}.ovr-controls>*{flex:1 1 auto}.ovr-target{justify-content:center}}
+
 @media(max-width:760px){.squad-lab{padding:10px}.lab-actions{flex-basis:100%}.lab-actions button{flex:1;min-height:48px}.lab-stat{flex:1;padding:7px 6px}.lab-stat b{font-size:18px}}
 </style></head><body><div id="splash" aria-hidden="true"><img id="splashLogo" alt=""><div class="sp-t">SOHAG FC DATABASE</div><div class="sp-bar"><i></i></div></div><button id="installChip">📱 Add to Home Screen</button>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="hero-in">
@@ -1162,7 +1183,19 @@ nav .logo img{width:34px;height:34px}
 <section id="sec-squad"><div class="sec-head"><div class="sec-head-main"><p class="eyebrow">Sohag Squad Lab</p><h2>Squad Builder</h2></div></div>
 <div class="controls"><select id="formation" aria-label="Formation"><option>4-3-3</option><option>4-2-1-3</option><option>4-2-3-1</option><option>4-1-2-1-2</option><option>3-5-2</option><option>5-3-2</option><option>4-4-2</option></select>
 <button id="autoFill" class="ghost">Auto-fill best XI</button><button id="undoSquad" class="ghost" disabled aria-label="Undo squad change">↩ Undo</button><button id="redoSquad" class="ghost" disabled aria-label="Redo squad change">↪ Redo</button><button id="clearSquad" class="ghost">🗑 Clear Squad</button><button id="dlSquad">⬇ Download squad image</button><span class="note" id="teamOvr"></span></div>
-<div class="squad-lab" aria-label="Sohag Squad Lab upgrade controls"><div class="lab-summary" id="upgradeSummary" aria-live="polite"></div><div class="lab-actions"><button id="maxAllSquad">⚡ MAX ALL</button><button id="resetAllSquad" class="ghost">↺ RESET ALL</button></div><div class="lab-msg note" id="squadLabMsg" role="status"></div><div class="lab-note note">Stored upgrades change saved Rank/Training. The ⭐ Display MAX toggle only previews Rank 6 + Lv30 and never overwrites stored values. Skill Points are never auto-spent.</div></div>
+<div class="squad-lab" aria-label="Sohag Squad Lab upgrade controls"><div class="lab-summary" id="upgradeSummary" aria-live="polite"></div><div class="lab-actions"><button id="maxAllSquad">⚡ MAX ALL</button><button id="resetAllSquad" class="ghost">↺ RESET ALL</button></div><div class="lab-msg note" id="squadLabMsg" role="status"></div><div class="lab-note note">Stored upgrades change saved Rank/Training. The ⭐ Display MAX toggle only previews Rank 6 + Lv30 and never overwrites stored values. Skill Points are never auto-spent.</div><div class="ovr-lab" aria-label="Sohag OVR Lab and Upgrade Path Finder">
+<h3>🎯 OVR LAB + Upgrade Path Finder</h3>
+<div class="note">Stored Rank/Training only — Display MAX preview is ignored here. Position penalties are EST (community estimates). No coin/market prices are estimated; verified shard costs are context only and never rank paths.</div>
+<div class="ovr-lab-stats" id="ovrLabStats" aria-live="polite"></div>
+<div class="ovr-controls"><span class="note"><b>Target Team OVR</b> (below current allowed)</span>
+<span class="ovr-target"><button class="ghost" onclick="stepOvrTarget(-1)" aria-label="Decrease target">−</button>
+<input id="ovrTargetInput" type="number" min="0" max="170" step="1" aria-label="Target Team OVR" onchange="setOvrTarget(this.value)">
+<button class="ghost" onclick="stepOvrTarget(1)" aria-label="Increase target">+</button></span>
+<button id="findPaths" onclick="findUpgradePaths()">🔎 Find upgrade paths</button></div>
+<div class="lab-msg note" id="ovrLabMsg" role="status"></div>
+<details class="ovr-formula"><summary>How Team OVR is calculated</summary>
+<div class="note">Team OVR = ceil(average effective base OVR) + ceil(average Rank) + max-level Team Badges (0–3). Effective base = card OVR minus position penalty EST (alt −2, removed at Rank 6; out-of-position/GK mismatch −4). Training and Skill Points boost stats only and do not raise Team OVR. Incomplete squads average over picked players and are labelled Projected. Paths prioritise fewest rank increments, then fewest replacements, then least overshoot, and are simulated with the production formula. <b>Replacement assumption:</b> a replacement player starts Rank 0, Training 0, with no Skill Points — upgrades do not transfer, matching the player picker. Rank upgrades preserve Training/Skills; unspent Skill Points are never auto-spent.</div></details>
+<div id="ovrLabResults" aria-live="polite"></div></div></div>
 <div id="swapBanner" class="swap-banner" hidden></div>
 <div class="squad-wrap"><div class="pitch" id="pitch"></div><aside class="team-panel" id="teamPanel" aria-label="Team stats"></aside></div>
 <p class="note">Tap an empty slot to pick (best for position + alt positions first) • Tap a player to customize rank, training &amp; skill points (each slot independent) / detail / swap / remove • Drag one card onto another to swap. No chemistry in FC Mobile — Team OVR = base OVR + rank (see Team Stats). Nation/program are info only.</p>
@@ -2176,7 +2209,7 @@ function drawUpgradeSummary(){const el=document.getElementById('upgradeSummary')
  <div class="lab-stat"><b>${d.picked?d.avgRank.toFixed(1):'—'}</b><small>Average Rank</small></div>
  <div class="lab-stat"><b>${d.maxed}/${d.picked||0}</b><small>Maxed Players</small></div>
  <div class="lab-stat"><b>${d.picked}/11</b><small>${d.projected?'Projected · Incomplete':'Squad Slots'}</small></div>`;
- const m=document.getElementById('squadLabMsg');if(m)m.textContent=squadLabMsg;}
+ const m=document.getElementById('squadLabMsg');if(m)m.textContent=squadLabMsg;drawOvrLab();}
 function sqReset(i){const s=slotInit(squad[i]);if(!s.p)return;const before=s.p.ovr+(s.rank||0);
  if(!s.rank&&!s.train&&!s.skills.some(x=>x)){squadLabSlotMsg=`${s.p.name} is already at base: stored OVR ${before} (Rank 0, Training 0, no Skill Points).`;slotActions(i);return;}
  pushHistory();applyCust(s,null);squadLabSlotMsg=`RESET PLAYER: ${s.p.name} stored OVR ${before} → ${s.p.ovr} (Rank 0, Training 0, Skill Points cleared).`;
@@ -2208,6 +2241,156 @@ function clearSquadLab(){if(!squad.some(s=>s.p)){squadLabMsg='CLEAR SQUAD: squad
  squad.forEach(s=>{s.p=null;applyCust(s,null)});swapSrc=-1;clearPresetSummary();
  squadLabMsg='Squad cleared. Use Undo to restore it in one step.';drawSquad();}
 window.__squadLab={upgradeSummaryData,storedTeamRating,maxAllSquad,resetAllSquad,clearSquadLab};
+/* SOHAG SQUAD LAB Stage 2: OVR LAB + UPGRADE PATH FINDER.
+   All simulations use production teamRating() on cloned slots with Display MAX off (stored values).
+   Replacement behaviour audited from choose(): a newly picked player starts Rank 0, Training 0,
+   no Skill Points — upgrades do NOT transfer. Rank upgrades preserve Training/Skills; unspent
+   Skill Points are never auto-spent. No coin/market estimates; verified shard costs are context only. */
+let ovrLabTarget=null,ovrLabPaths=[],ovrLabSig='',ovrLabTargetUsed=null,ovrLabMsg='',ovrLabInfo=null;
+function squadSignature(){return curForm()+'|'+teamBadges+'|'+squad.map(s=>s.p?s.p.id+':'+(s.rank||0)+':'+(s.train||0)+':'+(s.skills||[]).join(','):'-').join('|');}
+function cloneSquadSlots(){return squad.map(s=>({pos:s.pos,x:s.x,y:s.y,p:s.p,rank:s.rank||0,train:s.train||0,skills:[...(s.skills||[0,0,0,0,0,0])]}));}
+function ratingOfSlots(slots){const m=MAX;MAX=false;const r=teamRating(slots);MAX=m;return r;}
+const playerById=id=>P[id]&&P[id].id===id?P[id]:P.find(p=>p.id===id);
+function applyMovesToSlots(slots,moves){moves.forEach(mv=>{const s=slots[mv.slot];if(!s)return;
+ if(mv.type==='replace'){s.p=playerById(mv.toId);s.rank=0;s.train=0;s.skills=[0,0,0,0,0,0];}
+ if(mv.toRank!==undefined)s.rank=mv.toRank;});return slots;}
+function ovrSlotOptions(i,allowRepl){
+ const s=slotInit(squad[i]);if(!s.p)return[];
+ const opts=[],curEff=s.p.ovr-posFit(s.p,s.pos,s.rank).pen;
+ for(let d=0;d<=6-s.rank;d++){const toRank=s.rank+d;
+  opts.push({eff:s.p.ovr-posFit(s.p,s.pos,toRank).pen,rank:toRank,inc:d,repl:0,
+   move:d?{slot:i,type:'rank',fromRank:s.rank,toRank}:null});}
+ if(allowRepl){
+  const otherNames=new Set(squad.filter((x,j)=>j!==i&&x.p).map(x=>x.p.name));
+  const effAt=(p,r)=>p.ovr-posFit(p,s.pos,r).pen;
+  let pool=P.filter(p=>p.id!==s.p.id&&!otherNames.has(p.name)&&(p.pos===s.pos||(p.alt&&p.alt.includes(s.pos)))
+    &&Math.max(effAt(p,0),effAt(p,6))>curEff);
+  const byEff0=[...pool].sort((a,b)=>effAt(b,0)-effAt(a,0)||b.ovr-a.ovr).slice(0,8);
+  const byEff6=[...pool].sort((a,b)=>effAt(b,6)-effAt(a,6)||b.ovr-a.ovr).slice(0,8);
+  const cand=[...new Map([...byEff0,...byEff6].map(p=>[p.id,p])).values()];
+  cand.forEach(p=>{for(let toRank=0;toRank<=6;toRank++){
+   opts.push({eff:effAt(p,toRank),rank:toRank,inc:toRank,repl:1,
+    move:{slot:i,type:'replace',fromRank:s.rank,toRank,toId:p.id}});}});}
+ /* Pareto prune: higher eff/rank, lower increments/replacements dominates. */
+ return opts.filter((o,idx)=>!opts.some((q,j)=>j!==idx&&q.eff>=o.eff&&q.rank>=o.rank&&q.inc<=o.inc&&q.repl<=o.repl
+   &&(q.eff>o.eff||q.rank>o.rank||q.inc<o.inc||q.repl<o.repl)));}
+function ovrSearch(target,maxRepl){
+ const occ=squad.map((s,i)=>s.p?i:-1).filter(i=>i>=0),n=occ.length;
+ if(!n)return{best:null,maxReachable:null};
+ let states=[{base:0,rank:0,inc:0,repl:0,moves:[]}];
+ occ.forEach(i=>{const opts=ovrSlotOptions(i,maxRepl>0),map=new Map();
+  states.forEach(st=>{opts.forEach(o=>{const repl=st.repl+o.repl;if(repl>maxRepl)return;
+   const ns={base:st.base+o.eff,rank:st.rank+o.rank,inc:st.inc+o.inc,repl,
+    moves:o.move?[...st.moves,o.move]:st.moves};
+   const key=ns.base+'|'+ns.rank,arr=map.get(key)||[];
+   if(arr.some(x=>x.inc<=ns.inc&&x.repl<=ns.repl))return;
+   map.set(key,[...arr.filter(x=>!(ns.inc<=x.inc&&ns.repl<=x.repl)),ns]);});});
+  states=[...map.values()].flat();
+  /* Global dominance prune keeps the search fast on mobile. */
+  states=states.filter((a,idx)=>!states.some((b,j)=>j!==idx&&b.base>=a.base&&b.rank>=a.rank&&b.inc<=a.inc&&b.repl<=a.repl
+   &&(b.base>a.base||b.rank>a.rank||b.inc<a.inc||b.repl<a.repl)));});
+ let best=null,maxReachable=null;
+ states.forEach(st=>{const finalOvr=Math.ceil(st.base/n)+Math.ceil(st.rank/n)+teamBadges;
+  if(maxReachable===null||finalOvr>maxReachable)maxReachable=finalOvr;
+  if(finalOvr<target)return;
+  const cand={...st,finalOvr,overshoot:finalOvr-target};
+  if(!best||cand.inc<best.inc||(cand.inc===best.inc&&(cand.repl<best.repl
+    ||(cand.repl===best.repl&&(cand.overshoot<best.overshoot
+    ||(cand.overshoot===best.overshoot&&cand.moves.length<best.moves.length))))))best=cand;});
+ return{best,maxReachable};}
+function enrichOvrPath(found,label,target){
+ const moves=[...found.moves].sort((a,b)=>a.slot-b.slot);
+ const clone=cloneSquadSlots(),steps=[];
+ let prev=ratingOfSlots(clone).teamOvr;
+ moves.forEach(mv=>{const s=clone[mv.slot],old=s.p,oldRank=s.rank||0;
+  if(mv.type==='replace'){const np=playerById(mv.toId);
+   s.p=np;s.rank=0;s.train=0;s.skills=[0,0,0,0,0,0];
+   const now=ratingOfSlots(clone).teamOvr;
+   steps.push({text:`${s.pos}: replace ${old.name} (${old.ovr}+${oldRank}=${old.ovr+oldRank}) with ${np.name} (${np.ovr}+0=${np.ovr}) — starts Rank 0, Training 0, no Skill Points (upgrades do not transfer)${np.shard?' • verified shard cost '+np.shard.toLocaleString()+' shards (context only)':''}`,
+    teamBefore:prev,teamAfter:now});prev=now;
+   if(mv.toRank>0){s.rank=mv.toRank;const now2=ratingOfSlots(clone).teamOvr;
+    steps.push({text:`${s.pos}: rank up ${np.name} Rank 0 → ${mv.toRank} (${np.ovr} → ${np.ovr+mv.toRank}); Training stays 0, Skill Points unspent`,
+     teamBefore:prev,teamAfter:now2});prev=now2;}}
+  else{s.rank=mv.toRank;const now=ratingOfSlots(clone).teamOvr;
+   steps.push({text:`${s.pos}: rank up ${old.name} Rank ${mv.fromRank} → ${mv.toRank} (${old.ovr+mv.fromRank} → ${old.ovr+mv.toRank}); Training/Skills preserved`,
+    teamBefore:prev,teamAfter:now});prev=now;}});
+ const finalRating=ratingOfSlots(clone);
+ const replMoves=moves.filter(m=>m.type==='replace');
+ const knownShard=replMoves.filter(m=>playerById(m.toId).shard);
+ return{label,moves,steps,finalOvr:finalRating.teamOvr,finalRating,
+  inc:found.inc,repl:found.repl,overshoot:finalRating.teamOvr-target,
+  shardKnown:knownShard.reduce((t,m)=>t+playerById(m.toId).shard,0),shardKnownCount:knownShard.length,
+  resultXI:clone.map(s=>s.p?{pos:s.pos,name:s.p.name,ovr:s.p.ovr+(s.rank||0),rank:s.rank||0}:null)};}
+function findUpgradePaths(){
+ const r=storedTeamRating(),target=ovrLabTarget;
+ ovrLabSig=squadSignature();ovrLabTargetUsed=target;ovrLabPaths=[];ovrLabInfo=null;ovrLabMsg='';
+ if(!r.picked){ovrLabInfo={kind:'empty'};drawOvrLab();return;}
+ if(target<=r.teamOvr){ovrLabInfo={kind:'reached',surplus:r.teamOvr-target};drawOvrLab();return;}
+ const overall=ovrSearch(target,11),rankOnly=ovrSearch(target,0),oneRepl=ovrSearch(target,1);
+ const badgeNote=(teamBadges<3&&(target-r.teamOvr)<=(3-teamBadges))
+  ?`Note: +${target-r.teamOvr} max-level Team Badge${target-r.teamOvr>1?'s':''} would also reach the target without upgrades. Badges are not included in paths below.`:'';
+ ovrLabInfo={kind:overall.best?'paths':'unreachable',maxReachable:overall.maxReachable,badgeNote,
+  incomplete:r.picked<11,picked:r.picked};
+ const seen=new Set(),add=(found,label)=>{if(!found)return;
+  const key=found.moves.map(m=>m.slot+':'+m.type+':'+(m.toId??'')+':'+m.toRank).sort().join('|');
+  if(seen.has(key))return;seen.add(key);ovrLabPaths.push(enrichOvrPath(found,label,target));};
+ add(overall.best,'Best overall — fewest rank increments');
+ add(rankOnly.best,'Rank-only — no replacements');
+ add(oneRepl.best,'One replacement maximum');
+ ovrLabPaths.sort((a,b)=>a.inc-b.inc||a.repl-b.repl||a.overshoot-b.overshoot);
+ drawOvrLab();}
+function applyUpgradePath(idx){
+ const path=ovrLabPaths[idx];if(!path)return;
+ if(squadSignature()!==ovrLabSig||ovrLabTarget!==ovrLabTargetUsed){
+  ovrLabMsg='Squad changed since this path was generated — recalculated below. Review the new path before applying.';
+  findUpgradePaths();ovrLabMsg='Squad changed since the previous path was generated — recalculated. Review before applying.';drawOvrLab();return;}
+ pushHistory(); /* ONE history action for the whole path */
+ applyMovesToSlots(squad,path.moves);swapSrc=-1;clearPresetSummary();
+ const after=storedTeamRating().teamOvr;
+ squadLabMsg=`OVR LAB path applied: Team OVR ${after}. One Undo restores the exact previous squad.`;
+ ovrLabPaths=[];ovrLabInfo=null;ovrLabMsg=squadLabMsg;drawSquad();}
+function setOvrTarget(v){v=Math.max(0,Math.min(170,Math.round(+v)||0));
+ ovrLabTarget=v;ovrLabPaths=[];ovrLabInfo=null;ovrLabMsg='';drawOvrLab();}
+function stepOvrTarget(d){const r=storedTeamRating();
+ if(ovrLabTarget===null)ovrLabTarget=r.teamOvr?r.teamOvr+1:120;
+ setOvrTarget(ovrLabTarget+d);}
+function drawOvrLab(){
+ const stats=document.getElementById('ovrLabStats'),res=document.getElementById('ovrLabResults'),
+  inp=document.getElementById('ovrTargetInput'),msg=document.getElementById('ovrLabMsg');
+ if(!stats||!res)return;
+ const r=storedTeamRating();
+ if(ovrLabTarget===null)ovrLabTarget=r.teamOvr?r.teamOvr+1:120;
+ if(inp&&document.activeElement!==inp)inp.value=ovrLabTarget;
+ const diff=r.teamOvr===null?null:ovrLabTarget-r.teamOvr;
+ stats.innerHTML=
+  `<div class="lab-stat"><b>${r.teamOvr===null?'—':r.teamOvr}</b><small>${r.picked&&r.picked<11?'Projected Team OVR':'Current Team OVR'} (stored)</small></div>
+   <div class="lab-stat"><b>${ovrLabTarget}</b><small>Target Team OVR</small></div>
+   <div class="lab-stat"><b>${diff===null?'—':diff>0?'+'+diff:diff}</b><small>${diff===null?'Difference':diff>0?'OVR needed':diff<0?'Surplus — no upgrades needed':'Target reached'}</small></div>
+   <div class="lab-stat"><b>${r.picked?r.baseCeil:'—'}</b><small>Base ceil (avg ${r.picked?r.baseAvg.toFixed(2):'—'})</small></div>
+   <div class="lab-stat"><b>${r.picked?r.rankCeil:'—'}</b><small>Rank ceil (avg ${r.picked?r.rankAvg.toFixed(2):'—'})</small></div>
+   <div class="lab-stat"><b>${r.badges}</b><small>Badge contribution</small></div>`;
+ if(msg)msg.textContent=ovrLabMsg;
+ const stale=ovrLabPaths.length&&(squadSignature()!==ovrLabSig||ovrLabTarget!==ovrLabTargetUsed);
+ if(!ovrLabInfo&&!ovrLabPaths.length){res.innerHTML='';return;}
+ let html='';
+ if(stale)html+='<div class="lab-slot-msg">⚠ Squad changed since these paths were generated. Applying will recalculate first — review the new path before it is applied.</div>';
+ if(ovrLabInfo){
+  if(ovrLabInfo.kind==='empty')html+='<p class="note">Pick at least one player to use the Upgrade Path Finder.</p>';
+  else if(ovrLabInfo.kind==='reached')html+=`<p class="note">✅ Target already reached${ovrLabInfo.surplus?` with a surplus of ${ovrLabInfo.surplus} OVR`:''}. No upgrades needed.</p>`;
+  else if(ovrLabInfo.kind==='unreachable')html+=`<p class="note">🚫 Target ${ovrLabTargetUsed} is unreachable with this squad and the best replacements found. Maximum reachable Team OVR: <b>${ovrLabInfo.maxReachable}</b> (all Rank 6, current badges ${teamBadges}).</p>`;
+  if(ovrLabInfo.incomplete)html+=`<p class="note">⚠ Incomplete squad (${ovrLabInfo.picked}/11): Team OVR is projected over picked players only. Completing the squad changes the averages.</p>`;
+  if(ovrLabInfo.badgeNote)html+=`<p class="note">🏅 ${esc(ovrLabInfo.badgeNote)}</p>`;}
+ html+=ovrLabPaths.map((p,idx)=>`<div class="ovr-path">
+   <div class="ovr-path-head"><b>${esc(p.label)}</b><span>Team OVR → <b>${p.finalOvr}</b>${p.overshoot?` (+${p.overshoot} overshoot)`:' (exact)'}</span></div>
+   <div class="note">${p.inc} total rank increment${p.inc===1?'':'s'} • ${p.repl} replacement${p.repl===1?'':'s'}${p.repl?` • verified shard context: ${p.shardKnownCount?p.shardKnown.toLocaleString()+' shards known for '+p.shardKnownCount+'/'+p.repl+' replacements':'no verified shard cost for replacements'}`:''}</div>
+   <ol class="ovr-steps">${p.steps.map(st=>`<li>${esc(st.text)}<br><span class="note">Team OVR ${st.teamBefore} → ${st.teamAfter}</span></li>`).join('')||'<li>No moves needed.</li>'}</ol>
+   <details class="ovr-preview"><summary>Preview complete resulting XI</summary>
+    <div class="note">${p.resultXI.map(x=>x?`${x.pos} ${esc(x.name)} ${x.ovr} (Rank ${x.rank})`:'Empty slot').join(' • ')}</div></details>
+   <button class="ovr-apply" onclick="applyUpgradePath(${idx})">✅ Apply this path (one Undo)</button></div>`).join('');
+ res.innerHTML=html;}
+window.__ovrLab={findUpgradePaths,applyUpgradePath,ovrSearch,enrichOvrPath,squadSignature,ratingOfSlots,
+ getPaths:()=>ovrLabPaths,getInfo:()=>ovrLabInfo,setTarget:setOvrTarget};
+
 function slotActions(i){const s=slotInit(squad[i]),p=s.p;if(!p){pick(i);return;}
  const t=treeOf(p.pos),used=s.skills.reduce((x,y)=>x+y,0),fit=posFit(p,s.pos,effRank(s));
  const keys=p.pos==='GK'?[['DIV','pac'],['HAN','sho'],['KIC','pas'],['REF','dri'],['SPD','def'],['POS','phy']]
