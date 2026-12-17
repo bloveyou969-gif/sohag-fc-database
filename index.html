@@ -1356,10 +1356,36 @@ document.getElementById('more').onclick=()=>{shown+=120;render(false)};
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();acqEnsure();}},{rootMargin:'400px 0px'});io.observe(g);}
  else if(window.requestIdleCallback)requestIdleCallback(function(){acqEnsure();},{timeout:2000});
  else setTimeout(acqEnsure,1200);})();
-/* nav */
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
- document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='sec-'+b.dataset.sec));});
+/* nav + section hash routes (#players/#meta/#top10/#compare/#squad/#exchanges/#drafts/#codes/#events).
+   Profile routes (#/player/<id>) and squad shares (#squad=<payload>) keep precedence and are never
+   overwritten here; in particular a share payload is preserved when Squad is shown on load. */
+const SECTION_ROUTES=new Set(['players','meta','top10','compare','squad','exchanges','drafts','codes','events']);
+const sectionRouteFromHash=(hash=location.hash)=>{const r=String(hash||'').replace(/^#/,'').replace(/^sec-/,'');return SECTION_ROUTES.has(r)?r:null;};
+function setSectionHash(sec,replace=false){
+ if(!SECTION_ROUTES.has(sec))return false;
+ const target='#'+sec;
+ if(location.hash===target){window.__lastNonProfileHash=target;return false;}
+ if(sec==='squad'&&location.hash.startsWith('#squad=')){window.__lastNonProfileHash=location.hash;return false;}
+ history[replace?'replaceState':'pushState'](null,'',location.pathname+location.search+target);
+ window.__lastNonProfileHash=target;
+ return true;}
+function showSection(sec,opts={}){
+ if(!SECTION_ROUTES.has(sec))return false;
+ const targetSec=sec==='meta'?'players':sec;
+ document.querySelectorAll('nav button[data-sec]').forEach(x=>x.classList.toggle('on',
+  sec==='meta'?x.hasAttribute('data-meta-jump'):x.dataset.sec===sec&&!x.hasAttribute('data-meta-jump')));
+ document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='sec-'+targetSec));
+ if(opts.scroll){
+  if(sec==='players')scrollTo({top:0,behavior:opts.behavior||'auto'});
+  else{const el=document.getElementById(sec==='meta'?'sec-meta':'sec-'+targetSec);
+   if(el){const nav=document.querySelector('nav');
+    const y=el.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8);
+    scrollTo({top:Math.max(0,y),behavior:opts.behavior||'auto'});}}}
+ return true;}
+window.__sectionNav={routes:SECTION_ROUTES,fromHash:sectionRouteFromHash,setHash:setSectionHash,show:showSection};
+document.querySelectorAll('nav button[data-sec]').forEach(b=>b.onclick=()=>{
+ const sec=b.hasAttribute('data-meta-jump')?'meta':b.dataset.sec;
+ showSection(sec);setSectionHash(sec);});
 
 /* ===== Skill Points simulator — current S10 tree (RenderZ reference, factual data) ===== */
 /* Current tree: 1 main skill (Lv1 +10, Lv2 +20 total to its attributes), then 5 advanced
@@ -2573,7 +2599,9 @@ document.getElementById('about').textContent='Unofficial fan database by Sohag G
    .then(()=>{e.target.textContent='Link copied ✓';setTimeout(()=>e.target.textContent='🔗 Copy share link',1800)})
    .catch(()=>prompt('Copy your squad link:',url));};
  drawMine();
+ window.__squadShareDecode=dec;
  if(location.hash.startsWith('#squad=')){if(dec(decodeURIComponent(location.hash.slice(7)))){
+  window.__squadShareLoadedHash=location.hash;
   document.querySelector('[data-sec=squad]')?.click();}}
 })();
 </script>
@@ -2701,7 +2729,9 @@ function parseRoute(hash){
  hash=String(hash||'');
  if(hash.startsWith('#/player/')){let tok='';try{tok=decodeURIComponent(hash.slice(9))}catch(e){tok=hash.slice(9)}
   tok=tok.replace(/\/+$/,'');return{type:'player',token:tok};}
- if(hash.startsWith('#squad='))return{type:'squad'};
+ if(hash.startsWith('#squad='))return{type:'squad',hash};
+ const sec=window.__sectionNav?__sectionNav.fromHash(hash):null;
+ if(sec)return{type:'section',sec};
  if(hash===''||hash==='#')return{type:'home'};
  return{type:'anchor',token:hash.slice(1)};}
 const profileUrl=p=>location.href.split('#')[0]+'#/player/'+p.stable_id;
@@ -2722,8 +2752,15 @@ function renderFavs(){const strip=document.getElementById('favStrip'),note=docum
 window.renderFavs=renderFavs;
 /* router state: restore previous section/search/filters/scroll on exit */
 const state={active:false,id:null,prevSec:'players',prevScroll:0,saved:null,entered:false};
+if(window.__lastNonProfileHash===undefined)
+ window.__lastNonProfileHash=location.hash.startsWith('#/player/')?'':location.hash;
+let lastShareHash=window.__squadShareLoadedHash||'';
 function snapshotUi(){const v=id=>{const el=document.getElementById(id);return el?el.value:''};
- return{sec:(document.querySelector('section.on')||{}).id||'sec-players',scroll:scrollY,
+ const secId=(document.querySelector('section.on')||{}).id||'sec-players';
+ const lastHash=window.__lastNonProfileHash||'';
+ return{sec:secId,route:(document.querySelector('nav button[data-meta-jump].on')?'meta':null)
+   ||(window.__sectionNav?__sectionNav.fromHash(lastHash):null)||secId.replace('sec-',''),
+  hash:lastHash.startsWith('#squad=')?lastHash:'',scroll:scrollY,
   q:v('q'),pos:v('pos'),sort:v('sort'),minOvr:v('minOvr'),minPac:v('minPac'),maxShards:v('maxShards'),
   nationSel:v('nationSel'),progSel:v('progSel'),minSm:v('minSm'),minWf:v('minWf'),f2p:f2p,shown:shown};}
 function restoreUi(sv){if(!sv)return;const set=(id,val)=>{const el=document.getElementById(id);if(el&&val!==undefined)el.value=val};
@@ -2732,9 +2769,9 @@ function restoreUi(sv){if(!sv)return;const set=(id,val)=>{const el=document.getE
  if(ov)ov.textContent=sv.minOvr;if(pv)pv.textContent=sv.minPac;
  if(typeof sv.f2p==='boolean'&&sv.f2p!==f2p)document.getElementById('f2pBtn').click();
  shown=sv.shown||120;render(false);
- const sec=(sv.sec||'sec-players').replace('sec-','');
- document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.sec===sec));
- document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='sec-'+sec));
+ const sec=sv.route||(sv.sec||'sec-players').replace('sec-','');
+ if(window.__sectionNav)__sectionNav.show(sec);
+ else{document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='sec-'+sec));}
  scrollTo(0,sv.scroll||0);}
 function setMeta(title,desc){document.title=title;if(metaDesc&&desc)metaDesc.setAttribute('content',desc);}
 function showProfileSection(){
@@ -2745,10 +2782,11 @@ function exitProfile(restore){
  setMeta(DEFAULT_TITLE,DEFAULT_DESC);
  if(was&&restore)restoreUi(state.saved);
  state.saved=null;}
-window.exitProfile=function(){if(location.hash.startsWith('#/player/')){location.hash='';}
+window.exitProfile=function(){if(location.hash.startsWith('#/player/')){
+  const sv=state.saved;
+  location.hash=sv&&sv.hash?sv.hash:'#'+((sv&&sv.route)||'players');}
  else{exitProfile(true);}};
 function goSection(sec){exitProfile(false);
- history.replaceState(null,'',location.pathname+location.search);
  const b=document.querySelector('nav button[data-sec="'+sec+'"]');if(b)b.click();
  document.querySelector('.wrap').scrollIntoView({behavior:'smooth'});}
 /* discovery */
@@ -2916,13 +2954,37 @@ function route(){
   const p=byStable()[r.token];
   if(p)renderProfile(p);else renderNotFound(r.token);
   return;}
- if(r.type==='squad'){if(state.active){const sv=state.saved;exitProfile(false);if(sv)restoreUi(sv);else{document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='sec-squad'));}}return;}
+ window.__lastNonProfileHash=location.hash;
+ if(r.type==='squad'){
+  if(state.active){const sv=state.saved;
+   if(sv&&sv.hash===location.hash){exitProfile(true);return;}
+   exitProfile(false);}
+  if(window.__squadShareLoadedHash!==location.hash){
+   let ok=false;
+   try{ok=!!(window.__squadShareDecode&&__squadShareDecode(decodeURIComponent(location.hash.slice(7))));}catch(e){}
+   if(!ok)return;
+   window.__squadShareLoadedHash=location.hash;}
+  lastShareHash=location.hash;
+  if(window.__sectionNav)__sectionNav.show('squad',{scroll:true});
+  return;}
+ if(r.type==='section'){
+  if(state.active){const sv=state.saved;
+   if(sv&&!sv.hash&&sv.route===r.sec){exitProfile(true);return;}
+   exitProfile(false);}
+  if(window.__sectionNav)__sectionNav.show(r.sec,{scroll:true});
+  if(r.sec==='meta'&&window.__topMetaStage3)__topMetaStage3.load();
+  return;}
+ if(r.type==='home'){
+  if(state.active){exitProfile(true);return;}
+  if(window.__sectionNav)__sectionNav.show('players',{scroll:true});
+  return;}
  if(state.active)exitProfile(true);}
 addEventListener('hashchange',route);
 /* nav/footer clicks leave profile cleanly (existing handlers toggle sections) */
 document.querySelectorAll('nav button[data-sec],[data-goto]').forEach(b=>b.addEventListener('click',()=>{
  if(state.active){state.active=false;state.id=null;state.saved=null;setMeta(DEFAULT_TITLE,DEFAULT_DESC);
-  history.replaceState(null,'',location.pathname+location.search);}}));
+  if(!(window.__sectionNav&&__sectionNav.fromHash(location.hash)))
+   history.replaceState(null,'',location.pathname+location.search);}}));
 /* JSON data swap: re-render open profile + favourites with fresh objects */
 window.__profileRefresh=function(){_byStableSrc=null;renderFavs();
  if(state.active&&state.id!==null&&P[state.id]){const y=scrollY;renderProfile(P[state.id],false);scrollTo(0,y);}
@@ -2930,6 +2992,10 @@ window.__profileRefresh=function(){_byStableSrc=null;renderFavs();
 window.__phase5={parseRoute,profileUrl,chooseSquadSlot,loadFavs,byStable,state};
 renderFavs();
 route();
+/* Re-apply an initial section/share scroll once late hero/meta layout settles. */
+(function(){const initialHash=location.hash,initialRoute=parseRoute(initialHash);
+ if((initialRoute.type==='section'||initialRoute.type==='squad')&&document.readyState!=='complete')
+  addEventListener('load',()=>{if(location.hash===initialHash)route();},{once:true});})();
 })();
 </script>
 
@@ -3229,10 +3295,17 @@ renderHero();
   });
   document.querySelectorAll('[data-meta-jump]').forEach(function(btn){
    btn.addEventListener('click',function(){
-    var playersSec=$('sec-players');
+    var playersSec=$('sec-players'),beforeHash=location.hash;
     if(playersSec&&!playersSec.classList.contains('on')){
      var navPlayers=document.querySelector('nav button[data-sec="players"]:not([data-meta-jump])');
      if(navPlayers)navPlayers.click();
+    }
+    if(window.__sectionNav){
+     __sectionNav.show('meta');
+     /* Hero chip from another section: the nested Players click pushed #players;
+        replace that single entry with #meta instead of adding a second entry. */
+     if(beforeHash!=='#players'&&location.hash==='#players')__sectionNav.setHash('meta',true);
+     else __sectionNav.setHash('meta');
     }
     load();
     setTimeout(function(){var el=$('sec-meta');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},60);
@@ -3247,6 +3320,7 @@ renderHero();
    panel.addEventListener('pointerdown',function(){load();},{once:true});
   }
   renderControls();
+  if(location.hash==='#meta')load();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
  window.__topMetaStage3={state:state,load:load,render:render,whyLine:whyLine,cardHtml:cardHtml,currentList:currentList,categoryBadge:categoryBadge,CATEGORIES:CATEGORIES};
