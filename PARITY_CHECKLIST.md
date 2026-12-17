@@ -282,3 +282,5 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 
 ## Squad Lab visual cleanup (17 Dec 2026)
 - Removed visible R{rank} • Lv{train} chip from pitch slot cards (e.g. R6 • Lv30). No replacement label. Rank/Training values, controls in slot panel, MAX/RESET, Team OVR, summary, undo/redo, saved/share unchanged.
+
+- Squad Lab visual cleanup (17 Dec 2026): green IN POS chip removed from pitch slot cards only; ALT/OOP chips, picker fit chips, compatibility/penalties and all calculations unchanged.
