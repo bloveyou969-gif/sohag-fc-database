@@ -43,6 +43,8 @@ def player_ids(path):
 def expected_licence_url(licence):
     if licence == "Public domain":
         return "https://creativecommons.org/publicdomain/mark/1.0/"
+    if licence == "CC0":
+        return "https://creativecommons.org/publicdomain/zero/1.0/"
     m = LIC_RE.match(licence or "")
     if not m: return None
     return (f"https://creativecommons.org/licenses/{m.group(1).lower()}/{m.group(2)}/"
@@ -207,6 +209,10 @@ def self_test():
         cases.append((name, {"_meta": {}, "records": records}, should_fail, index))
     case("valid ea_promo", {"bale-rw-124": _rec()}, False)
     case("valid licensed", {"ronaldo-st-124": _licensed()}, False)
+    case("valid CC0 licensed", {"ronaldo-st-124": _licensed(
+        licence="CC0", licence_url="https://creativecommons.org/publicdomain/zero/1.0/")}, False)
+    case("valid CC BY 3.0 BR licensed", {"ronaldo-st-124": _licensed(
+        licence="CC BY 3.0 BR", licence_url="https://creativecommons.org/licenses/by/3.0/br/")}, False)
     case("unknown id", {"nope-1": _rec()})
     case("bad source type", {"bale-rw-124": _rec(source_type="official")})
     case("external hotlink", {"ronaldo-st-124": _licensed(portrait="https://example.com/a.webp")})
