@@ -439,3 +439,5 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 - Files: index.html 1,260,619 -> 1,261,739 bytes; data/images.json 115,394 -> 406,558 bytes. Backup: ~/workspace/sohag-fc-database-backups/2026-12-17-quality-fix-pre/. No push/upload.
 
 - P4-3 Batch A (17 Dec 2026, local not pushed): 10 licensed sources/11 VSA+Manager Top 10 IDs + 37 inherited same-person records; manifest 401->449 (440 licensed+9 EA promo); credits +10; H2H/VSA/Manager Top10 120/120 each locally; validator self-test/check-files PASS; 12/12 scripts OK. Backup ~/workspace/sohag-fc-database-backups/2026-12-17-p4-3-batch-a-pre/. Pending push + 11 binary uploads. Batch B/C not started.
+
+- P4-3 Batch B local: 8 P1 weak portraits replaced (Maradona, Rivaldo, Cole, Nedved, Casillas, Blaszczykowski, Kuyt, Ricardo Carvalho), Carrillo kept (no better licensed alternative); manifest/credits roots+inherited updated; 8 binary uploads pending; no push.
