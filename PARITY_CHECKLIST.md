@@ -403,3 +403,12 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 - Tests: validator --self-test PASS (2,371 players, 124 records, 115 licensed/with_portrait); --check-files against combined P4-1+P4-2 images dir (115 files) VALID — existence, 512x640 WebP header, sha256, all under 60KB; credits 115 li / 115 deed links / 115 source links; all 9 inline scripts node --check OK.
 - Files: index.html 1,203,240 -> 1,227,233 bytes; data/images.json 42,329 -> 115,394 bytes; tools/validate_images.py 16,708 -> 17,134 bytes; PARITY_CHECKLIST.md updated. Backup: `sohag-fc-database-backups/2026-12-17-player-image-p42-pre/`. No image binaries changed, not pushed.
 - Pending: binary upload of 80 P4-2 WebP files to repo images/ (initials fallback until then); weak/under-512 original exceptions as documented in player-images-p4-2/batch-report.md; Yılmaz identity still unverified; EA promo rights limitation unchanged.
+
+## Hero mobile professional fix — 17 Dec 2026 (local, not pushed)
+- Clean navy/black hero, gold accent only; white SOHAG FC + solid gold DATABASE (no muddy gradient/filter).
+- Compact single-line "Updated 17 Dec 2026" badge; redundant byline pill removed (eyebrow retains branding).
+- Clean search bar with solid gold Search button; equal-width Compare/Squad actions; uniform subtle chips (Meta gold-outline).
+- Spotlight header/badge wrap safely; back-to-top smaller (42px) and hidden until scrolled >640px so it cannot clip hero/spotlight.
+- Preserved: all 122 IDs, heroQ/heroGo search + suggestions, data-hero-go compare/squad, chips f2p/ww/codes + meta jump, 13 embedded data-URI payloads.
+- Tests: 10/10 inline scripts node --check, CSS braces balanced, validate_images PASS, local server 200 byte-identical.
+- Backup: ~/workspace/sohag-fc-database-backups/2026-12-17-hero-mobile-fix-pre/
