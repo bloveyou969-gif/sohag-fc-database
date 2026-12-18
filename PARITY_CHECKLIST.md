@@ -441,3 +441,5 @@ sub-stats 1,169. See `data/INTEGRITY_REPORT.md`.
 - P4-3 Batch A (17 Dec 2026, local not pushed): 10 licensed sources/11 VSA+Manager Top 10 IDs + 37 inherited same-person records; manifest 401->449 (440 licensed+9 EA promo); credits +10; H2H/VSA/Manager Top10 120/120 each locally; validator self-test/check-files PASS; 12/12 scripts OK. Backup ~/workspace/sohag-fc-database-backups/2026-12-17-p4-3-batch-a-pre/. Pending push + 11 binary uploads. Batch B/C not started.
 
 - P4-3 Batch B local: 8 P1 weak portraits replaced (Maradona, Rivaldo, Cole, Nedved, Casillas, Blaszczykowski, Kuyt, Ricardo Carvalho), Carrillo kept (no better licensed alternative); manifest/credits roots+inherited updated; 8 binary uploads pending; no push.
+
+- P4-3 Batch C1+C2 local 18 Dec: Davies ST inherit, Joe Cole RW121/119, Elyounoussi/McGeady/Sneijder/Zidane/Cafu replacements, Garrincha kept, EA-gap De Bruyne/Pulisic/Gerrard/Bergkamp roots; manifest 449->463; 10 binary uploads pending; no push/upload.
